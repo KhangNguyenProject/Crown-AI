@@ -381,7 +381,6 @@ iframe[height="0"] { display:block; height:0 !important; width:0 !important; bor
 </style>
 """.replace("__NEW_CHAT_ICON_URI__", NEW_CHAT_ICON_URI).replace("__CROWN_ICON_URI__", CROWN_ICON_URI)
 
-# Render CSS in its own static container so React never tears it down on reruns
 render_html(CUSTOM_CSS)
 
 # ==========================================
@@ -498,6 +497,57 @@ def stream_cloudflare_response(token, account_id, chat_messages, uploaded_file, 
                     yield full_text
             except json.JSONDecodeError:
                 continue
+
+def generate_chat_title(token: str, account_id: str, messages: list, ui_lang: str) -> str:
+    snippet_lines = []
+    for m in messages[-4:]:
+        role_tag = "User" if m["role"] == "user" else "Assistant"
+        raw_content = str(m.get("content", ""))
+        for marker in ("\n\n*Tệp đính kèm:", "\n\n*Attached file:"):
+            raw_content = raw_content.split(marker)[0]
+        clean_text = raw_content.strip()
+        snippet_lines.append(f"{role_tag}: {clean_text[:300]}")
+    conversation_text = "\n".join(snippet_lines)
+
+    lang_hint = "tiếng Việt" if ui_lang == "Việt" else "English"
+    sys_msg = (
+        f"Summarize the core topic of this conversation into a concise chat title "
+        f"(3 to 6 words) in {lang_hint} (or match the user's language). "
+        f"Return ONLY the title text — no quotes, no period, no prefix."
+    )
+
+    url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1/chat/completions"
+    payload = {
+        "model": "@cf/meta/llama-3.1-8b-instruct-fast",
+        "messages": [
+            {"role": "system", "content": sys_msg},
+            {"role": "user", "content": conversation_text},
+        ],
+        "max_tokens": 24,
+        "temperature": 0.3,
+        "stream": False,
+    }
+    try:
+        resp = requests.post(
+            url,
+            headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+            json=payload,
+            timeout=12,
+        )
+        resp.encoding = "utf-8"
+        if resp.status_code == 200:
+            data = resp.json()
+            raw_title = (
+                ((data.get("choices") or [{}])[0].get("message") or {}).get("content")
+                or (data.get("result") or {}).get("response")
+                or ""
+            )
+            title = str(raw_title).strip().strip('"').strip("'").rstrip(".")
+            if title:
+                return title[:36] + ("..." if len(title) > 36 else "")
+    except Exception:
+        pass
+    return ""
 
 # ==========================================
 # 5. SESSION STATE
@@ -705,7 +755,7 @@ with st.container():
     cl.selectbox("Language", options=["Việt", "English"], key="ui_language", label_visibility="collapsed")
 
 # ==========================================
-# 9. MESSAGE EXECUTION
+# 9. MESSAGE EXECUTION & SMART TOPIC NAMING
 # ==========================================
 prompt = st.session_state.pending_prompt or typed_prompt
 st.session_state.pending_prompt = None
@@ -759,6 +809,15 @@ if prompt:
         if img_out:
             entry["image_bytes"] = img_out
         current_chat["messages"].append(entry)
+
+        msg_count = len(current_chat["messages"])
+        if msg_count in (2, 4) and not current_chat.get("title_locked"):
+            smart_title = generate_chat_title(cf_token, cf_account_id, current_chat["messages"], active_lang)
+            if smart_title:
+                current_chat["title"] = smart_title
+                if msg_count >= 4:
+                    current_chat["title_locked"] = True
+
         if af is not None:
             st.session_state.uploader_key += 1
         st.rerun()
@@ -800,7 +859,6 @@ if just_played_splash:
         }
         if (doc.getElementById('crown-splash-anchor')) return;
 
-        // Mount overlay directly on document.body outside React's root tree
         const bg = doc.createElement('div');
         bg.id = 'crown-splash-bg';
         bg.className = 'crown-splash-bg';
