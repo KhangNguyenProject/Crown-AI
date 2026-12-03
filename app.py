@@ -82,7 +82,6 @@ def render_html(html_block: str):
 
 @lru_cache(maxsize=1)
 def _build_avatar_images():
-    # Crown Avatar PNG (256 -> 128 anti-aliased)
     size = 256
     c_img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     d = ImageDraw.Draw(c_img)
@@ -107,7 +106,6 @@ def _build_avatar_images():
     d.polygon([pt(x, y) for x, y in band2], fill=gold)
     crown_final = c_img.resize((128, 128), Image.Resampling.LANCZOS)
 
-    # User Avatar PNG
     s = 4
     u_img = Image.new("RGBA", (64 * s, 64 * s), (0, 0, 0, 0))
     du = ImageDraw.Draw(u_img)
@@ -120,8 +118,8 @@ def _build_avatar_images():
 
 def get_avatar_paths():
     tmp_dir = tempfile.gettempdir()
-    c_path = os.path.join(tmp_dir, "crown_assistant_avatar_v4.png")
-    u_path = os.path.join(tmp_dir, "crown_user_avatar_v4.png")
+    c_path = os.path.join(tmp_dir, "crown_assistant_avatar_v5.png")
+    u_path = os.path.join(tmp_dir, "crown_user_avatar_v5.png")
     if not os.path.exists(c_path) or not os.path.exists(u_path):
         c_img, u_img = _build_avatar_images()
         c_img.save(c_path, format="PNG")
@@ -195,7 +193,7 @@ UI_TEXT = {
 }
 
 # ==========================================
-# 3. PAGE CONFIG, METALLIC GOLD THEME & SPLASH
+# 3. PAGE CONFIG & STATIC METALLIC GOLD CSS
 # ==========================================
 st.set_page_config(page_title="Crown", page_icon=CROWN_ICON_PATH, layout="wide", initial_sidebar_state="expanded")
 
@@ -264,6 +262,8 @@ div[data-testid="stVerticalBlock"]:has(span.crown-mode-dropdown-anchor) { backgr
 div[data-testid="stVerticalBlock"]:has(span.crown-tx-anchor) { background-color:#FCF9F0 !important; border:1.5px solid #D4A72C !important; border-radius:14px !important; padding:1rem 1.15rem !important; margin-top:0.75rem !important; }
 .crown-welcome { text-align:center; padding:2.8rem 1rem 1.6rem 1rem; }
 .crown-welcome-slot { width:74px; height:74px; margin:0 auto 0.85rem auto; display:flex; justify-content:center; align-items:center; }
+@keyframes crownSlotFallbackReveal { to { opacity: 1; } }
+.crown-welcome-slot-delayed { opacity:0; animation:crownSlotFallbackReveal 0.12s linear 3.85s forwards; }
 .crown-welcome-sub { font-size:1rem; color:#4A4A4A; margin-bottom:1.4rem; line-height:1.5; }
 .crown-splash-bg { position:fixed; inset:0; background:#FFFFFF !important; color-scheme:light !important; z-index:9999998; pointer-events:none; will-change:opacity; }
 .crown-splash-anchor { position:fixed; left:50vw; top:50vh; width:74px; height:74px; margin-left:-37px; margin-top:-37px; z-index:9999999; pointer-events:none; will-change:transform; }
@@ -381,20 +381,8 @@ iframe[height="0"] { display:block; height:0 !important; width:0 !important; bor
 </style>
 """.replace("__NEW_CHAT_ICON_URI__", NEW_CHAT_ICON_URI).replace("__CROWN_ICON_URI__", CROWN_ICON_URI)
 
-SPLASH_HTML = ""
-if just_played_splash:
-    SPLASH_HTML = (
-        '<div class="crown-splash-bg" id="crown-splash-bg"></div>'
-        '<div class="crown-splash-anchor" id="crown-splash-anchor">'
-        f'<div class="crown-splash-icon" id="crown-splash-icon">{crown_img_tag(74)}'
-        '<div class="crown-splash-glint-mask"><div class="crown-splash-glint-beam" id="crown-splash-glint"></div></div>'
-        f'<div class="crown-splash-star" id="crown-splash-star">{STAR_SPARKLE_SVG}</div>'
-        '</div>'
-        '<div class="crown-splash-word-clip"><span class="crown-splash-word" id="crown-splash-word">Crown</span></div>'
-        '</div>'
-    )
-
-render_html(CUSTOM_CSS + SPLASH_HTML)
+# Render CSS in its own static container so React never tears it down on reruns
+render_html(CUSTOM_CSS)
 
 # ==========================================
 # 4. CREDENTIALS & CLOUDFLARE AI HELPERS
@@ -670,9 +658,9 @@ if not cf_token or not cf_account_id:
 chat_container = st.container()
 with chat_container:
     if not current_chat["messages"]:
-        slot_inner = "" if just_played_splash else crown_img_tag(74)
+        slot_cls = "crown-welcome-slot crown-welcome-slot-delayed" if just_played_splash else "crown-welcome-slot"
         render_html(
-            f'<div class="crown-welcome"><div class="crown-welcome-slot" id="crown-welcome-slot">{slot_inner}</div>'
+            f'<div class="crown-welcome"><div class="{slot_cls}" id="crown-welcome-slot">{crown_img_tag(74)}</div>'
             f'<div class="crown-welcome-sub">{T["welcome_sub"]}</div></div>'
         )
         cols = st.columns(2)
@@ -776,228 +764,145 @@ if prompt:
         st.rerun()
 
 # ==========================================
-# 10. SINGLE-TIMELINE GPU CHOREOGRAPHY + METALLIC SPARKLE AUDIO
+# 10. DETACHED GPU SPLASH CHOREOGRAPHY (NO AUDIO, REACT-SAFE)
 # ==========================================
 if just_played_splash:
-    components.html(
-        """
-        <script>
-        (function() {
-          let attempts = 0;
+    splash_script = """
+    <script>
+    (function() {
+      let attempts = 0;
+      const CROWN_HTML = __CROWN_HTML__;
+      const STAR_HTML = __STAR_HTML__;
 
-          const playMetallicSparkleAudio = () => {
-            try {
-              const win = window.parent || window;
-              const AudioCtx = win.AudioContext || win.webkitAudioContext;
-              if (!AudioCtx) return;
-              const ctx = new AudioCtx();
+      const finishCleanup = (doc, anchor, bg, slot) => {
+        if (slot) {
+          slot.style.opacity = '1';
+          slot.classList.remove('crown-welcome-slot-delayed');
+        }
+        if (anchor && anchor.parentNode === doc.body) {
+          doc.body.removeChild(anchor);
+        }
+        if (bg && bg.parentNode === doc.body) {
+          doc.body.removeChild(bg);
+        }
+      };
 
-              const scheduleChimes = () => {
-                const now = ctx.currentTime;
+      const runSplash = () => {
+        let doc;
+        try { doc = window.parent.document; } catch (e) { return; }
+        const slot = doc.getElementById('crown-welcome-slot');
+        if (!doc.body || !slot) {
+          if (attempts < 60) {
+            attempts++;
+            requestAnimationFrame(runSplash);
+          }
+          return;
+        }
+        if (doc.getElementById('crown-splash-anchor')) return;
 
-                // Master high-shelf sheen + subtle stereo shimmer
-                const master = ctx.createGain();
-                master.gain.setValueAtTime(0.22, now);
+        // Mount overlay directly on document.body outside React's root tree
+        const bg = doc.createElement('div');
+        bg.id = 'crown-splash-bg';
+        bg.className = 'crown-splash-bg';
 
-                const hiShelf = ctx.createBiquadFilter();
-                hiShelf.type = 'highshelf';
-                hiShelf.frequency.setValueAtTime(2400, now);
-                hiShelf.gain.setValueAtTime(5.5, now);
+        const anchor = doc.createElement('div');
+        anchor.id = 'crown-splash-anchor';
+        anchor.className = 'crown-splash-anchor';
+        anchor.innerHTML =
+          '<div class="crown-splash-icon" id="crown-splash-icon">' +
+            CROWN_HTML +
+            '<div class="crown-splash-glint-mask"><div class="crown-splash-glint-beam" id="crown-splash-glint"></div></div>' +
+            '<div class="crown-splash-star" id="crown-splash-star">' + STAR_HTML + '</div>' +
+          '</div>' +
+          '<div class="crown-splash-word-clip"><span class="crown-splash-word" id="crown-splash-word">Crown</span></div>';
 
-                const delay = ctx.createDelay();
-                delay.delayTime.setValueAtTime(0.085, now);
-                const fb = ctx.createGain();
-                fb.gain.setValueAtTime(0.24, now);
-                delay.connect(fb);
-                fb.connect(delay);
+        doc.body.appendChild(bg);
+        doc.body.appendChild(anchor);
 
-                hiShelf.connect(master);
-                hiShelf.connect(delay);
-                delay.connect(master);
-                master.connect(ctx.destination);
+        const iconWrap = doc.getElementById('crown-splash-icon');
+        const glint = doc.getElementById('crown-splash-glint');
+        const star = doc.getElementById('crown-splash-star');
+        const word = doc.getElementById('crown-splash-word');
 
-                // Synthesize metallic chime partial stack (inharmonic bell/gold ratios)
-                const triggerMetalNote = (freq, startTime, duration, level) => {
-                  const ratios = [1.0, 2.0, 2.756, 5.404];
-                  const weights = [1.0, 0.42, 0.28, 0.14];
-                  ratios.forEach((ratio, idx) => {
-                    const osc = ctx.createOscillator();
-                    const g = ctx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(freq * ratio, startTime);
-                    const amp = level * weights[idx];
-                    const decay = duration / (1 + idx * 0.65);
-                    g.gain.setValueAtTime(0.0001, startTime);
-                    g.gain.linearRampToValueAtTime(amp, startTime + 0.006);
-                    g.gain.exponentialRampToValueAtTime(0.0001, startTime + decay);
-                    osc.connect(g);
-                    g.connect(hiShelf);
-                    osc.start(startTime);
-                    osc.stop(startTime + decay + 0.02);
-                  });
-                };
+        setTimeout(() => finishCleanup(doc, anchor, bg, slot), 3700);
 
-                // Phase 1 (t = 0.50s): Light glint sweeping across gold crown
-                const sweepNotes = [1318.51, 1661.22, 1975.53, 2637.02]; // E6, G#6, B6, E7
-                sweepNotes.forEach((f, i) => {
-                  triggerMetalNote(f, now + 0.50 + i * 0.085, 0.55, 0.14 + i * 0.02);
-                });
+        try {
+          iconWrap.animate(
+            [
+              { opacity: 0, transform: 'scale(0.76)' },
+              { opacity: 1, transform: 'scale(1)' }
+            ],
+            { duration: 360, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+          );
 
-                // Phase 2 (t = 0.98s): 4-point white-gold star crystalline metallic "ting"
-                triggerMetalNote(2637.02, now + 0.98, 1.05, 0.24); // E7
-                triggerMetalNote(3951.07, now + 1.01, 0.85, 0.16); // B7
-                triggerMetalNote(5274.04, now + 1.04, 0.62, 0.09); // E8
-              };
+          if (glint) {
+            glint.animate(
+              [
+                { transform: 'translate3d(-70px, 0, 0) skewX(-24deg)', opacity: 0, offset: 0 },
+                { opacity: 1, offset: 0.16 },
+                { opacity: 1, offset: 0.84 },
+                { transform: 'translate3d(210px, 0, 0) skewX(-24deg)', opacity: 0, offset: 1 }
+              ],
+              { delay: 500, duration: 580, easing: 'cubic-bezier(0.25, 0.9, 0.3, 1)', fill: 'forwards' }
+            );
+          }
 
-              if (ctx.state === 'running') {
-                scheduleChimes();
-              } else {
-                ctx.resume().then(() => {
-                  if (ctx.state === 'running') {
-                    scheduleChimes();
-                  }
-                }).catch(() => {});
+          if (star) {
+            star.animate(
+              [
+                { transform: 'scale(0) rotate(-18deg)', opacity: 0, offset: 0 },
+                { transform: 'scale(1.22) rotate(10deg)', opacity: 1, offset: 0.34, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+                { transform: 'scale(0.96) rotate(22deg)', opacity: 1, offset: 0.68 },
+                { transform: 'scale(0) rotate(42deg)', opacity: 0, offset: 1, easing: 'cubic-bezier(0.55, 0, 0.45, 1)' }
+              ],
+              { delay: 980, duration: 760, fill: 'forwards' }
+            );
+          }
 
-                // If browser blocks cold autoplay, play delicate metallic sparkle on first tap/click
-                const unlockOnce = () => {
-                  ctx.resume().then(() => {
-                    const t = ctx.currentTime;
-                    const osc1 = ctx.createOscillator();
-                    const osc2 = ctx.createOscillator();
-                    const g = ctx.createGain();
-                    osc1.type = 'sine';
-                    osc2.type = 'sine';
-                    osc1.frequency.setValueAtTime(2637.02, t);
-                    osc2.frequency.setValueAtTime(3951.07, t + 0.03);
-                    g.gain.setValueAtTime(0.0001, t);
-                    g.gain.linearRampToValueAtTime(0.08, t + 0.008);
-                    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
-                    osc1.connect(g);
-                    osc2.connect(g);
-                    g.connect(ctx.destination);
-                    osc1.start(t);
-                    osc2.start(t + 0.03);
-                    osc1.stop(t + 0.58);
-                    osc2.stop(t + 0.58);
-                  }).catch(() => {});
-                };
-                win.document.addEventListener('pointerdown', unlockOnce, { once: true });
-              }
-            } catch (e) {}
+          const wordAnim = word.animate(
+            [
+              { transform: 'translate3d(0, -115%, 0)', opacity: 0, offset: 0 },
+              { transform: 'translate3d(0, 0%, 0)', opacity: 1, offset: 0.28, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+              { transform: 'translate3d(0, 0%, 0)', opacity: 1, offset: 0.76 },
+              { transform: 'translate3d(0, -115%, 0)', opacity: 0, offset: 1, easing: 'cubic-bezier(0.55, 0, 0.45, 1)' }
+            ],
+            { delay: 280, duration: 1850, fill: 'forwards' }
+          );
+
+          wordAnim.onfinish = () => {
+            iconWrap.style.background = 'transparent';
+            const aRect = anchor.getBoundingClientRect();
+            const sRect = slot.getBoundingClientRect();
+            const dx = (sRect.left + sRect.width / 2) - (aRect.left + aRect.width / 2);
+            const dy = (sRect.top + sRect.height / 2) - (aRect.top + aRect.height / 2);
+
+            bg.animate(
+              [{ opacity: 1 }, { opacity: 0 }],
+              { duration: 520, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
+            );
+
+            const flyAnim = anchor.animate(
+              [
+                { transform: 'translate3d(0px, 0px, 0px)' },
+                { transform: 'translate3d(' + dx + 'px, ' + dy + 'px, 0px)' }
+              ],
+              { duration: 680, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+            );
+
+            flyAnim.onfinish = () => {
+              window.parent.requestAnimationFrame(() => {
+                finishCleanup(doc, anchor, bg, slot);
+              });
+            };
           };
+        } catch (err) {
+          finishCleanup(doc, anchor, bg, slot);
+        }
+      };
 
-          const finishCleanup = (doc, anchor, bg, iconWrap, slot) => {
-            if (!anchor || !anchor.parentNode) return;
-            const img = iconWrap ? iconWrap.querySelector('img') : null;
-            if (img && slot) {
-              slot.innerHTML = '';
-              slot.appendChild(img);
-            }
-            anchor.remove();
-            if (bg && bg.parentNode) bg.remove();
-          };
+      runSplash();
+    })();
+    </script>
+    """.replace("__CROWN_HTML__", json.dumps(crown_img_tag(74))).replace("__STAR_HTML__", json.dumps(STAR_SPARKLE_SVG))
 
-          const runSplash = () => {
-            let doc;
-            try { doc = window.parent.document; } catch (e) { return; }
-            const bg = doc.getElementById('crown-splash-bg');
-            const anchor = doc.getElementById('crown-splash-anchor');
-            const iconWrap = doc.getElementById('crown-splash-icon');
-            const glint = doc.getElementById('crown-splash-glint');
-            const star = doc.getElementById('crown-splash-star');
-            const word = doc.getElementById('crown-splash-word');
-            const slot = doc.getElementById('crown-welcome-slot');
-
-            if (!bg || !anchor || !iconWrap || !word || !slot) {
-              if (attempts < 60) {
-                attempts++;
-                requestAnimationFrame(runSplash);
-              }
-              return;
-            }
-            if (anchor.dataset.running === '1') return;
-            anchor.dataset.running = '1';
-
-            playMetallicSparkleAudio();
-            setTimeout(() => finishCleanup(doc, anchor, bg, iconWrap, slot), 3700);
-
-            try {
-              iconWrap.animate(
-                [
-                  { opacity: 0, transform: 'scale(0.76)' },
-                  { opacity: 1, transform: 'scale(1)' }
-                ],
-                { duration: 360, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
-              );
-
-              if (glint) {
-                glint.animate(
-                  [
-                    { transform: 'translate3d(-70px, 0, 0) skewX(-24deg)', opacity: 0, offset: 0 },
-                    { opacity: 1, offset: 0.16 },
-                    { opacity: 1, offset: 0.84 },
-                    { transform: 'translate3d(210px, 0, 0) skewX(-24deg)', opacity: 0, offset: 1 }
-                  ],
-                  { delay: 500, duration: 580, easing: 'cubic-bezier(0.25, 0.9, 0.3, 1)', fill: 'forwards' }
-                );
-              }
-
-              if (star) {
-                star.animate(
-                  [
-                    { transform: 'scale(0) rotate(-18deg)', opacity: 0, offset: 0 },
-                    { transform: 'scale(1.22) rotate(10deg)', opacity: 1, offset: 0.34, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
-                    { transform: 'scale(0.96) rotate(22deg)', opacity: 1, offset: 0.68 },
-                    { transform: 'scale(0) rotate(42deg)', opacity: 0, offset: 1, easing: 'cubic-bezier(0.55, 0, 0.45, 1)' }
-                  ],
-                  { delay: 980, duration: 760, fill: 'forwards' }
-                );
-              }
-
-              const wordAnim = word.animate(
-                [
-                  { transform: 'translate3d(0, -115%, 0)', opacity: 0, offset: 0 },
-                  { transform: 'translate3d(0, 0%, 0)', opacity: 1, offset: 0.28, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
-                  { transform: 'translate3d(0, 0%, 0)', opacity: 1, offset: 0.76 },
-                  { transform: 'translate3d(0, -115%, 0)', opacity: 0, offset: 1, easing: 'cubic-bezier(0.55, 0, 0.45, 1)' }
-                ],
-                { delay: 280, duration: 1850, fill: 'forwards' }
-              );
-
-              wordAnim.onfinish = () => {
-                iconWrap.style.background = 'transparent';
-                const aRect = anchor.getBoundingClientRect();
-                const sRect = slot.getBoundingClientRect();
-                const dx = (sRect.left + sRect.width / 2) - (aRect.left + aRect.width / 2);
-                const dy = (sRect.top + sRect.height / 2) - (aRect.top + aRect.height / 2);
-
-                bg.animate(
-                  [{ opacity: 1 }, { opacity: 0 }],
-                  { duration: 520, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
-                );
-
-                const flyAnim = anchor.animate(
-                  [
-                    { transform: 'translate3d(0px, 0px, 0px)' },
-                    { transform: 'translate3d(' + dx + 'px, ' + dy + 'px, 0px)' }
-                  ],
-                  { duration: 680, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
-                );
-
-                flyAnim.onfinish = () => {
-                  window.parent.requestAnimationFrame(() => {
-                    finishCleanup(doc, anchor, bg, iconWrap, slot);
-                  });
-                };
-              };
-            } catch (err) {
-              finishCleanup(doc, anchor, bg, iconWrap, slot);
-            }
-          };
-
-          runSplash();
-        })();
-        </script>
-        """,
-        height=0,
-    )
+    components.html(splash_script, height=0)
