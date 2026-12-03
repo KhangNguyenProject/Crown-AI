@@ -2,6 +2,7 @@ import os, json, uuid, base64, textwrap
 from functools import lru_cache
 import requests
 import streamlit as st
+import streamlit.components.v1 as components
 from PIL import Image, ImageDraw
 
 # ==========================================
@@ -130,9 +131,13 @@ UI_TEXT = {
 }
 
 # ==========================================
-# 3. THEME CSS & WHITE-BACKGROUND SPLASH INTRO
+# 3. PAGE CONFIG, THEME CSS & MORPHING SPLASH INTRO
 # ==========================================
 st.set_page_config(page_title="Crown", page_icon=CROWN_ICON, layout="wide", initial_sidebar_state="expanded")
+
+just_played_splash = not st.session_state.get("splash_played", False)
+if just_played_splash:
+    st.session_state.splash_played = True
 
 CUSTOM_CSS = f"""
 <style>
@@ -163,21 +168,27 @@ div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-topbar
 div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-mode-dropdown-anchor) {{ background-color:#FFFFFF !important; border:1.5px solid #E4CD88 !important; border-radius:16px !important; padding:1.1rem 1.25rem 1.2rem 1.25rem !important; margin-bottom:1rem !important; box-shadow:0 10px 28px rgba(212,167,44,0.12) !important; }}
 div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-tx-anchor) {{ background-color:#FCF9F0 !important; border:1.5px solid #D4A72C !important; border-radius:14px !important; padding:1rem 1.15rem !important; margin-top:0.75rem !important; }}
 
-/* Welcome Center (Icon Only, No "Crown" Text) */
+/* Welcome Center (Icon Only, Synced with Splash Landing) */
 .crown-welcome {{ text-align:center; padding:2.8rem 1rem 1.6rem 1rem; }}
 .crown-welcome-icon {{ display:flex; justify-content:center; align-items:center; margin-bottom:0.85rem; }}
+.crown-welcome-icon.splash-sync {{ opacity:0; animation:crownWelcomeIconSync 3.8s linear forwards; }}
 .crown-welcome-sub {{ font-size:1rem; color:#4A4A4A; margin-bottom:1.4rem; line-height:1.5; }}
 
-/* White-Background Splash Intro Animation */
-.crown-splash-overlay {{ position:fixed; top:0; left:0; right:0; bottom:0; width:100vw; height:100vh; background:#FFFFFF !important; background-color:#FFFFFF !important; color-scheme:light !important; z-index:99999999; display:flex; justify-content:center; align-items:center; pointer-events:none; animation:crownSplashOverlayFade 3.6s cubic-bezier(0.4,0,0.2,1) forwards; }}
-.crown-splash-stage {{ display:flex; align-items:center; justify-content:center; background:transparent !important; }}
-.crown-splash-icon-wrap {{ position:relative; z-index:2; background:#FFFFFF !important; background-color:#FFFFFF !important; padding:6px; display:flex; align-items:center; justify-content:center; animation:crownSplashIconAnim 3.6s cubic-bezier(0.4,0,0.2,1) forwards; }}
-.crown-splash-text-mask {{ position:relative; z-index:1; overflow:hidden; display:flex; align-items:center; max-width:0px; margin-left:0px; animation:crownSplashMaskAnim 3.6s cubic-bezier(0.65,0,0.35,1) forwards; }}
-.crown-splash-word {{ font-family:'Inter',system-ui,-apple-system,sans-serif; font-size:2.6rem; font-weight:700; letter-spacing:-0.6px; color:#111111 !important; white-space:nowrap; padding-right:4px; opacity:0; transform:translateX(-105%); animation:crownSplashWordAnim 3.6s cubic-bezier(0.65,0,0.35,1) forwards; }}
-@keyframes crownSplashIconAnim {{ 0% {{ opacity:0; transform:scale(0.76); }} 14% {{ opacity:1; transform:scale(1); }} 80% {{ opacity:1; transform:scale(1); }} 100% {{ opacity:0; transform:scale(0.94); }} }}
-@keyframes crownSplashMaskAnim {{ 0%,18% {{ max-width:0px; margin-left:0px; }} 36%,58% {{ max-width:175px; margin-left:12px; }} 76%,100% {{ max-width:0px; margin-left:0px; }} }}
-@keyframes crownSplashWordAnim {{ 0%,18% {{ transform:translateX(-105%); opacity:0; }} 36%,58% {{ transform:translateX(0%); opacity:1; }} 75%,100% {{ transform:translateX(-105%); opacity:0; }} }}
-@keyframes crownSplashOverlayFade {{ 0%,80% {{ opacity:1; visibility:visible; }} 99% {{ opacity:0; visibility:visible; }} 100% {{ opacity:0; visibility:hidden; }} }}
+/* White-Background Splash Intro -> Icon Glides Directly Into Chat Center */
+.crown-splash-bg {{ position:fixed; top:0; left:0; right:0; bottom:0; background:#FFFFFF !important; color-scheme:light !important; z-index:9999998; pointer-events:none; animation:crownSplashBgFade 3.8s cubic-bezier(0.4,0,0.2,1) forwards; }}
+.crown-splash-fg {{ position:fixed; top:0; left:0; right:0; bottom:0; z-index:9999999; display:flex; justify-content:center; align-items:center; pointer-events:none; --fly-x:0px; --fly-y:-90px; --fly-scale:1; animation:crownSplashFgHide 3.8s linear forwards; }}
+.crown-splash-stage {{ display:flex; align-items:center; justify-content:center; will-change:transform; animation:crownSplashStageFly 3.8s linear forwards; }}
+.crown-splash-icon-wrap {{ position:relative; z-index:2; background-color:#FFFFFF; padding:6px; display:flex; align-items:center; justify-content:center; animation:crownSplashIconAnim 3.8s cubic-bezier(0.4,0,0.2,1) forwards; }}
+.crown-splash-text-mask {{ position:relative; z-index:1; overflow:hidden; display:flex; align-items:center; max-width:0px; margin-left:0px; animation:crownSplashMaskAnim 3.8s cubic-bezier(0.65,0,0.35,1) forwards; }}
+.crown-splash-word {{ font-family:'Inter',system-ui,-apple-system,sans-serif; font-size:2.6rem; font-weight:700; letter-spacing:-0.6px; color:#111111 !important; white-space:nowrap; padding-right:4px; opacity:0; transform:translateX(-105%); animation:crownSplashWordAnim 3.8s cubic-bezier(0.65,0,0.35,1) forwards; }}
+
+@keyframes crownSplashBgFade {{ 0%,72% {{ opacity:1; visibility:visible; }} 94% {{ opacity:0; visibility:visible; }} 100% {{ opacity:0; visibility:hidden; }} }}
+@keyframes crownSplashFgHide {{ 0%,96% {{ opacity:1; visibility:visible; }} 99% {{ opacity:0; visibility:visible; }} 100% {{ opacity:0; visibility:hidden; }} }}
+@keyframes crownSplashStageFly {{ 0%,72% {{ transform:translate3d(0px,0px,0px) scale(1); animation-timing-function:cubic-bezier(0.22,1,0.36,1); }} 95%,100% {{ transform:translate3d(var(--fly-x),var(--fly-y),0px) scale(var(--fly-scale)); }} }}
+@keyframes crownSplashIconAnim {{ 0% {{ opacity:0; transform:scale(0.76); background-color:#FFFFFF; }} 13%,70% {{ opacity:1; transform:scale(1); background-color:#FFFFFF; }} 71%,100% {{ opacity:1; transform:scale(1); background-color:transparent; }} }}
+@keyframes crownSplashMaskAnim {{ 0%,17% {{ max-width:0px; margin-left:0px; }} 34%,53% {{ max-width:175px; margin-left:12px; }} 69%,100% {{ max-width:0px; margin-left:0px; }} }}
+@keyframes crownSplashWordAnim {{ 0%,17% {{ transform:translateX(-105%); opacity:0; }} 34%,53% {{ transform:translateX(0%); opacity:1; }} 68%,100% {{ transform:translateX(-105%); opacity:0; }} }}
+@keyframes crownWelcomeIconSync {{ 0%,94% {{ opacity:0; }} 95%,100% {{ opacity:1; }} }}
 
 /* Buttons, Messages & Bottom Dock */
 .stMainBlockContainer div.stButton > button {{ background-color:#FBF5E2 !important; color:#111111 !important; border:1px solid #E3C97B !important; border-radius:12px !important; font-weight:500 !important; line-height:1.45 !important; }}
@@ -205,9 +216,19 @@ div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-bottom
 .sub-price {{ font-size:1.3rem; font-weight:700; color:#9A740E; margin-bottom:0.45rem; }}
 .sub-desc {{ font-size:0.88rem; color:#222222; line-height:1.55; }}
 .attach-badge {{ display:inline-block; background-color:#FBF5E2; border:1px solid #DFC477; color:#111111; border-radius:8px; padding:4px 10px; font-size:0.82rem; margin-bottom:6px; }}
+iframe[height="0"] {{ display:block; height:0 !important; width:0 !important; border:0 !important; }}
 </style>
 """
-render_html(CUSTOM_CSS)
+
+SPLASH_HTML = (
+    f'<div class="crown-splash-bg"></div>'
+    f'<div class="crown-splash-fg"><div class="crown-splash-stage">'
+    f'<div class="crown-splash-icon-wrap">{crown_img_tag(74)}</div>'
+    f'<div class="crown-splash-text-mask"><span class="crown-splash-word">Crown</span></div>'
+    f'</div></div>'
+) if just_played_splash else ""
+
+render_html(CUSTOM_CSS + SPLASH_HTML)
 
 # ==========================================
 # 4. CREDENTIALS & CLOUDFLARE AI HELPERS
@@ -309,12 +330,8 @@ def stream_cloudflare_response(token, account_id, chat_messages, uploaded_file, 
                 continue
 
 # ==========================================
-# 5. SESSION STATE & WHITE-BG SPLASH INTRO
+# 5. SESSION STATE
 # ==========================================
-if not st.session_state.get("splash_played", False):
-    render_html(f'<div class="crown-splash-overlay"><div class="crown-splash-stage"><div class="crown-splash-icon-wrap">{crown_img_tag(72)}</div><div class="crown-splash-text-mask"><span class="crown-splash-word">Crown</span></div></div></div>')
-    st.session_state.splash_played = True
-
 if "chats" not in st.session_state:
     init_id = str(uuid.uuid4())
     st.session_state.chats = {init_id: {"title": "New Chat", "messages": []}}
@@ -433,7 +450,8 @@ if not cf_token or not cf_account_id:
 chat_container = st.container()
 with chat_container:
     if not current_chat["messages"]:
-        render_html(f'<div class="crown-welcome"><div class="crown-welcome-icon">{crown_img_tag(74)}</div><div class="crown-welcome-sub">{T["welcome_sub"]}</div></div>')
+        icon_cls = "crown-welcome-icon splash-sync" if just_played_splash else "crown-welcome-icon"
+        render_html(f'<div class="crown-welcome"><div class="{icon_cls}">{crown_img_tag(74)}</div><div class="crown-welcome-sub">{T["welcome_sub"]}</div></div>')
         cols = st.columns(2)
         for i, (st_title, st_prompt) in enumerate(T["suggestions"]):
             if cols[i % 2].button(f"{st_title}\n\n{st_prompt}", key=f"sug_{i}", use_container_width=True):
@@ -517,3 +535,33 @@ if prompt:
         if af is not None:
             st.session_state.uploader_key += 1
         st.rerun()
+
+# ==========================================
+# 10. PIXEL-EXACT SPLASH LANDING COORDINATE SYNC
+# ==========================================
+if just_played_splash:
+    components.html("""
+    <script>
+    (function() {
+      const syncSplash = () => {
+        try {
+          const doc = window.parent.document;
+          const fg = doc.querySelector('.crown-splash-fg');
+          const target = doc.querySelector('.crown-welcome-icon img');
+          if (!fg || !target) return;
+          const fRect = fg.getBoundingClientRect();
+          const tRect = target.getBoundingClientRect();
+          if (tRect.width === 0 || tRect.height === 0) return;
+          const dx = (tRect.left + tRect.width / 2) - (fRect.left + fRect.width / 2);
+          const dy = (tRect.top + tRect.height / 2) - (fRect.top + fRect.height / 2);
+          const scale = tRect.width / 74;
+          fg.style.setProperty('--fly-x', dx.toFixed(1) + 'px');
+          fg.style.setProperty('--fly-y', dy.toFixed(1) + 'px');
+          fg.style.setProperty('--fly-scale', scale.toFixed(3));
+        } catch (e) {}
+      };
+      [0, 120, 350, 750, 1400, 2100].forEach(ms => setTimeout(syncSplash, ms));
+      window.parent.addEventListener('resize', syncSplash);
+    })();
+    </script>
+    """, height=0)
