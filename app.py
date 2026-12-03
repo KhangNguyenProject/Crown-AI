@@ -1,4 +1,4 @@
-import io, os, json, uuid, base64, textwrap
+import os, json, uuid, base64, tempfile, textwrap
 from functools import lru_cache
 import requests
 import streamlit as st
@@ -6,7 +6,7 @@ import streamlit.components.v1 as components
 from PIL import Image, ImageDraw
 
 # ==========================================
-# 1. CROWN ICON & ASSETS
+# 1. CROWN ICON & AVATAR ASSETS
 # ==========================================
 CROWN_PATHS = """
   <path d="M22 72 L10 35 L33 53 L36 22 L53 49 L60 15 L67 49 L84 22 L87 53 L110 35 L98 72 Q60 63 22 72 Z" fill="#D4A72C"/>
@@ -77,63 +77,58 @@ def crown_img_tag(size: int) -> str:
     )
 
 def render_html(html_block: str):
-    cleaned = "\n".join(line.lstrip() for line in textwrap.dedent(html_block).strip().splitlines())
-    st.markdown(cleaned, unsafe_allow_html=True)
+    lines = [line.strip() for line in textwrap.dedent(html_block).strip().splitlines() if line.strip()]
+    st.markdown("\n".join(lines), unsafe_allow_html=True)
 
 @lru_cache(maxsize=1)
-def get_crown_avatar_bytes() -> bytes:
-    """Render high-DPI PNG bytes with safe circular padding so chat avatars never clip or break."""
+def _build_avatar_images():
+    # Crown Avatar PNG (256 -> 128 anti-aliased)
     size = 256
-    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    # Soft warm-ivory medallion with metallic gold rim so circular avatar framing stays crisp
+    c_img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(c_img)
     d.ellipse([8, 8, size - 8, size - 8], fill=(253, 249, 236, 255), outline=(212, 167, 44, 255), width=8)
-
-    gold = (212, 167, 44, 255)
-    l_gold = (238, 203, 98, 255)
-    scale = 1.48
-    ox, oy = 39.0, 52.0
+    gold, l_gold = (212, 167, 44, 255), (238, 203, 98, 255)
+    scale, ox, oy = 1.48, 39.0, 52.0
 
     def pt(x: float, y: float):
         return (ox + x * scale, oy + y * scale)
 
     body = [(22, 72), (10, 35), (33, 53), (36, 22), (53, 49), (60, 15), (67, 49), (84, 22), (87, 53), (110, 35), (98, 72), (60, 65)]
     d.polygon([pt(x, y) for x, y in body], fill=gold)
-
     for cx, cy, r in [(9.5, 33, 5.5), (35.5, 20, 5.8), (60, 12.5, 6.2), (84.5, 20, 5.8), (110.5, 33, 5.5)]:
         px, py = pt(cx, cy)
         pr = r * scale
         d.ellipse([px - pr, py - pr, px + pr, py + pr], fill=gold)
-
     band1 = [(23.5, 75.5), (60, 68.5), (96.5, 75.5), (94.5, 85.5), (60, 78.5), (25.5, 85.5)]
     d.polygon([pt(x, y) for x, y in band1], fill=gold)
-
     for dx, dy, rx, ry in [(60, 76.8, 8.2, 3.8), (41.5, 78.2, 6.8, 3.2), (78.5, 78.2, 6.8, 3.2)]:
         d.polygon([pt(dx, dy - ry), pt(dx + rx, dy), pt(dx, dy + ry), pt(dx - rx, dy)], fill=l_gold)
-
     band2 = [(26.5, 88.5), (60, 81.8), (93.5, 88.5), (92.2, 92.8), (60, 86.2), (27.8, 92.8)]
     d.polygon([pt(x, y) for x, y in band2], fill=gold)
+    crown_final = c_img.resize((128, 128), Image.Resampling.LANCZOS)
 
-    out = img.resize((128, 128), Image.Resampling.LANCZOS)
-    buf = io.BytesIO()
-    out.save(buf, format="PNG")
-    return buf.getvalue()
-
-@lru_cache(maxsize=1)
-def get_user_avatar_bytes() -> bytes:
+    # User Avatar PNG
     s = 4
-    img = Image.new("RGBA", (64 * s, 64 * s), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    d.ellipse([2 * s, 2 * s, 62 * s, 62 * s], fill=(247, 239, 214, 255), outline=(212, 167, 44, 255), width=2 * s)
-    d.ellipse([23 * s, 16 * s, 41 * s, 34 * s], fill=(34, 34, 34, 255))
-    d.pieslice([13 * s, 37 * s, 51 * s, 68 * s], 180, 360, fill=(34, 34, 34, 255))
-    out = img.resize((96, 96), Image.Resampling.LANCZOS)
-    buf = io.BytesIO()
-    out.save(buf, format="PNG")
-    return buf.getvalue()
+    u_img = Image.new("RGBA", (64 * s, 64 * s), (0, 0, 0, 0))
+    du = ImageDraw.Draw(u_img)
+    du.ellipse([2 * s, 2 * s, 62 * s, 62 * s], fill=(247, 239, 214, 255), outline=(212, 167, 44, 255), width=2 * s)
+    du.ellipse([23 * s, 16 * s, 41 * s, 34 * s], fill=(34, 34, 34, 255))
+    du.pieslice([13 * s, 37 * s, 51 * s, 68 * s], 180, 360, fill=(34, 34, 34, 255))
+    user_final = u_img.resize((96, 96), Image.Resampling.LANCZOS)
 
-CROWN_ICON = get_crown_avatar_bytes()
-USER_ICON = get_user_avatar_bytes()
+    return crown_final, user_final
+
+def get_avatar_paths():
+    tmp_dir = tempfile.gettempdir()
+    c_path = os.path.join(tmp_dir, "crown_assistant_avatar_v4.png")
+    u_path = os.path.join(tmp_dir, "crown_user_avatar_v4.png")
+    if not os.path.exists(c_path) or not os.path.exists(u_path):
+        c_img, u_img = _build_avatar_images()
+        c_img.save(c_path, format="PNG")
+        u_img.save(u_path, format="PNG")
+    return c_path, u_path
+
+CROWN_ICON_PATH, USER_ICON_PATH = get_avatar_paths()
 
 # ==========================================
 # 2. BILINGUAL DICTIONARY
@@ -202,7 +197,7 @@ UI_TEXT = {
 # ==========================================
 # 3. PAGE CONFIG, METALLIC GOLD THEME & SPLASH
 # ==========================================
-st.set_page_config(page_title="Crown", page_icon=CROWN_ICON, layout="wide", initial_sidebar_state="expanded")
+st.set_page_config(page_title="Crown", page_icon=CROWN_ICON_PATH, layout="wide", initial_sidebar_state="expanded")
 
 just_played_splash = not st.session_state.get("splash_played", False)
 if just_played_splash:
@@ -215,15 +210,11 @@ CUSTOM_CSS = """
 html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] { background-color:#FFFFFF !important; color:#111111 !important; font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif !important; }
 [data-testid="stHeader"] { background-color:rgba(255,255,255,0.92) !important; border-bottom:1px solid #F1E9D2 !important; }
 .stMainBlockContainer { max-width:860px !important; margin:0 auto !important; padding-top:1.4rem !important; padding-bottom:1rem !important; min-height:94vh; display:flex; flex-direction:column; }
-
-/* Sidebar */
 [data-testid="stSidebar"] { background-color:#FCFBF7 !important; border-right:1px solid #EFE5C8 !important; }
 [data-testid="stSidebar"] p, [data-testid="stSidebar"] span, [data-testid="stSidebar"] label, [data-testid="stSidebar"] button { color:#111111 !important; line-height:1.4 !important; }
 .sidebar-brand { display:flex; align-items:center; gap:10px; padding:4px 2px 12px 2px; }
 .sidebar-brand-name { font-size:1.3rem; font-weight:700; color:#111111 !important; letter-spacing:-0.3px; }
 .sidebar-section-title { font-size:0.78rem; font-weight:700; color:#5C5338 !important; text-transform:uppercase; letter-spacing:0.5px; margin:16px 0 8px 4px; }
-
-/* Sidebar New Chat Button - Metallic Gold */
 [data-testid="stSidebar"] div.stButton:first-of-type > button {
   background:linear-gradient(135deg, #EDD074 0%, #D4A72C 55%, #C1921B 100%) !important;
   border:1px solid #A87D12 !important;
@@ -242,8 +233,6 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] { backgro
   background:linear-gradient(135deg, #F4DC8B 0%, #DFB336 55%, #CC9D22 100%) !important;
   border-color:#8F680B !important;
 }
-
-/* Sidebar History Items */
 [data-testid="stSidebar"] div.stButton:not(:first-of-type) > button { background-color:transparent !important; border:1px solid transparent !important; border-radius:10px !important; color:#1A1A1A !important; text-align:left !important; justify-content:flex-start !important; padding:0.45rem 0.75rem !important; font-size:0.88rem !important; font-weight:400 !important; }
 [data-testid="stSidebar"] div.stButton:not(:first-of-type) > button:hover { background-color:#F5E5B2 !important; }
 [data-testid="stSidebar"] div.stButton:not(:first-of-type) > button[kind="primary"] {
@@ -252,11 +241,9 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] { backgro
   color:#111111 !important;
   font-weight:600 !important;
 }
-
-/* Topbar & Mode Panel */
 .crown-topbar-divider { border-bottom:1px solid #F2EAD3; margin:0.45rem 0 0.75rem 0; }
 .crown-pill { display:inline-block; font-size:0.78rem; font-weight:600; color:#111111; background:linear-gradient(135deg, #F6E4A6 0%, #E7C45B 100%); border:1px solid #C69820; border-radius:999px; padding:4px 12px; line-height:1.4; }
-div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-topbar-anchor) div.stButton > button {
+div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor) div.stButton > button {
   background:linear-gradient(135deg, #EDD074 0%, #D4A72C 60%, #C2941D 100%) !important;
   border:1px solid #A87D12 !important;
   border-radius:999px !important;
@@ -269,19 +256,15 @@ div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-topbar
   line-height:1.35 !important;
   box-shadow:0 2px 6px rgba(212,167,44,0.24) !important;
 }
-div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-topbar-anchor) div.stButton > button:hover {
+div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor) div.stButton > button:hover {
   background:linear-gradient(135deg, #F5DD8E 0%, #E0B437 60%, #CE9F24 100%) !important;
   border-color:#8F680B !important;
 }
-div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-mode-dropdown-anchor) { background-color:#FFFFFF !important; border:1.5px solid #D4A72C !important; border-radius:16px !important; padding:1.1rem 1.25rem 1.2rem 1.25rem !important; margin-bottom:1rem !important; box-shadow:0 10px 28px rgba(212,167,44,0.16) !important; }
-div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-tx-anchor) { background-color:#FCF9F0 !important; border:1.5px solid #D4A72C !important; border-radius:14px !important; padding:1rem 1.15rem !important; margin-top:0.75rem !important; }
-
-/* Welcome Center Slot */
+div[data-testid="stVerticalBlock"]:has(span.crown-mode-dropdown-anchor) { background-color:#FFFFFF !important; border:1.5px solid #D4A72C !important; border-radius:16px !important; padding:1.1rem 1.25rem 1.2rem 1.25rem !important; margin-bottom:1rem !important; box-shadow:0 10px 28px rgba(212,167,44,0.16) !important; }
+div[data-testid="stVerticalBlock"]:has(span.crown-tx-anchor) { background-color:#FCF9F0 !important; border:1.5px solid #D4A72C !important; border-radius:14px !important; padding:1rem 1.15rem !important; margin-top:0.75rem !important; }
 .crown-welcome { text-align:center; padding:2.8rem 1rem 1.6rem 1rem; }
 .crown-welcome-slot { width:74px; height:74px; margin:0 auto 0.85rem auto; display:flex; justify-content:center; align-items:center; }
 .crown-welcome-sub { font-size:1rem; color:#4A4A4A; margin-bottom:1.4rem; line-height:1.5; }
-
-/* Unified GPU Splash: Vertical Text Drop + White-on-Gold Glint + 4-Point White-Gold Star */
 .crown-splash-bg { position:fixed; inset:0; background:#FFFFFF !important; color-scheme:light !important; z-index:9999998; pointer-events:none; will-change:opacity; }
 .crown-splash-anchor { position:fixed; left:50vw; top:50vh; width:74px; height:74px; margin-left:-37px; margin-top:-37px; z-index:9999999; pointer-events:none; will-change:transform; }
 .crown-splash-icon { position:relative; z-index:2; width:74px; height:74px; background:#FFFFFF; display:flex; align-items:center; justify-content:center; will-change:transform,opacity; }
@@ -298,27 +281,13 @@ div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-tx-anc
 }
 .crown-splash-glint-beam {
   position:absolute; top:-20%; left:-65%; width:58%; height:140%;
-  background:linear-gradient(
-    90deg,
-    rgba(255,255,255,0) 0%,
-    rgba(255,255,255,0.48) 28%,
-    rgba(255,255,255,1) 50%,
-    rgba(255,255,255,0.48) 72%,
-    rgba(255,255,255,0) 100%
-  );
+  background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.48) 28%, rgba(255,255,255,1) 50%, rgba(255,255,255,0.48) 72%, rgba(255,255,255,0) 100%);
   transform:translate3d(-70px,0,0) skewX(-24deg);
   will-change:transform,opacity;
 }
 .crown-splash-star {
-  position:absolute;
-  top:-9px;
-  right:-9px;
-  width:34px;
-  height:34px;
-  z-index:4;
-  pointer-events:none;
-  opacity:0;
-  transform:scale(0) rotate(-18deg);
+  position:absolute; top:-9px; right:-9px; width:34px; height:34px; z-index:4; pointer-events:none;
+  opacity:0; transform:scale(0) rotate(-18deg);
   filter:drop-shadow(0 0 6px rgba(255,255,255,0.95)) drop-shadow(0 0 11px rgba(212,167,44,0.85));
   will-change:transform,opacity;
 }
@@ -334,8 +303,6 @@ div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-tx-anc
   opacity:0; transform:translate3d(0,-115%,0);
   will-change:transform,opacity;
 }
-
-/* All Colored Action Buttons - Metallic Gold (Vàng Kim) */
 .stMainBlockContainer div.stButton > button {
   background:linear-gradient(135deg, #F4DF95 0%, #E4BE53 60%, #D4A72C 100%) !important;
   color:#111111 !important;
@@ -361,15 +328,11 @@ div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-tx-anc
   background:linear-gradient(135deg, #F1D372 0%, #DFB336 55%, #CA9A20 100%) !important;
   border-color:#845F08 !important;
 }
-
-/* Messages & Avatars */
 [data-testid="stChatMessage"] { background-color:#FFFFFF !important; color:#111111 !important; border:none !important; padding:0.85rem 0.25rem !important; line-height:1.6 !important; }
 [data-testid="stChatMessage"] p, [data-testid="stChatMessage"] li, [data-testid="stChatMessage"] span, [data-testid="stChatMessage"] h1, [data-testid="stChatMessage"] h2, [data-testid="stChatMessage"] h3 { color:#111111 !important; line-height:1.6 !important; }
 [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) { background-color:#FCF9F0 !important; border:1px solid #EFE4C4 !important; border-radius:16px !important; padding:0.85rem 1.15rem !important; margin:0.45rem 0 !important; }
 [data-testid="stChatMessageAvatarAssistant"] img, [data-testid="stChatMessageAvatarUser"] img { object-fit:contain !important; border-radius:50% !important; }
-
-/* Bottom Composer & Metallic Gold Controls */
-div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-bottom-anchor) { position:sticky !important; bottom:0 !important; background-color:#FFFFFF !important; border-top:1px solid #F3ECD8 !important; padding:0.85rem 0 !important; margin-top:auto !important; z-index:99 !important; }
+div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor) { position:sticky !important; bottom:0 !important; background-color:#FFFFFF !important; border-top:1px solid #F3ECD8 !important; padding:0.85rem 0 !important; margin-top:auto !important; z-index:99 !important; }
 div[data-testid="stPopover"] > button {
   width:44px !important; height:44px !important; min-height:44px !important;
   border-radius:12px !important;
@@ -385,7 +348,7 @@ div[data-testid="stPopover"] > button:hover {
   border-color:#8F680B !important;
 }
 div[data-testid="stPopover"] > button svg { display:none !important; }
-div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-bottom-anchor) div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor) div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
   background:linear-gradient(135deg, #EDD074 0%, #D4A72C 60%, #C1921B 100%) !important;
   border:1px solid #A87D12 !important;
   border-radius:12px !important;
@@ -394,8 +357,8 @@ div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-bottom
   color:#111111 !important; font-weight:700 !important; line-height:1.4 !important;
   box-shadow:0 2px 6px rgba(212,167,44,0.24) !important;
 }
-div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-bottom-anchor) div[data-testid="stSelectbox"] div[data-baseweb="select"] span,
-div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-bottom-anchor) div[data-testid="stSelectbox"] svg { color:#111111 !important; fill:#111111 !important; line-height:1.4 !important; overflow:visible !important; }
+div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor) div[data-testid="stSelectbox"] div[data-baseweb="select"] span,
+div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor) div[data-testid="stSelectbox"] svg { color:#111111 !important; fill:#111111 !important; line-height:1.4 !important; overflow:visible !important; }
 [data-testid="stPopoverBody"] { background-color:#FFFFFF !important; border:1px solid #D4A72C !important; border-radius:14px !important; color:#111111 !important; box-shadow:0 8px 24px rgba(0,0,0,0.08) !important; }
 [data-testid="stPopoverBody"] p, [data-testid="stPopoverBody"] label, [data-testid="stPopoverBody"] span { color:#111111 !important; }
 [data-testid="stChatInput"] { background-color:#FFFFFF !important; border:1.5px solid #D4A72C !important; border-radius:14px !important; }
@@ -408,8 +371,6 @@ div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-bottom
   border-radius:10px !important;
 }
 [data-testid="stChatInputSubmitButton"] svg { fill:#111111 !important; color:#111111 !important; }
-
-/* Subscription Cards */
 .sub-card { background-color:#FCF9F0; border:1px solid #E4CD88; border-radius:14px; padding:1rem 1.15rem; margin-bottom:0.65rem; }
 .sub-card-bright { background-color:#FBF4DC; border:1.5px solid #D4A72C; border-radius:14px; padding:1rem 1.15rem; margin-bottom:0.65rem; }
 .sub-title { font-size:1.12rem; font-weight:700; color:#111111; margin-bottom:0.15rem; }
@@ -574,7 +535,13 @@ defaults = {
 for k, v in defaults.items():
     st.session_state.setdefault(k, v)
 
-T = UI_TEXT[st.session_state.ui_language]
+if st.session_state.current_chat_id not in st.session_state.chats:
+    st.session_state.current_chat_id = list(st.session_state.chats.keys())[-1]
+
+active_lang = st.session_state.get("ui_language")
+if active_lang not in UI_TEXT:
+    active_lang = "Việt"
+T = UI_TEXT[active_lang]
 
 # ==========================================
 # 6. LEFT SIDEBAR
@@ -714,8 +681,9 @@ with chat_container:
                 st.session_state.pending_prompt = st_prompt
                 st.rerun()
     else:
+        crown_av, user_av = get_avatar_paths()
         for msg in current_chat["messages"]:
-            with st.chat_message(msg["role"], avatar=USER_ICON if msg["role"] == "user" else CROWN_ICON):
+            with st.chat_message(msg["role"], avatar=user_av if msg["role"] == "user" else crown_av):
                 st.markdown(msg["content"])
                 if msg.get("image_bytes"):
                     st.image(msg["image_bytes"], use_container_width=True)
@@ -763,10 +731,11 @@ if prompt:
         af = st.session_state.get(f"uploader_{st.session_state.uploader_key}")
         disp = p_str + (f"\n\n*{T['attach_badge']} `{af.name}`*" if af is not None else "")
         current_chat["messages"].append({"role": "user", "content": disp})
+        crown_av, user_av = get_avatar_paths()
         with chat_container:
-            with st.chat_message("user", avatar=USER_ICON):
+            with st.chat_message("user", avatar=user_av):
                 st.markdown(disp)
-            with st.chat_message("assistant", avatar=CROWN_ICON):
+            with st.chat_message("assistant", avatar=crown_av):
                 ph, final_reply, img_out = st.empty(), "", None
                 try:
                     if st.session_state.create_image_mode:
@@ -789,7 +758,7 @@ if prompt:
                             st.session_state.active_plan,
                             st.session_state.use_search,
                             st.session_state.deep_research,
-                            st.session_state.ui_language,
+                            active_lang,
                         ):
                             final_reply = str(part)
                             ph.markdown(final_reply + " ▌")
@@ -807,7 +776,7 @@ if prompt:
         st.rerun()
 
 # ==========================================
-# 10. SINGLE-TIMELINE GPU CHOREOGRAPHY + 4-POINT STAR
+# 10. SINGLE-TIMELINE GPU CHOREOGRAPHY + METALLIC SPARKLE AUDIO
 # ==========================================
 if just_played_splash:
     components.html(
@@ -815,6 +784,108 @@ if just_played_splash:
         <script>
         (function() {
           let attempts = 0;
+
+          const playMetallicSparkleAudio = () => {
+            try {
+              const win = window.parent || window;
+              const AudioCtx = win.AudioContext || win.webkitAudioContext;
+              if (!AudioCtx) return;
+              const ctx = new AudioCtx();
+
+              const scheduleChimes = () => {
+                const now = ctx.currentTime;
+
+                // Master high-shelf sheen + subtle stereo shimmer
+                const master = ctx.createGain();
+                master.gain.setValueAtTime(0.22, now);
+
+                const hiShelf = ctx.createBiquadFilter();
+                hiShelf.type = 'highshelf';
+                hiShelf.frequency.setValueAtTime(2400, now);
+                hiShelf.gain.setValueAtTime(5.5, now);
+
+                const delay = ctx.createDelay();
+                delay.delayTime.setValueAtTime(0.085, now);
+                const fb = ctx.createGain();
+                fb.gain.setValueAtTime(0.24, now);
+                delay.connect(fb);
+                fb.connect(delay);
+
+                hiShelf.connect(master);
+                hiShelf.connect(delay);
+                delay.connect(master);
+                master.connect(ctx.destination);
+
+                // Synthesize metallic chime partial stack (inharmonic bell/gold ratios)
+                const triggerMetalNote = (freq, startTime, duration, level) => {
+                  const ratios = [1.0, 2.0, 2.756, 5.404];
+                  const weights = [1.0, 0.42, 0.28, 0.14];
+                  ratios.forEach((ratio, idx) => {
+                    const osc = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq * ratio, startTime);
+                    const amp = level * weights[idx];
+                    const decay = duration / (1 + idx * 0.65);
+                    g.gain.setValueAtTime(0.0001, startTime);
+                    g.gain.linearRampToValueAtTime(amp, startTime + 0.006);
+                    g.gain.exponentialRampToValueAtTime(0.0001, startTime + decay);
+                    osc.connect(g);
+                    g.connect(hiShelf);
+                    osc.start(startTime);
+                    osc.stop(startTime + decay + 0.02);
+                  });
+                };
+
+                // Phase 1 (t = 0.50s): Light glint sweeping across gold crown
+                const sweepNotes = [1318.51, 1661.22, 1975.53, 2637.02]; // E6, G#6, B6, E7
+                sweepNotes.forEach((f, i) => {
+                  triggerMetalNote(f, now + 0.50 + i * 0.085, 0.55, 0.14 + i * 0.02);
+                });
+
+                // Phase 2 (t = 0.98s): 4-point white-gold star crystalline metallic "ting"
+                triggerMetalNote(2637.02, now + 0.98, 1.05, 0.24); // E7
+                triggerMetalNote(3951.07, now + 1.01, 0.85, 0.16); // B7
+                triggerMetalNote(5274.04, now + 1.04, 0.62, 0.09); // E8
+              };
+
+              if (ctx.state === 'running') {
+                scheduleChimes();
+              } else {
+                ctx.resume().then(() => {
+                  if (ctx.state === 'running') {
+                    scheduleChimes();
+                  }
+                }).catch(() => {});
+
+                // If browser blocks cold autoplay, play delicate metallic sparkle on first tap/click
+                const unlockOnce = () => {
+                  ctx.resume().then(() => {
+                    const t = ctx.currentTime;
+                    const osc1 = ctx.createOscillator();
+                    const osc2 = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    osc1.type = 'sine';
+                    osc2.type = 'sine';
+                    osc1.frequency.setValueAtTime(2637.02, t);
+                    osc2.frequency.setValueAtTime(3951.07, t + 0.03);
+                    g.gain.setValueAtTime(0.0001, t);
+                    g.gain.linearRampToValueAtTime(0.08, t + 0.008);
+                    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+                    osc1.connect(g);
+                    osc2.connect(g);
+                    g.connect(ctx.destination);
+                    osc1.start(t);
+                    osc2.start(t + 0.03);
+                    osc1.stop(t + 0.58);
+                    osc2.stop(t + 0.58);
+                  }).catch(() => {});
+                };
+                win.document.addEventListener('pointerdown', unlockOnce, { once: true });
+              }
+            } catch (e) {}
+          };
+
           const finishCleanup = (doc, anchor, bg, iconWrap, slot) => {
             if (!anchor || !anchor.parentNode) return;
             const img = iconWrap ? iconWrap.querySelector('img') : null;
@@ -847,6 +918,7 @@ if just_played_splash:
             if (anchor.dataset.running === '1') return;
             anchor.dataset.running = '1';
 
+            playMetallicSparkleAudio();
             setTimeout(() => finishCleanup(doc, anchor, bg, iconWrap, slot), 3700);
 
             try {
