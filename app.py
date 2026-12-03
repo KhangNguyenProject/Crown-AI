@@ -131,7 +131,7 @@ UI_TEXT = {
 }
 
 # ==========================================
-# 3. PAGE CONFIG, THEME CSS & SINGLE-ICON SPLASH INTRO
+# 3. PAGE CONFIG, THEME CSS & SMOOTH STAY-IN-PLACE SPLASH
 # ==========================================
 st.set_page_config(page_title="Crown", page_icon=CROWN_ICON, layout="wide", initial_sidebar_state="expanded")
 
@@ -168,24 +168,24 @@ div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-topbar
 div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-mode-dropdown-anchor) {{ background-color:#FFFFFF !important; border:1.5px solid #E4CD88 !important; border-radius:16px !important; padding:1.1rem 1.25rem 1.2rem 1.25rem !important; margin-bottom:1rem !important; box-shadow:0 10px 28px rgba(212,167,44,0.12) !important; }}
 div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-tx-anchor) {{ background-color:#FCF9F0 !important; border:1.5px solid #D4A72C !important; border-radius:14px !important; padding:1rem 1.15rem !important; margin-top:0.75rem !important; }}
 
-/* Welcome Center Reserved Slot (Empty During Intro -> Occupied by Intro Icon) */
+/* Welcome Center Slot (No Duplicate Icon During Splash) */
 .crown-welcome {{ text-align:center; padding:2.8rem 1rem 1.6rem 1rem; }}
 .crown-welcome-slot {{ width:74px; height:74px; margin:0 auto 0.85rem auto; display:flex; justify-content:center; align-items:center; }}
 .crown-welcome-sub {{ font-size:1rem; color:#4A4A4A; margin-bottom:1.4rem; line-height:1.5; }}
 
-/* Single-Icon Splash Intro -> Flies Directly Into Empty Welcome Slot */
-.crown-splash-bg {{ position:fixed; top:0; left:0; right:0; bottom:0; background:#FFFFFF !important; color-scheme:light !important; z-index:9999998; pointer-events:none; animation:crownSplashBgFade 3.7s cubic-bezier(0.4,0,0.2,1) forwards; }}
-.crown-splash-fg {{ position:fixed; top:0; left:0; right:0; bottom:0; z-index:9999999; display:flex; justify-content:center; align-items:center; pointer-events:none; --fly-x:0px; --fly-y:-90px; }}
-.crown-splash-stage {{ display:flex; align-items:center; justify-content:center; will-change:transform; animation:crownSplashStageFly 3.7s linear forwards; }}
-.crown-splash-icon-wrap {{ position:relative; z-index:2; width:74px; height:74px; padding:0; background-color:#FFFFFF; display:flex; align-items:center; justify-content:center; flex-shrink:0; animation:crownSplashIconAnim 3.7s cubic-bezier(0.4,0,0.2,1) forwards; }}
-.crown-splash-text-mask {{ position:relative; z-index:1; overflow:hidden; display:flex; align-items:center; max-width:0px; margin-left:0px; animation:crownSplashMaskAnim 3.7s cubic-bezier(0.65,0,0.35,1) forwards; }}
-.crown-splash-word {{ font-family:'Inter',system-ui,-apple-system,sans-serif; font-size:2.6rem; font-weight:700; letter-spacing:-0.6px; color:#111111 !important; white-space:nowrap; padding-right:4px; opacity:0; transform:translateX(-105%); animation:crownSplashWordAnim 3.7s cubic-bezier(0.65,0,0.35,1) forwards; }}
+/* Smooth Splash Intro: Glides to Center of Chat Slot & Rests There Without DOM Swap */
+.crown-splash-bg {{ position:fixed; inset:0; background:#FFFFFF !important; color-scheme:light !important; z-index:9999998; pointer-events:none; animation:crownSplashBgFade 3.4s cubic-bezier(0.4,0,0.2,1) forwards; }}
+.crown-splash-fg {{ position:fixed; inset:0; z-index:9999999; display:flex; justify-content:center; align-items:center; pointer-events:none; --fly-x:0px; --fly-y:-90px; }}
+.crown-splash-stage {{ display:flex; align-items:center; justify-content:center; will-change:transform; animation:crownSplashStageFly 3.4s forwards; }}
+.crown-splash-icon-wrap {{ position:relative; z-index:2; width:74px; height:74px; padding:0; background-color:#FFFFFF; display:flex; align-items:center; justify-content:center; flex-shrink:0; animation:crownSplashIconAnim 3.4s cubic-bezier(0.4,0,0.2,1) forwards; }}
+.crown-splash-text-mask {{ position:relative; z-index:1; overflow:hidden; display:flex; align-items:center; max-width:0px; margin-left:0px; animation:crownSplashMaskAnim 3.4s cubic-bezier(0.65,0,0.35,1) forwards; }}
+.crown-splash-word {{ font-family:'Inter',system-ui,-apple-system,sans-serif; font-size:2.6rem; font-weight:700; letter-spacing:-0.6px; color:#111111 !important; white-space:nowrap; padding-right:4px; opacity:0; transform:translateX(-105%); animation:crownSplashWordAnim 3.4s cubic-bezier(0.65,0,0.35,1) forwards; }}
 
-@keyframes crownSplashBgFade {{ 0%,72% {{ opacity:1; visibility:visible; }} 94% {{ opacity:0; visibility:visible; }} 100% {{ opacity:0; visibility:hidden; }} }}
-@keyframes crownSplashStageFly {{ 0%,72% {{ transform:translate3d(0px,0px,0px); animation-timing-function:cubic-bezier(0.22,1,0.36,1); }} 97%,100% {{ transform:translate3d(var(--fly-x),var(--fly-y),0px); }} }}
-@keyframes crownSplashIconAnim {{ 0% {{ opacity:0; transform:scale(0.76); background-color:#FFFFFF; }} 13%,70% {{ opacity:1; transform:scale(1); background-color:#FFFFFF; }} 71%,100% {{ opacity:1; transform:scale(1); background-color:transparent; }} }}
-@keyframes crownSplashMaskAnim {{ 0%,17% {{ max-width:0px; margin-left:0px; }} 34%,53% {{ max-width:175px; margin-left:12px; }} 69%,100% {{ max-width:0px; margin-left:0px; }} }}
-@keyframes crownSplashWordAnim {{ 0%,17% {{ transform:translateX(-105%); opacity:0; }} 34%,53% {{ transform:translateX(0%); opacity:1; }} 68%,100% {{ transform:translateX(-105%); opacity:0; }} }}
+@keyframes crownSplashBgFade {{ 0%,68% {{ opacity:1; visibility:visible; }} 92% {{ opacity:0; visibility:visible; }} 100% {{ opacity:0; visibility:hidden; }} }}
+@keyframes crownSplashStageFly {{ 0%,68% {{ transform:translate3d(0px,0px,0px); animation-timing-function:cubic-bezier(0.22,1,0.36,1); }} 100% {{ transform:translate3d(var(--fly-x),var(--fly-y),0px); }} }}
+@keyframes crownSplashIconAnim {{ 0% {{ opacity:0; transform:scale(0.76); background-color:#FFFFFF; }} 13%,66% {{ opacity:1; transform:scale(1); background-color:#FFFFFF; }} 67%,100% {{ opacity:1; transform:scale(1); background-color:transparent; }} }}
+@keyframes crownSplashMaskAnim {{ 0%,16% {{ max-width:0px; margin-left:0px; }} 33%,51% {{ max-width:175px; margin-left:12px; }} 66%,100% {{ max-width:0px; margin-left:0px; }} }}
+@keyframes crownSplashWordAnim {{ 0%,16% {{ transform:translateX(-105%); opacity:0; }} 33%,51% {{ transform:translateX(0%); opacity:1; }} 65%,100% {{ transform:translateX(-105%); opacity:0; }} }}
 
 /* Buttons, Messages & Bottom Dock */
 .stMainBlockContainer div.stButton > button {{ background-color:#FBF5E2 !important; color:#111111 !important; border:1px solid #E3C97B !important; border-radius:12px !important; font-weight:500 !important; line-height:1.45 !important; }}
@@ -534,68 +534,47 @@ if prompt:
         st.rerun()
 
 # ==========================================
-# 10. SINGLE-ICON FLIGHT & DIRECT SLOT DOCKING
+# 10. SMOOTH TARGET ALIGNMENT (NO DOM SWAP)
 # ==========================================
 if just_played_splash:
     components.html("""
     <script>
     (function() {
-      let docked = false;
+      let rafId = null;
       const getDoc = () => {
         try { return window.parent.document; } catch (e) { return null; }
       };
       const syncSplash = () => {
-        if (docked) return;
-        const doc = getDoc();
-        if (!doc) return;
-        const fg = doc.querySelector('.crown-splash-fg');
-        const slot = doc.getElementById('crown-welcome-slot');
-        if (!fg || !slot) return;
-        const fRect = fg.getBoundingClientRect();
-        const sRect = slot.getBoundingClientRect();
-        if (sRect.width === 0 || sRect.height === 0) return;
-        const dx = (sRect.left + sRect.width / 2) - (fRect.left + fRect.width / 2);
-        const dy = (sRect.top + sRect.height / 2) - (fRect.top + fRect.height / 2);
-        fg.style.setProperty('--fly-x', dx.toFixed(2) + 'px');
-        fg.style.setProperty('--fly-y', dy.toFixed(2) + 'px');
-      };
-      const dockIcon = () => {
-        if (docked) return;
-        const doc = getDoc();
-        if (!doc) return;
-        const fg = doc.querySelector('.crown-splash-fg');
-        const bg = doc.querySelector('.crown-splash-bg');
-        const slot = doc.getElementById('crown-welcome-slot');
-        const img = fg ? fg.querySelector('.crown-splash-icon-wrap img') : null;
-        if (!slot || !img) return;
-        docked = true;
-        window.parent.requestAnimationFrame(() => {
-          slot.innerHTML = '';
-          slot.appendChild(img);
-          if (fg) fg.remove();
-          if (bg) bg.remove();
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => {
+          const doc = getDoc();
+          if (!doc) return;
+          const fg = doc.querySelector('.crown-splash-fg');
+          const slot = doc.getElementById('crown-welcome-slot');
+          if (!fg || !slot) return;
+          const fRect = fg.getBoundingClientRect();
+          const sRect = slot.getBoundingClientRect();
+          if (sRect.width === 0 || sRect.height === 0) return;
+          const dx = (sRect.left + sRect.width / 2) - (fRect.left + fRect.width / 2);
+          const dy = (sRect.top + sRect.height / 2) - (fRect.top + fRect.height / 2);
+          fg.style.setProperty('--fly-x', dx + 'px');
+          fg.style.setProperty('--fly-y', dy + 'px');
         });
-        window.parent.removeEventListener('resize', syncSplash);
-        const mainEl = doc.querySelector('[data-testid="stMain"]');
-        if (mainEl) mainEl.removeEventListener('scroll', syncSplash);
       };
-      const init = () => {
-        const doc = getDoc();
-        if (!doc) return;
+      const doc = getDoc();
+      if (doc) {
         syncSplash();
-        const stage = doc.querySelector('.crown-splash-stage');
-        if (stage) {
-          stage.addEventListener('animationend', (e) => {
-            if (e.target === stage) dockIcon();
-          });
-        }
-        window.parent.addEventListener('resize', syncSplash);
+        window.parent.addEventListener('resize', syncSplash, { passive: true });
         const mainEl = doc.querySelector('[data-testid="stMain"]');
         if (mainEl) mainEl.addEventListener('scroll', syncSplash, { passive: true });
-      };
-      init();
-      [100, 300, 700, 1400, 2100, 2600].forEach(ms => setTimeout(syncSplash, ms));
-      setTimeout(dockIcon, 3750);
+        const slot = doc.getElementById('crown-welcome-slot');
+        if (slot && window.parent.ResizeObserver) {
+          const ro = new window.parent.ResizeObserver(syncSplash);
+          ro.observe(slot);
+          if (mainEl) ro.observe(mainEl);
+        }
+      }
+      [50, 150, 400, 900, 1600, 2200].forEach(ms => setTimeout(syncSplash, ms));
     })();
     </script>
     """, height=0)
