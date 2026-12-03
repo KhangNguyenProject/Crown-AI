@@ -154,6 +154,7 @@ UI_TEXT = {
         "status_img": "*Crown đang tạo hình ảnh trên Cloudflare AI...*",
         "status_research": "*Crown đang nghiên cứu chuyên sâu (Deep Research)...*",
         "status_reply": "*Crown đang phản hồi...*", "img_done": "Đã tạo hình ảnh theo yêu cầu:",
+        "length_notice": '\n\n*(Đã đạt giới hạn độ dài tối đa của lượt trả lời — gõ "tiếp tục" để xem phần còn lại)*',
         "suggestions": [
             ("Tóm tắt kiến thức trọng tâm", "Tóm tắt ngắn gọn các xu hướng ứng dụng AI nổi bật hiện nay."),
             ("Phân tích ý tưởng dự án", "Phân tích ưu nhược điểm và lộ trình triển khai một ứng dụng web trợ lý AI."),
@@ -183,6 +184,7 @@ UI_TEXT = {
         "status_img": "*Crown is generating your image on Cloudflare AI...*",
         "status_research": "*Crown is conducting Deep Research...*",
         "status_reply": "*Crown is thinking...*", "img_done": "Generated image for:",
+        "length_notice": '\n\n*(Reached maximum response length — type "continue" to see the rest)*',
         "suggestions": [
             ("Key AI Trends Summary", "Summarize the most impactful practical AI trends right now."),
             ("Project Roadmap Analysis", "Analyze pros, cons, and a launch roadmap for an AI web assistant."),
@@ -440,10 +442,11 @@ def stream_cloudflare_response(token, account_id, chat_messages, uploaded_file, 
         sys_prompt += "\n\n[FACTUAL SYNTHESIS]: Prioritize accurate, structured, up-to-date reasoning."
 
     api_messages, model_name = [{"role": "system", "content": str(sys_prompt)}], "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
-    for idx, msg in enumerate(chat_messages):
+    recent_messages = chat_messages[-16:]
+    for idx, msg in enumerate(recent_messages):
         role = "user" if msg["role"] == "user" else "assistant"
         content_text = str(msg.get("content", ""))
-        if idx == len(chat_messages) - 1 and role == "user" and uploaded_file is not None:
+        if idx == len(recent_messages) - 1 and role == "user" and uploaded_file is not None:
             fb = uploaded_file.getvalue()
             mime = uploaded_file.type or "application/octet-stream"
             if mime.startswith("image/"):
@@ -465,14 +468,16 @@ def stream_cloudflare_response(token, account_id, chat_messages, uploaded_file, 
     payload = {
         "model": model_name,
         "messages": api_messages,
+        "max_tokens": 4096,
         "temperature": 0.4 if active_plan == "Glean" else 0.7,
         "stream": True,
     }
-    with requests.post(url, headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"}, json=payload, stream=True, timeout=90) as resp:
+    with requests.post(url, headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"}, json=payload, stream=True, timeout=120) as resp:
         resp.encoding = "utf-8"
         if resp.status_code != 200:
             raise RuntimeError(f"Cloudflare API ({resp.status_code}): {resp.text[:350]}")
         full_text = ""
+        finish_reason = None
         for raw_line in resp.iter_lines(decode_unicode=False):
             if not raw_line:
                 continue
@@ -488,6 +493,8 @@ def stream_cloudflare_response(token, account_id, chat_messages, uploaded_file, 
                     continue
                 choices = obj.get("choices", [])
                 if choices:
+                    if choices[0].get("finish_reason"):
+                        finish_reason = choices[0]["finish_reason"]
                     delta = (choices[0].get("delta") or {}).get("content")
                     if delta is not None and delta != "":
                         full_text += str(delta)
@@ -497,6 +504,9 @@ def stream_cloudflare_response(token, account_id, chat_messages, uploaded_file, 
                     yield full_text
             except json.JSONDecodeError:
                 continue
+        if finish_reason == "length" and full_text:
+            notice = UI_TEXT.get(ui_lang, UI_TEXT["Việt"])["length_notice"]
+            yield full_text + notice
 
 def generate_chat_title(token: str, account_id: str, messages: list, ui_lang: str) -> str:
     snippet_lines = []
