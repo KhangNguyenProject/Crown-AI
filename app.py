@@ -148,7 +148,7 @@ UI_TEXT = {
 }
 
 # ==========================================
-# 3. PAGE CONFIG, THEME CSS & UNIFIED GPU SPLASH
+# 3. PAGE CONFIG, THEME CSS & GOLD-GLINT GPU SPLASH
 # ==========================================
 st.set_page_config(page_title="Crown", page_icon=CROWN_ICON, layout="wide", initial_sidebar_state="expanded")
 
@@ -190,12 +190,46 @@ div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-tx-anc
 .crown-welcome-slot { width:74px; height:74px; margin:0 auto 0.85rem auto; display:flex; justify-content:center; align-items:center; }
 .crown-welcome-sub { font-size:1rem; color:#4A4A4A; margin-bottom:1.4rem; line-height:1.5; }
 
-/* Unified GPU Splash (Pure Transform & Opacity) */
+/* Unified GPU Splash: Vertical Text Drop + Sparkling White-on-Gold Glint */
 .crown-splash-bg { position:fixed; inset:0; background:#FFFFFF !important; color-scheme:light !important; z-index:9999998; pointer-events:none; will-change:opacity; }
 .crown-splash-anchor { position:fixed; left:50vw; top:50vh; width:74px; height:74px; margin-left:-37px; margin-top:-37px; z-index:9999999; pointer-events:none; will-change:transform; }
 .crown-splash-icon { position:relative; z-index:2; width:74px; height:74px; background:#FFFFFF; display:flex; align-items:center; justify-content:center; will-change:transform,opacity; }
-.crown-splash-word-clip { position:absolute; left:86px; top:0; height:74px; display:flex; align-items:center; overflow:hidden; pointer-events:none; }
-.crown-splash-word { font-family:'Inter',system-ui,-apple-system,sans-serif; font-size:2.6rem; font-weight:700; letter-spacing:-0.6px; color:#111111 !important; white-space:nowrap; padding-right:4px; opacity:0; transform:translate3d(-105%,0,0); will-change:transform,opacity; }
+.crown-splash-glint-mask {
+  position:absolute; inset:0; pointer-events:none; overflow:hidden;
+  -webkit-mask-image:url("__CROWN_ICON_URI__");
+  mask-image:url("__CROWN_ICON_URI__");
+  -webkit-mask-size:contain;
+  mask-size:contain;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  -webkit-mask-position:center;
+  mask-position:center;
+}
+.crown-splash-glint-beam {
+  position:absolute; top:-20%; left:-65%; width:58%; height:140%;
+  background:linear-gradient(
+    90deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0.45) 28%,
+    rgba(255,255,255,1) 50%,
+    rgba(255,255,255,0.45) 72%,
+    rgba(255,255,255,0) 100%
+  );
+  transform:translate3d(-60px,0,0) skewX(-24deg);
+  will-change:transform,opacity;
+}
+.crown-splash-word-clip {
+  position:absolute; left:50%; top:76px; transform:translateX(-50%);
+  padding:2px 14px 6px 14px; display:flex; justify-content:center; align-items:flex-start;
+  overflow:hidden; pointer-events:none; z-index:1;
+}
+.crown-splash-word {
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-size:2.45rem; font-weight:700; letter-spacing:-0.6px;
+  color:#111111 !important; white-space:nowrap;
+  opacity:0; transform:translate3d(0,-115%,0);
+  will-change:transform,opacity;
+}
 
 /* Buttons, Messages & Bottom Dock */
 .stMainBlockContainer div.stButton > button { background-color:#FBF5E2 !important; color:#111111 !important; border:1px solid #E3C97B !important; border-radius:12px !important; font-weight:500 !important; line-height:1.45 !important; }
@@ -225,14 +259,16 @@ div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-bottom
 .attach-badge { display:inline-block; background-color:#FBF5E2; border:1px solid #DFC477; color:#111111; border-radius:8px; padding:4px 10px; font-size:0.82rem; margin-bottom:6px; }
 iframe[height="0"] { display:block; height:0 !important; width:0 !important; border:0 !important; }
 </style>
-""".replace("__NEW_CHAT_ICON_URI__", NEW_CHAT_ICON_URI)
+""".replace("__NEW_CHAT_ICON_URI__", NEW_CHAT_ICON_URI).replace("__CROWN_ICON_URI__", CROWN_ICON_URI)
 
 SPLASH_HTML = ""
 if just_played_splash:
     SPLASH_HTML = (
         '<div class="crown-splash-bg" id="crown-splash-bg"></div>'
         '<div class="crown-splash-anchor" id="crown-splash-anchor">'
-        f'<div class="crown-splash-icon" id="crown-splash-icon">{crown_img_tag(74)}</div>'
+        f'<div class="crown-splash-icon" id="crown-splash-icon">{crown_img_tag(74)}'
+        '<div class="crown-splash-glint-mask"><div class="crown-splash-glint-beam" id="crown-splash-glint"></div></div>'
+        '</div>'
         '<div class="crown-splash-word-clip"><span class="crown-splash-word" id="crown-splash-word">Crown</span></div>'
         '</div>'
     )
@@ -636,6 +672,7 @@ if just_played_splash:
             const bg = doc.getElementById('crown-splash-bg');
             const anchor = doc.getElementById('crown-splash-anchor');
             const iconWrap = doc.getElementById('crown-splash-icon');
+            const glint = doc.getElementById('crown-splash-glint');
             const word = doc.getElementById('crown-splash-word');
             const slot = doc.getElementById('crown-welcome-slot');
 
@@ -649,7 +686,7 @@ if just_played_splash:
             if (anchor.dataset.running === '1') return;
             anchor.dataset.running = '1';
 
-            setTimeout(() => finishCleanup(doc, anchor, bg, iconWrap, slot), 3400);
+            setTimeout(() => finishCleanup(doc, anchor, bg, iconWrap, slot), 3500);
 
             try {
               iconWrap.animate(
@@ -660,14 +697,26 @@ if just_played_splash:
                 { duration: 360, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
               );
 
+              if (glint) {
+                glint.animate(
+                  [
+                    { transform: 'translate3d(-70px, 0, 0) skewX(-24deg)', opacity: 0, offset: 0 },
+                    { opacity: 1, offset: 0.15 },
+                    { opacity: 1, offset: 0.85 },
+                    { transform: 'translate3d(210px, 0, 0) skewX(-24deg)', opacity: 0, offset: 1 }
+                  ],
+                  { delay: 560, duration: 640, easing: 'cubic-bezier(0.25, 0.9, 0.3, 1)', fill: 'forwards' }
+                );
+              }
+
               const wordAnim = word.animate(
                 [
-                  { transform: 'translate3d(-105%, 0, 0)', opacity: 0, offset: 0 },
-                  { transform: 'translate3d(0%, 0, 0)', opacity: 1, offset: 0.32, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
-                  { transform: 'translate3d(0%, 0, 0)', opacity: 1, offset: 0.70 },
-                  { transform: 'translate3d(-105%, 0, 0)', opacity: 0, offset: 1, easing: 'cubic-bezier(0.55, 0, 0.45, 1)' }
+                  { transform: 'translate3d(0, -115%, 0)', opacity: 0, offset: 0 },
+                  { transform: 'translate3d(0, 0%, 0)', opacity: 1, offset: 0.30, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+                  { transform: 'translate3d(0, 0%, 0)', opacity: 1, offset: 0.72 },
+                  { transform: 'translate3d(0, -115%, 0)', opacity: 0, offset: 1, easing: 'cubic-bezier(0.55, 0, 0.45, 1)' }
                 ],
-                { delay: 320, duration: 1580, fill: 'forwards' }
+                { delay: 280, duration: 1680, fill: 'forwards' }
               );
 
               wordAnim.onfinish = () => {
