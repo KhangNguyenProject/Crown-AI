@@ -130,13 +130,14 @@ UI_TEXT = {
 }
 
 # ==========================================
-# 3. THEME CSS & SPLASH ANIMATION
+# 3. THEME CSS & WHITE-BACKGROUND SPLASH INTRO
 # ==========================================
 st.set_page_config(page_title="Crown", page_icon=CROWN_ICON, layout="wide", initial_sidebar_state="expanded")
 
 CUSTOM_CSS = f"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+:root {{ color-scheme: light !important; }}
 html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{ background-color:#FFFFFF !important; color:#111111 !important; font-family:'Inter',-apple-system,sans-serif !important; }}
 [data-testid="stHeader"] {{ background-color:rgba(255,255,255,0.92) !important; border-bottom:1px solid #F1E9D2 !important; }}
 .stMainBlockContainer {{ max-width:860px !important; margin:0 auto !important; padding-top:1.4rem !important; padding-bottom:1rem !important; min-height:94vh; display:flex; flex-direction:column; }}
@@ -167,12 +168,12 @@ div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-tx-anc
 .crown-welcome-icon {{ display:flex; justify-content:center; align-items:center; margin-bottom:0.85rem; }}
 .crown-welcome-sub {{ font-size:1rem; color:#4A4A4A; margin-bottom:1.4rem; }}
 
-/* Splash Intro Animation */
-.crown-splash-overlay {{ position:fixed; inset:0; width:100vw; height:100vh; background-color:#FFFFFF; z-index:9999999; display:flex; justify-content:center; align-items:center; pointer-events:none; animation:crownSplashOverlayFade 3.6s cubic-bezier(0.4,0,0.2,1) forwards; }}
-.crown-splash-stage {{ display:flex; align-items:center; justify-content:center; }}
-.crown-splash-icon-wrap {{ position:relative; z-index:2; background-color:#FFFFFF; padding:4px; display:flex; align-items:center; justify-content:center; animation:crownSplashIconAnim 3.6s cubic-bezier(0.4,0,0.2,1) forwards; }}
+/* White-Background Splash Intro Animation */
+.crown-splash-overlay {{ position:fixed; top:0; left:0; right:0; bottom:0; width:100vw; height:100vh; background:#FFFFFF !important; background-color:#FFFFFF !important; color-scheme:light !important; z-index:99999999; display:flex; justify-content:center; align-items:center; pointer-events:none; animation:crownSplashOverlayFade 3.6s cubic-bezier(0.4,0,0.2,1) forwards; }}
+.crown-splash-stage {{ display:flex; align-items:center; justify-content:center; background:transparent !important; }}
+.crown-splash-icon-wrap {{ position:relative; z-index:2; background:#FFFFFF !important; background-color:#FFFFFF !important; padding:6px; display:flex; align-items:center; justify-content:center; animation:crownSplashIconAnim 3.6s cubic-bezier(0.4,0,0.2,1) forwards; }}
 .crown-splash-text-mask {{ position:relative; z-index:1; overflow:hidden; display:flex; align-items:center; max-width:0px; margin-left:0px; animation:crownSplashMaskAnim 3.6s cubic-bezier(0.65,0,0.35,1) forwards; }}
-.crown-splash-word {{ font-family:'Inter',-apple-system,sans-serif; font-size:2.6rem; font-weight:700; letter-spacing:-0.6px; color:#111111; white-space:nowrap; padding-right:4px; opacity:0; transform:translateX(-105%); animation:crownSplashWordAnim 3.6s cubic-bezier(0.65,0,0.35,1) forwards; }}
+.crown-splash-word {{ font-family:'Inter',-apple-system,sans-serif; font-size:2.6rem; font-weight:700; letter-spacing:-0.6px; color:#111111 !important; white-space:nowrap; padding-right:4px; opacity:0; transform:translateX(-105%); animation:crownSplashWordAnim 3.6s cubic-bezier(0.65,0,0.35,1) forwards; }}
 @keyframes crownSplashIconAnim {{ 0% {{ opacity:0; transform:scale(0.76); }} 14% {{ opacity:1; transform:scale(1); }} 80% {{ opacity:1; transform:scale(1); }} 100% {{ opacity:0; transform:scale(0.94); }} }}
 @keyframes crownSplashMaskAnim {{ 0%,18% {{ max-width:0px; margin-left:0px; }} 36%,58% {{ max-width:175px; margin-left:12px; }} 76%,100% {{ max-width:0px; margin-left:0px; }} }}
 @keyframes crownSplashWordAnim {{ 0%,18% {{ transform:translateX(-105%); opacity:0; }} 36%,58% {{ transform:translateX(0%); opacity:1; }} 75%,100% {{ transform:translateX(-105%); opacity:0; }} }}
@@ -211,4 +212,303 @@ render_html(CUSTOM_CSS)
 # ==========================================
 # 4. CREDENTIALS & CLOUDFLARE AI HELPERS
 # ==========================================
-def _read_config_value(key
+def _read_config_value(key: str) -> str:
+    if os.environ.get(key, "").strip():
+        return os.environ[key].strip()
+    try:
+        if key in st.secrets and str(st.secrets[key]).strip():
+            return str(st.secrets[key]).strip()
+    except Exception:
+        pass
+    if os.path.exists(".env"):
+        try:
+            with open(".env", "r", encoding="utf-8") as f:
+                for line in f:
+                    if line.strip().startswith(f"{key}="):
+                        return line.split("=", 1)[1].strip().strip('"').strip("'")
+        except Exception:
+            pass
+    return ""
+
+MODE_INSTRUCTIONS = {
+    "Standard": "You are Crown, a refined, helpful, and accurate AI assistant. Respond clearly in the same language the user uses (defaulting to {pref_lang} if unclear).",
+    "Glean": "You are Crown in GLEAN mode (Fast & Straight-to-the-Point Analysis). Get straight to the core conclusion first, use concise bullet points, and eliminate filler words. Respond in the same language the user uses (defaulting to {pref_lang} if unclear).",
+    "Bright": "You are Crown in BRIGHT mode (Deep Analysis & Detailed Clarifying Questions). Provide thorough, multi-layered analysis covering root causes and nuances, and end with 3 to 4 detailed follow-up questions. Respond in the same language the user uses (defaulting to {pref_lang} if unclear).",
+}
+
+def generate_cloudflare_image(token: str, account_id: str, prompt: str):
+    headers = {"Authorization": f"Bearer {token}"}
+    flux_url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/black-forest-labs/flux-1-schnell"
+    try:
+        res = requests.post(flux_url, headers=headers, json={"prompt": str(prompt), "steps": 4}, timeout=60)
+        if res.status_code == 200:
+            if str(res.headers.get("content-type", "")).lower().startswith("image/"):
+                return res.content, None
+            b64 = res.json().get("result", {}).get("image")
+            if b64:
+                return base64.b64decode(str(b64)), None
+    except Exception:
+        pass
+    sdxl_url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/stabilityai/stable-diffusion-xl-base-1.0"
+    res2 = requests.post(sdxl_url, headers=headers, json={"prompt": str(prompt)}, timeout=60)
+    if res2.status_code == 200 and str(res2.headers.get("content-type", "")).lower().startswith("image/"):
+        return res2.content, None
+    return None, f"Cloudflare trả về mã lỗi {res2.status_code}: {res2.text[:250]}"
+
+def stream_cloudflare_response(token, account_id, chat_messages, uploaded_file, active_plan, use_search, deep_research, ui_lang):
+    pref_lang = "Vietnamese" if ui_lang == "Việt" else "English"
+    sys_prompt = MODE_INSTRUCTIONS.get(active_plan, MODE_INSTRUCTIONS["Standard"]).format(pref_lang=pref_lang)
+    if deep_research:
+        sys_prompt += "\n\n[DEEP RESEARCH MODE ENABLED]: Provide an exhaustive, multi-perspective research report with structured headings."
+    elif use_search:
+        sys_prompt += "\n\n[FACTUAL SYNTHESIS]: Prioritize accurate, structured, up-to-date reasoning."
+
+    api_messages, model_name = [{"role": "system", "content": str(sys_prompt)}], "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+    for idx, msg in enumerate(chat_messages):
+        role, content_text = ("user" if msg["role"] == "user" else "assistant"), str(msg.get("content", ""))
+        if idx == len(chat_messages) - 1 and role == "user" and uploaded_file is not None:
+            fb, mime = uploaded_file.getvalue(), (uploaded_file.type or "application/octet-stream")
+            if mime.startswith("image/"):
+                model_name = "@cf/meta/llama-3.2-11b-vision-instruct"
+                api_messages.append({"role": "user", "content": [{"type": "text", "text": content_text}, {"type": "image_url", "image_url": {"url": f"data:{mime};base64,{base64.b64encode(fb).decode('ascii')}"}}]})
+                continue
+            content_text += f"\n\n[Attached File: {uploaded_file.name}]\n```\n{fb.decode('utf-8', errors='ignore')[:18000]}\n```"
+        api_messages.append({"role": role, "content": content_text})
+
+    url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1/chat/completions"
+    with requests.post(url, headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"}, json={"model": model_name, "messages": api_messages, "temperature": 0.4 if active_plan == "Glean" else 0.7, "stream": True}, stream=True, timeout=90) as resp:
+        if resp.status_code != 200:
+            raise RuntimeError(f"Cloudflare API ({resp.status_code}): {resp.text[:350]}")
+        full_text = ""
+        for raw_line in resp.iter_lines(decode_unicode=True):
+            line = str(raw_line or "").strip()
+            if not line.startswith("data:"):
+                continue
+            data_str = line[5:].strip()
+            if data_str == "[DONE]":
+                break
+            try:
+                obj = json.loads(data_str)
+                if not isinstance(obj, dict):
+                    continue
+                choices = obj.get("choices", [])
+                if choices:
+                    delta = (choices[0].get("delta") or {}).get("content")
+                    if delta is not None and delta != "":
+                        full_text += str(delta)
+                        yield full_text
+                elif obj.get("response") not in (None, ""):
+                    full_text += str(obj["response"])
+                    yield full_text
+            except json.JSONDecodeError:
+                continue
+
+# ==========================================
+# 5. SESSION STATE & WHITE-BG SPLASH INTRO
+# ==========================================
+if not st.session_state.get("splash_played", False):
+    render_html(f'<div class="crown-splash-overlay"><div class="crown-splash-stage"><div class="crown-splash-icon-wrap">{crown_img_tag(72)}</div><div class="crown-splash-text-mask"><span class="crown-splash-word">Crown</span></div></div></div>')
+    st.session_state.splash_played = True
+
+if "chats" not in st.session_state:
+    init_id = str(uuid.uuid4())
+    st.session_state.chats = {init_id: {"title": "New Chat", "messages": []}}
+    st.session_state.current_chat_id = init_id
+
+defaults = {"pending_prompt": None, "uploader_key": 0, "use_search": True, "deep_research": False, "create_image_mode": False, "active_plan": "Standard", "subscribed_plans": ["Standard"], "show_mode_panel": False, "selected_checkout_plan": None, "tx_receipt": None, "ui_language": "Việt"}
+for k, v in defaults.items():
+    st.session_state.setdefault(k, v)
+
+T = UI_TEXT[st.session_state.ui_language]
+
+# ==========================================
+# 6. LEFT SIDEBAR
+# ==========================================
+with st.sidebar:
+    render_html(f'<div class="sidebar-brand">{crown_img_tag(30)}<span class="sidebar-brand-name">Crown</span></div>')
+    if st.button("New Chat", key="btn_new_chat", use_container_width=True):
+        nid = str(uuid.uuid4())
+        st.session_state.chats[nid] = {"title": "New Chat", "messages": []}
+        st.session_state.current_chat_id = nid
+        st.rerun()
+    render_html('<div class="sidebar-section-title">Chat History</div>')
+    for cid in reversed(list(st.session_state.chats.keys())):
+        c_col, d_col = st.columns([5.3, 1], vertical_alignment="center")
+        with c_col:
+            if st.button(st.session_state.chats[cid]["title"], key=f"hist_{cid}", use_container_width=True, type="primary" if cid == st.session_state.current_chat_id else "secondary"):
+                st.session_state.current_chat_id = cid
+                st.rerun()
+        with d_col:
+            if st.button("×", key=f"del_{cid}", help=T["del_help"]):
+                if len(st.session_state.chats) > 1:
+                    del st.session_state.chats[cid]
+                    if st.session_state.current_chat_id == cid:
+                        st.session_state.current_chat_id = list(st.session_state.chats.keys())[-1]
+                else:
+                    st.session_state.chats[cid] = {"title": "New Chat", "messages": []}
+                st.rerun()
+
+# ==========================================
+# 7. TOP BAR & MODE SUBSCRIPTION PANEL
+# ==========================================
+cf_token, cf_account_id = _read_config_value("CLOUDFLARE_API_TOKEN"), _read_config_value("CLOUDFLARE_ACCOUNT_ID")
+current_chat = st.session_state.chats[st.session_state.current_chat_id]
+tools = ["Create Image"] if st.session_state.create_image_mode else []
+if st.session_state.deep_research:
+    tools.append("Deep Research")
+elif st.session_state.use_search:
+    tools.append("Google Search")
+
+with st.container():
+    render_html('<span class="crown-topbar-anchor"></span>')
+    c1, c2, c3 = st.columns([1.45, 2.35, 6.2], vertical_alignment="center")
+    with c1:
+        render_html(f'<div style="display:flex;align-items:center;gap:9px;">{crown_img_tag(24)}<span style="font-weight:700;font-size:1.08rem;color:#111;">Crown</span></div>')
+    with c2:
+        if st.button(f"Mode: {st.session_state.active_plan} {'▴' if st.session_state.show_mode_panel else '▾'}", key="toggle_mode_panel_btn"):
+            st.session_state.show_mode_panel = not st.session_state.show_mode_panel
+            if not st.session_state.show_mode_panel:
+                st.session_state.selected_checkout_plan = None
+            st.rerun()
+    with c3:
+        render_html(f'<div style="text-align:right;"><span class="crown-pill">{" · ".join(tools) if tools else "Standard"}</span></div>')
+render_html('<div class="crown-topbar-divider"></div>')
+
+if st.session_state.show_mode_panel:
+    with st.container():
+        render_html('<span class="crown-mode-dropdown-anchor"></span>')
+        h1, h2 = st.columns([8.5, 1.5], vertical_alignment="center")
+        h1.markdown(f"**{T['mode_panel_title']}**")
+        if h2.button(f"{T['close_panel']} ✕", key="close_mode_panel_btn", use_container_width=True):
+            st.session_state.show_mode_panel, st.session_state.selected_checkout_plan = False, None
+            st.rerun()
+        cg, cb = st.columns(2, gap="medium")
+        with cg:
+            render_html(f'<div class="sub-card"><div class="sub-title">Crown Glean</div><div class="sub-price">{T["glean_price"]} <span style="font-size:0.84rem;font-weight:400;color:#444;">{T["per_month"]}</span></div><div class="sub-desc"><strong>{T["glean_sub"]}</strong><br><br>{T["glean_bullets"]}</div></div>')
+            if st.button(T["glean_active_btn"] if st.session_state.active_plan == "Glean" else T["glean_btn"], key="select_glean_mode_btn", use_container_width=True, type="primary" if (st.session_state.active_plan == "Glean" or st.session_state.selected_checkout_plan == "Glean") else "secondary"):
+                st.session_state.selected_checkout_plan = "Glean"
+                st.rerun()
+        with cb:
+            render_html(f'<div class="sub-card-bright"><div class="sub-title">Crown Bright</div><div class="sub-price">{T["bright_price"]} <span style="font-size:0.84rem;font-weight:400;color:#444;">{T["per_month"]}</span></div><div class="sub-desc"><strong>{T["bright_sub"]}</strong><br><br>{T["bright_bullets"]}</div></div>')
+            if st.button(T["bright_active_btn"] if st.session_state.active_plan == "Bright" else T["bright_btn"], key="select_bright_mode_btn", use_container_width=True, type="primary" if (st.session_state.active_plan == "Bright" or st.session_state.selected_checkout_plan == "Bright") else "secondary"):
+                st.session_state.selected_checkout_plan = "Bright"
+                st.rerun()
+
+        tp = st.session_state.selected_checkout_plan
+        if tp in ("Glean", "Bright"):
+            with st.container():
+                render_html('<span class="crown-tx-anchor"></span>')
+                st.markdown(f"#### {T['tx_title']}: **Crown {tp}** ({T['glean_price'] if tp == 'Glean' else T['bright_price']} {T['per_month']})")
+                cn, cp = st.columns(2)
+                cn.text_input(T["tx_name_label"], placeholder=T["tx_name_ph"], key="inline_sub_name")
+                pm = cp.selectbox(T["tx_pay_label"], T["tx_pay_opts"], key="inline_sub_pay_method")
+                bc, bx = st.columns([7, 3])
+                if bc.button(f"{T['tx_confirm']} ({tp})", key="confirm_inline_tx_btn", type="primary", use_container_width=True):
+                    if tp not in st.session_state.subscribed_plans:
+                        st.session_state.subscribed_plans.append(tp)
+                    st.session_state.active_plan = tp
+                    st.session_state.tx_receipt = T["tx_success"].format(code=f"CRW-{uuid.uuid4().hex[:8].upper()}", plan=tp, method=pm)
+                    st.session_state.selected_checkout_plan = None
+                    st.rerun()
+                if bx.button(T["tx_cancel"], key="cancel_inline_tx_btn", use_container_width=True):
+                    st.session_state.selected_checkout_plan = None
+                    st.rerun()
+        if st.session_state.tx_receipt:
+            st.success(st.session_state.tx_receipt)
+        if st.session_state.active_plan != "Standard" and st.button(T["standard_btn"], key="back_to_standard_btn", use_container_width=True):
+            st.session_state.active_plan, st.session_state.selected_checkout_plan = "Standard", None
+            st.rerun()
+
+# ==========================================
+# 8. MAIN CHAT AREA & BOTTOM COMPOSER
+# ==========================================
+if not cf_token or not cf_account_id:
+    st.warning("Chưa phát hiện đủ `CLOUDFLARE_API_TOKEN` và `CLOUDFLARE_ACCOUNT_ID` trong Secrets.")
+
+chat_container = st.container()
+with chat_container:
+    if not current_chat["messages"]:
+        render_html(f'<div class="crown-welcome"><div class="crown-welcome-icon">{crown_img_tag(74)}</div><div class="crown-welcome-sub">{T["welcome_sub"]}</div></div>')
+        cols = st.columns(2)
+        for i, (st_title, st_prompt) in enumerate(T["suggestions"]):
+            if cols[i % 2].button(f"{st_title}\n\n{st_prompt}", key=f"sug_{i}", use_container_width=True):
+                st.session_state.pending_prompt = st_prompt
+                st.rerun()
+    else:
+        for msg in current_chat["messages"]:
+            with st.chat_message(msg["role"], avatar=USER_ICON if msg["role"] == "user" else CROWN_ICON):
+                st.markdown(msg["content"])
+                if msg.get("image_bytes"):
+                    st.image(msg["image_bytes"], use_container_width=True)
+
+with st.container():
+    render_html('<span class="crown-bottom-anchor"></span>')
+    qf = st.session_state.get(f"uploader_{st.session_state.uploader_key}")
+    if qf is not None:
+        cf1, cf2 = st.columns([6, 1], vertical_alignment="center")
+        cf1.markdown(f'<div class="attach-badge">{T["attach_badge"]} <strong>{qf.name}</strong></div>', unsafe_allow_html=True)
+        if cf2.button(T["remove_file"], key="remove_file_btn", use_container_width=True):
+            st.session_state.uploader_key += 1
+            st.rerun()
+    cd, cc, cl = st.columns([0.85, 9.45, 1.7], vertical_alignment="center")
+    with cd:
+        with st.popover("...", help=T["tools_help"]):
+            st.markdown("**Upload Files**")
+            uf = st.file_uploader("Upload", type=["png", "jpg", "jpeg", "webp", "txt", "py", "csv", "md", "json"], key=f"uploader_{st.session_state.uploader_key}", label_visibility="collapsed")
+            if uf is not None and uf.type and uf.type.startswith("image/"):
+                st.image(uf, use_container_width=True)
+            st.divider()
+            st.toggle("Create Image", key="create_image_mode")
+            st.toggle("Deep Research", key="deep_research")
+            st.toggle("Google Search", key="use_search")
+    typed_prompt = cc.chat_input(T["chat_placeholder"])
+    cl.selectbox("Language", options=["Việt", "English"], key="ui_language", label_visibility="collapsed")
+
+# ==========================================
+# 9. MESSAGE EXECUTION
+# ==========================================
+prompt = st.session_state.pending_prompt or typed_prompt
+st.session_state.pending_prompt = None
+if prompt:
+    if not cf_token or not cf_account_id:
+        chat_container.error("Thiếu `CLOUDFLARE_API_TOKEN` hoặc `CLOUDFLARE_ACCOUNT_ID` trong Secrets.")
+    else:
+        p_str = str(prompt)
+        if not current_chat["messages"]:
+            current_chat["title"] = p_str[:26] + ("..." if len(p_str) > 26 else "")
+        af = st.session_state.get(f"uploader_{st.session_state.uploader_key}")
+        disp = p_str + (f"\n\n*{T['attach_badge']} `{af.name}`*" if af is not None else "")
+        current_chat["messages"].append({"role": "user", "content": disp})
+        with chat_container:
+            with st.chat_message("user", avatar=USER_ICON):
+                st.markdown(disp)
+            with st.chat_message("assistant", avatar=CROWN_ICON):
+                ph, final_reply, img_out = st.empty(), "", None
+                try:
+                    if st.session_state.create_image_mode:
+                        ph.markdown(T["status_img"])
+                        img_out, err = generate_cloudflare_image(cf_token, cf_account_id, p_str)
+                        if img_out:
+                            final_reply = f"{T['img_done']} *{p_str}*"
+                            ph.markdown(final_reply)
+                            st.image(img_out, use_container_width=True)
+                        else:
+                            final_reply = f"Error: {err}"
+                            ph.error(final_reply)
+                    else:
+                        ph.markdown(T["status_research"] if st.session_state.deep_research else T["status_reply"])
+                        for part in stream_cloudflare_response(cf_token, cf_account_id, current_chat["messages"], af, st.session_state.active_plan, st.session_state.use_search, st.session_state.deep_research, st.session_state.ui_language):
+                            final_reply = str(part)
+                            ph.markdown(final_reply + " ▌")
+                        final_reply = final_reply or "No response."
+                        ph.markdown(final_reply)
+                except Exception as e:
+                    final_reply = f"**Cloudflare API Error:** {str(e)}"
+                    ph.error(final_reply)
+        entry = {"role": "assistant", "content": final_reply}
+        if img_out:
+            entry["image_bytes"] = img_out
+        current_chat["messages"].append(entry)
+        if af is not None:
+            st.session_state.uploader_key += 1
+        st.rerun()
