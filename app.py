@@ -22,7 +22,7 @@ CROWN_SVG_RAW = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" 
 NEW_CHAT_ICON_SVG = f'<svg xmlns="http://www.w3.org/2000/svg" width="34" height="22" viewBox="0 0 155 100" fill="none">{CROWN_PATHS}<g transform="translate(115,48) rotate(35)"><rect x="0" y="0" width="9" height="28" rx="1.8" fill="#1F1F1F"/><rect x="0" y="5" width="9" height="3" fill="#D4A72C"/><polygon points="0,28 9,28 4.5,37" fill="#D4A72C"/></g></svg>'
 
 def _svg_uri(svg: str) -> str:
-    return f"data:image/svg+xml;base64,{base64.b64encode(svg.strip().encode()).decode()}"
+    return f"data:image/svg+xml;base64,{base64.b64encode(svg.strip().encode('utf-8')).decode('ascii')}"
 
 CROWN_ICON_URI = _svg_uri(CROWN_SVG_RAW)
 NEW_CHAT_ICON_URI = _svg_uri(NEW_CHAT_ICON_SVG)
@@ -136,15 +136,15 @@ st.set_page_config(page_title="Crown", page_icon=CROWN_ICON, layout="wide", init
 
 CUSTOM_CSS = f"""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&subset=vietnamese&display=swap');
 :root {{ color-scheme: light !important; }}
-html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{ background-color:#FFFFFF !important; color:#111111 !important; font-family:'Inter',-apple-system,sans-serif !important; }}
+html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{ background-color:#FFFFFF !important; color:#111111 !important; font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif !important; }}
 [data-testid="stHeader"] {{ background-color:rgba(255,255,255,0.92) !important; border-bottom:1px solid #F1E9D2 !important; }}
 .stMainBlockContainer {{ max-width:860px !important; margin:0 auto !important; padding-top:1.4rem !important; padding-bottom:1rem !important; min-height:94vh; display:flex; flex-direction:column; }}
 
 /* Sidebar */
 [data-testid="stSidebar"] {{ background-color:#FCFBF7 !important; border-right:1px solid #EFE5C8 !important; }}
-[data-testid="stSidebar"] p, [data-testid="stSidebar"] span, [data-testid="stSidebar"] label, [data-testid="stSidebar"] button {{ color:#111111 !important; }}
+[data-testid="stSidebar"] p, [data-testid="stSidebar"] span, [data-testid="stSidebar"] label, [data-testid="stSidebar"] button {{ color:#111111 !important; line-height:1.4 !important; }}
 .sidebar-brand {{ display:flex; align-items:center; gap:10px; padding:4px 2px 12px 2px; }}
 .sidebar-brand-name {{ font-size:1.3rem; font-weight:700; color:#111111 !important; letter-spacing:-0.3px; }}
 .sidebar-section-title {{ font-size:0.78rem; font-weight:700; color:#5C5338 !important; text-transform:uppercase; letter-spacing:0.5px; margin:16px 0 8px 4px; }}
@@ -157,8 +157,8 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{ backgr
 
 /* Topbar & Mode Panel */
 .crown-topbar-divider {{ border-bottom:1px solid #F2EAD3; margin:0.45rem 0 0.75rem 0; }}
-.crown-pill {{ display:inline-block; font-size:0.78rem; font-weight:500; color:#111111; background-color:#FBF6E8; border:1px solid #E8D59E; border-radius:999px; padding:4px 12px; }}
-div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-topbar-anchor) div.stButton > button {{ background-color:#FBF6E8 !important; border:1px solid #DFC477 !important; border-radius:999px !important; color:#111111 !important; font-size:0.82rem !important; font-weight:600 !important; padding:0.25rem 0.85rem !important; min-height:32px !important; height:32px !important; }}
+.crown-pill {{ display:inline-block; font-size:0.78rem; font-weight:500; color:#111111; background-color:#FBF6E8; border:1px solid #E8D59E; border-radius:999px; padding:4px 12px; line-height:1.4; }}
+div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-topbar-anchor) div.stButton > button {{ background-color:#FBF6E8 !important; border:1px solid #DFC477 !important; border-radius:999px !important; color:#111111 !important; font-size:0.82rem !important; font-weight:600 !important; padding:0.25rem 0.85rem !important; min-height:34px !important; height:auto !important; line-height:1.35 !important; }}
 div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-topbar-anchor) div.stButton > button:hover {{ background-color:#F3E3B4 !important; border-color:#D4A72C !important; }}
 div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-mode-dropdown-anchor) {{ background-color:#FFFFFF !important; border:1.5px solid #E4CD88 !important; border-radius:16px !important; padding:1.1rem 1.25rem 1.2rem 1.25rem !important; margin-bottom:1rem !important; box-shadow:0 10px 28px rgba(212,167,44,0.12) !important; }}
 div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-tx-anchor) {{ background-color:#FCF9F0 !important; border:1.5px solid #D4A72C !important; border-radius:14px !important; padding:1rem 1.15rem !important; margin-top:0.75rem !important; }}
@@ -166,44 +166,44 @@ div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-tx-anc
 /* Welcome Center (Icon Only, No "Crown" Text) */
 .crown-welcome {{ text-align:center; padding:2.8rem 1rem 1.6rem 1rem; }}
 .crown-welcome-icon {{ display:flex; justify-content:center; align-items:center; margin-bottom:0.85rem; }}
-.crown-welcome-sub {{ font-size:1rem; color:#4A4A4A; margin-bottom:1.4rem; }}
+.crown-welcome-sub {{ font-size:1rem; color:#4A4A4A; margin-bottom:1.4rem; line-height:1.5; }}
 
 /* White-Background Splash Intro Animation */
 .crown-splash-overlay {{ position:fixed; top:0; left:0; right:0; bottom:0; width:100vw; height:100vh; background:#FFFFFF !important; background-color:#FFFFFF !important; color-scheme:light !important; z-index:99999999; display:flex; justify-content:center; align-items:center; pointer-events:none; animation:crownSplashOverlayFade 3.6s cubic-bezier(0.4,0,0.2,1) forwards; }}
 .crown-splash-stage {{ display:flex; align-items:center; justify-content:center; background:transparent !important; }}
 .crown-splash-icon-wrap {{ position:relative; z-index:2; background:#FFFFFF !important; background-color:#FFFFFF !important; padding:6px; display:flex; align-items:center; justify-content:center; animation:crownSplashIconAnim 3.6s cubic-bezier(0.4,0,0.2,1) forwards; }}
 .crown-splash-text-mask {{ position:relative; z-index:1; overflow:hidden; display:flex; align-items:center; max-width:0px; margin-left:0px; animation:crownSplashMaskAnim 3.6s cubic-bezier(0.65,0,0.35,1) forwards; }}
-.crown-splash-word {{ font-family:'Inter',-apple-system,sans-serif; font-size:2.6rem; font-weight:700; letter-spacing:-0.6px; color:#111111 !important; white-space:nowrap; padding-right:4px; opacity:0; transform:translateX(-105%); animation:crownSplashWordAnim 3.6s cubic-bezier(0.65,0,0.35,1) forwards; }}
+.crown-splash-word {{ font-family:'Inter',system-ui,-apple-system,sans-serif; font-size:2.6rem; font-weight:700; letter-spacing:-0.6px; color:#111111 !important; white-space:nowrap; padding-right:4px; opacity:0; transform:translateX(-105%); animation:crownSplashWordAnim 3.6s cubic-bezier(0.65,0,0.35,1) forwards; }}
 @keyframes crownSplashIconAnim {{ 0% {{ opacity:0; transform:scale(0.76); }} 14% {{ opacity:1; transform:scale(1); }} 80% {{ opacity:1; transform:scale(1); }} 100% {{ opacity:0; transform:scale(0.94); }} }}
 @keyframes crownSplashMaskAnim {{ 0%,18% {{ max-width:0px; margin-left:0px; }} 36%,58% {{ max-width:175px; margin-left:12px; }} 76%,100% {{ max-width:0px; margin-left:0px; }} }}
 @keyframes crownSplashWordAnim {{ 0%,18% {{ transform:translateX(-105%); opacity:0; }} 36%,58% {{ transform:translateX(0%); opacity:1; }} 75%,100% {{ transform:translateX(-105%); opacity:0; }} }}
 @keyframes crownSplashOverlayFade {{ 0%,80% {{ opacity:1; visibility:visible; }} 99% {{ opacity:0; visibility:visible; }} 100% {{ opacity:0; visibility:hidden; }} }}
 
 /* Buttons, Messages & Bottom Dock */
-.stMainBlockContainer div.stButton > button {{ background-color:#FBF5E2 !important; color:#111111 !important; border:1px solid #E3C97B !important; border-radius:12px !important; font-weight:500 !important; }}
+.stMainBlockContainer div.stButton > button {{ background-color:#FBF5E2 !important; color:#111111 !important; border:1px solid #E3C97B !important; border-radius:12px !important; font-weight:500 !important; line-height:1.45 !important; }}
 .stMainBlockContainer div.stButton > button:hover {{ background-color:#E5BC46 !important; border-color:#D4A72C !important; }}
 .stMainBlockContainer div.stButton > button[kind="primary"] {{ background-color:#D4A72C !important; border-color:#BE921E !important; color:#111111 !important; font-weight:600 !important; }}
-[data-testid="stChatMessage"] {{ background-color:#FFFFFF !important; color:#111111 !important; border:none !important; padding:0.85rem 0.25rem !important; }}
-[data-testid="stChatMessage"] p, [data-testid="stChatMessage"] li, [data-testid="stChatMessage"] span, [data-testid="stChatMessage"] h1, [data-testid="stChatMessage"] h2, [data-testid="stChatMessage"] h3 {{ color:#111111 !important; }}
+[data-testid="stChatMessage"] {{ background-color:#FFFFFF !important; color:#111111 !important; border:none !important; padding:0.85rem 0.25rem !important; line-height:1.6 !important; }}
+[data-testid="stChatMessage"] p, [data-testid="stChatMessage"] li, [data-testid="stChatMessage"] span, [data-testid="stChatMessage"] h1, [data-testid="stChatMessage"] h2, [data-testid="stChatMessage"] h3 {{ color:#111111 !important; line-height:1.6 !important; }}
 [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {{ background-color:#FCF9F0 !important; border:1px solid #EFE4C4 !important; border-radius:16px !important; padding:0.85rem 1.15rem !important; margin:0.45rem 0 !important; }}
 div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-bottom-anchor) {{ position:sticky !important; bottom:0 !important; background-color:#FFFFFF !important; border-top:1px solid #F3ECD8 !important; padding:0.85rem 0 !important; margin-top:auto !important; z-index:99 !important; }}
 div[data-testid="stPopover"] > button {{ width:44px !important; height:44px !important; min-height:44px !important; border-radius:12px !important; background-color:#FBF5E2 !important; border:1px solid #E0C472 !important; color:#111111 !important; font-size:1.1rem !important; font-weight:700 !important; padding:0 !important; display:flex !important; align-items:center !important; justify-content:center !important; }}
 div[data-testid="stPopover"] > button:hover {{ background-color:#E5BC46 !important; border-color:#D4A72C !important; }}
 div[data-testid="stPopover"] > button svg {{ display:none !important; }}
-div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-bottom-anchor) div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {{ background-color:#FBF5E2 !important; border:1px solid #E3C97B !important; border-radius:12px !important; min-height:44px !important; height:44px !important; color:#111111 !important; font-weight:600 !important; }}
-div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-bottom-anchor) div[data-testid="stSelectbox"] div[data-baseweb="select"] span, div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-bottom-anchor) div[data-testid="stSelectbox"] svg {{ color:#111111 !important; fill:#111111 !important; }}
+div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-bottom-anchor) div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {{ background-color:#FBF5E2 !important; border:1px solid #E3C97B !important; border-radius:12px !important; min-height:46px !important; height:auto !important; padding-top:2px !important; padding-bottom:2px !important; color:#111111 !important; font-weight:600 !important; line-height:1.4 !important; }}
+div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-bottom-anchor) div[data-testid="stSelectbox"] div[data-baseweb="select"] span, div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-bottom-anchor) div[data-testid="stSelectbox"] svg {{ color:#111111 !important; fill:#111111 !important; line-height:1.4 !important; overflow:visible !important; }}
 [data-testid="stPopoverBody"] {{ background-color:#FFFFFF !important; border:1px solid #E5D29A !important; border-radius:14px !important; color:#111111 !important; box-shadow:0 8px 24px rgba(0,0,0,0.08) !important; }}
 [data-testid="stPopoverBody"] p, [data-testid="stPopoverBody"] label, [data-testid="stPopoverBody"] span {{ color:#111111 !important; }}
 [data-testid="stChatInput"] {{ background-color:#FFFFFF !important; border:1.5px solid #DFC477 !important; border-radius:14px !important; }}
 [data-testid="stChatInput"]:focus-within {{ border-color:#D4A72C !important; box-shadow:0 0 0 2px rgba(212,167,44,0.18) !important; }}
-[data-testid="stChatInput"] textarea {{ color:#111111 !important; background-color:#FFFFFF !important; }}
+[data-testid="stChatInput"] textarea {{ color:#111111 !important; background-color:#FFFFFF !important; line-height:1.5 !important; }}
 [data-testid="stChatInputSubmitButton"] {{ background-color:#D4A72C !important; color:#111111 !important; border-radius:10px !important; }}
 [data-testid="stChatInputSubmitButton"] svg {{ fill:#111111 !important; color:#111111 !important; }}
 .sub-card {{ background-color:#FCF9F0; border:1px solid #E4CD88; border-radius:14px; padding:1rem 1.15rem; margin-bottom:0.65rem; }}
 .sub-card-bright {{ background-color:#FBF4DC; border:1.5px solid #D4A72C; border-radius:14px; padding:1rem 1.15rem; margin-bottom:0.65rem; }}
 .sub-title {{ font-size:1.12rem; font-weight:700; color:#111111; margin-bottom:0.15rem; }}
 .sub-price {{ font-size:1.3rem; font-weight:700; color:#9A740E; margin-bottom:0.45rem; }}
-.sub-desc {{ font-size:0.88rem; color:#222222; line-height:1.5; }}
+.sub-desc {{ font-size:0.88rem; color:#222222; line-height:1.55; }}
 .attach-badge {{ display:inline-block; background-color:#FBF5E2; border:1px solid #DFC477; color:#111111; border-radius:8px; padding:4px 10px; font-size:0.82rem; margin-bottom:6px; }}
 </style>
 """
@@ -241,6 +241,7 @@ def generate_cloudflare_image(token: str, account_id: str, prompt: str):
     flux_url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/black-forest-labs/flux-1-schnell"
     try:
         res = requests.post(flux_url, headers=headers, json={"prompt": str(prompt), "steps": 4}, timeout=60)
+        res.encoding = "utf-8"
         if res.status_code == 200:
             if str(res.headers.get("content-type", "")).lower().startswith("image/"):
                 return res.content, None
@@ -251,6 +252,7 @@ def generate_cloudflare_image(token: str, account_id: str, prompt: str):
         pass
     sdxl_url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/stabilityai/stable-diffusion-xl-base-1.0"
     res2 = requests.post(sdxl_url, headers=headers, json={"prompt": str(prompt)}, timeout=60)
+    res2.encoding = "utf-8"
     if res2.status_code == 200 and str(res2.headers.get("content-type", "")).lower().startswith("image/"):
         return res2.content, None
     return None, f"Cloudflare trả về mã lỗi {res2.status_code}: {res2.text[:250]}"
@@ -277,11 +279,14 @@ def stream_cloudflare_response(token, account_id, chat_messages, uploaded_file, 
 
     url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1/chat/completions"
     with requests.post(url, headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"}, json={"model": model_name, "messages": api_messages, "temperature": 0.4 if active_plan == "Glean" else 0.7, "stream": True}, stream=True, timeout=90) as resp:
+        resp.encoding = "utf-8"
         if resp.status_code != 200:
             raise RuntimeError(f"Cloudflare API ({resp.status_code}): {resp.text[:350]}")
         full_text = ""
-        for raw_line in resp.iter_lines(decode_unicode=True):
-            line = str(raw_line or "").strip()
+        for raw_line in resp.iter_lines(decode_unicode=False):
+            if not raw_line:
+                continue
+            line = raw_line.decode("utf-8", errors="replace").strip()
             if not line.startswith("data:"):
                 continue
             data_str = line[5:].strip()
