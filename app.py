@@ -1,467 +1,214 @@
-import base64
-from io import BytesIO
+import os, json, uuid, base64, textwrap
+from functools import lru_cache
 import requests
 import streamlit as st
-from PIL import Image
+from PIL import Image, ImageDraw
 
-# --- CẤU HÌNH TRANG ---
-st.set_page_config(
-    page_title="Crown",
-    page_icon="👑",
-    layout="centered",
-    initial_sidebar_state="collapsed",
-)
-
-# --- ICON CROWN (SVG) ---
-CROWN_SVG_SPLASH = """
-<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="crown-svg-splash">
-  <defs>
-    <linearGradient id="crownGoldSplash" x1="8" y1="12" x2="56" y2="52" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#F59E0B"/>
-      <stop offset="50%" stop-color="#D97706"/>
-      <stop offset="100%" stop-color="#B45309"/>
-    </linearGradient>
-  </defs>
-  <path d="M8 46L4 19L19 30L32 13L45 30L60 19L56 46H8Z" fill="url(#crownGoldSplash)"/>
-  <rect x="9" y="50" width="46" height="5" rx="2.5" fill="url(#crownGoldSplash)"/>
-  <circle cx="32" cy="10" r="3" fill="#F59E0B"/>
-  <circle cx="4" cy="16" r="2.5" fill="#F59E0B"/>
-  <circle cx="60" cy="16" r="2.5" fill="#F59E0B"/>
-</svg>
+# ==========================================
+# 1. CROWN ICON & ASSETS
+# ==========================================
+CROWN_PATHS = """
+  <path d="M22 72 L10 35 L33 53 L36 22 L53 49 L60 15 L67 49 L84 22 L87 53 L110 35 L98 72 Q60 63 22 72 Z" fill="#D4A72C"/>
+  <circle cx="9.5" cy="33" r="5.5" fill="#D4A72C"/><circle cx="35.5" cy="20" r="5.8" fill="#D4A72C"/>
+  <circle cx="60" cy="12.5" r="6.2" fill="#D4A72C"/><circle cx="84.5" cy="20" r="5.8" fill="#D4A72C"/>
+  <circle cx="110.5" cy="33" r="5.5" fill="#D4A72C"/>
+  <path d="M23.5 75.5 Q60 66.5 96.5 75.5 L94.5 85.5 Q60 77.5 25.5 85.5 Z" fill="#D4A72C"/>
+  <polygon points="60,72.8 68.5,76.8 60,80.8 51.5,76.8" fill="#E6C35C"/>
+  <polygon points="41.5,74.8 48.5,78.2 41.5,81.6 34.5,78.2" fill="#E6C35C"/>
+  <polygon points="78.5,74.8 85.5,78.2 78.5,81.6 71.5,78.2" fill="#E6C35C"/>
+  <path d="M26.5 88.5 Q60 80.5 93.5 88.5 L92.2 92.8 Q60 85.2 27.8 92.8 Z" fill="#D4A72C"/>
 """
+CROWN_SVG_RAW = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="none">{CROWN_PATHS}<polygon points="25.5,77.2 31.5,80.2 26.2,83.2" fill="#E6C35C"/><polygon points="94.5,77.2 88.5,80.2 93.8,83.2" fill="#E6C35C"/></svg>'
+NEW_CHAT_ICON_SVG = f'<svg xmlns="http://www.w3.org/2000/svg" width="34" height="22" viewBox="0 0 155 100" fill="none">{CROWN_PATHS}<g transform="translate(115,48) rotate(35)"><rect x="0" y="0" width="9" height="28" rx="1.8" fill="#1F1F1F"/><rect x="0" y="5" width="9" height="3" fill="#D4A72C"/><polygon points="0,28 9,28 4.5,37" fill="#D4A72C"/></g></svg>'
 
-CROWN_SVG_CENTER = """
-<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="crown-svg-center">
-  <defs>
-    <linearGradient id="crownGoldMain" x1="8" y1="12" x2="56" y2="52" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FBBF24"/>
-      <stop offset="55%" stop-color="#F59E0B"/>
-      <stop offset="100%" stop-color="#D97706"/>
-    </linearGradient>
-  </defs>
-  <path d="M8 46L4 19L19 30L32 13L45 30L60 19L56 46H8Z" fill="url(#crownGoldMain)"/>
-  <rect x="9" y="50" width="46" height="5" rx="2.5" fill="url(#crownGoldMain)"/>
-  <circle cx="32" cy="10" r="3" fill="#FBBF24"/>
-  <circle cx="4" cy="16" r="2.5" fill="#FBBF24"/>
-  <circle cx="60" cy="16" r="2.5" fill="#FBBF24"/>
-</svg>
-"""
+def _svg_uri(svg: str) -> str:
+    return f"data:image/svg+xml;base64,{base64.b64encode(svg.strip().encode()).decode()}"
 
-# --- CSS CHO GIAO DIỆN CHÍNH & ANIMATION MỞ ĐẦU ---
-BASE_CSS = """
-<style>
-/* Làm gọn khoảng trống phía trên */
-.block-container {
-    padding-top: 2rem;
-    padding-bottom: 5rem;
-}
+CROWN_ICON_URI = _svg_uri(CROWN_SVG_RAW)
+NEW_CHAT_ICON_URI = _svg_uri(NEW_CHAT_ICON_SVG)
 
-/* Khung chứa duy nhất Icon Crown ở chính giữa màn hình chat trống */
-.crown-center-stage {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 58vh;
-    width: 100%;
-    animation: fadeInMain 0.7s ease-out;
-}
+def crown_img_tag(size: int) -> str:
+    return f'<img src="{CROWN_ICON_URI}" width="{size}" height="{size}" alt="Crown" style="display:inline-block;vertical-align:middle;object-fit:contain;" />'
 
-.crown-svg-center {
-    width: 82px;
-    height: 82px;
-    filter: drop-shadow(0 8px 24px rgba(245, 158, 11, 0.28));
-    transition: transform 0.3s ease;
-}
+def render_html(html_block: str):
+    st.markdown("\n".join(line.lstrip() for line in textwrap.dedent(html_block).strip().splitlines()), unsafe_allow_html=True)
 
-.crown-svg-center:hover {
-    transform: scale(1.06);
-}
+@lru_cache(maxsize=1)
+def get_crown_pil_icon() -> Image.Image:
+    for f in ["Crown.png", "crown.png", "crown_icon.png"]:
+        if os.path.exists(f):
+            try:
+                return Image.open(f).convert("RGBA").resize((128, 128), Image.Resampling.LANCZOS)
+            except Exception:
+                pass
+    s, y = 4, 10
+    img = Image.new("RGBA", (120 * s, 120 * s), (255, 255, 255, 0))
+    d = ImageDraw.Draw(img)
+    gold, l_gold = (212, 167, 44, 255), (232, 196, 88, 255)
+    d.polygon([(x * s, (py + y) * s) for x, py in [(22,72),(10,35),(33,53),(36,22),(53,49),(60,15),(67,49),(84,22),(87,53),(110,35),(98,72),(60,66)]], fill=gold)
+    for cx, cy, r in [(9.5,33,5.5),(35.5,20,5.8),(60,12.5,6.2),(84.5,20,5.8),(110.5,33,5.5)]:
+        d.ellipse([(cx - r) * s, (cy + y - r) * s, (cx + r) * s, (cy + y + r) * s], fill=gold)
+    d.polygon([(x * s, (py + y) * s) for x, py in [(23.5,75.5),(60,69.5),(96.5,75.5),(94.5,85.5),(60,79.5),(25.5,85.5)]], fill=gold)
+    d.polygon([(x * s, (py + y) * s) for x, py in [(60,73.5),(68,77.5),(60,81.5),(52,77.5)]], fill=l_gold)
+    d.polygon([(x * s, (py + y) * s) for x, py in [(26.5,88.5),(60,82.5),(93.5,88.5),(92.2,92.8),(60,86.8),(27.8,92.8)]], fill=gold)
+    return img.resize((128, 128), Image.Resampling.LANCZOS)
 
-@keyframes fadeInMain {
-    from { opacity: 0; transform: scale(0.95); }
-    to { opacity: 1; transform: scale(1); }
-}
+@lru_cache(maxsize=1)
+def get_user_pil_icon() -> Image.Image:
+    s = 4
+    img = Image.new("RGBA", (64 * s, 64 * s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.ellipse([2 * s, 2 * s, 62 * s, 62 * s], fill=(247, 239, 214, 255), outline=(212, 167, 44, 255), width=2 * s)
+    d.ellipse([23 * s, 16 * s, 41 * s, 34 * s], fill=(34, 34, 34, 255))
+    d.pieslice([13 * s, 37 * s, 51 * s, 68 * s], 180, 360, fill=(34, 34, 34, 255))
+    return img.resize((64, 64), Image.Resampling.LANCZOS)
 
-/* Màn hình Splash Animation (nền trắng toàn màn hình) */
-.crown-splash-overlay {
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: #FFFFFF;
-    z-index: 999999;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    pointer-events: none;
-    animation: splashOverlayFade 3.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
+CROWN_ICON, USER_ICON = get_crown_pil_icon(), get_user_pil_icon()
 
-.crown-splash-stage {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    animation: splashIconFade 3.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-/* Vùng bọc Icon có nền trắng che phần chữ lúc chữ nằm "bên trong" */
-.crown-splash-icon-box {
-    position: relative;
-    z-index: 2;
-    background-color: #FFFFFF;
-    padding: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    animation: splashIconPop 3.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-.crown-svg-splash {
-    width: 68px;
-    height: 68px;
-    display: block;
-}
-
-/* Hộp cắt (mask) tạo hiệu ứng chữ Crown trượt ra từ bên trong Icon rồi thu về */
-.crown-splash-text-mask {
-    position: relative;
-    z-index: 1;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    max-width: 0px;
-    margin-left: 0px;
-    animation: splashMaskReveal 3.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-}
-
-.crown-splash-word {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-size: 42px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-    color: #111827;
-    white-space: nowrap;
-    padding-right: 6px;
-    opacity: 0;
-    transform: translateX(-100%);
-    animation: splashWordSlide 3.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-}
-
-/* 1. Icon hiện lên ở tâm */
-@keyframes splashIconPop {
-    0%   { opacity: 0; transform: scale(0.75); }
-    12%  { opacity: 1; transform: scale(1); }
-    82%  { opacity: 1; transform: scale(1); }
-    100% { opacity: 0; transform: scale(0.92); }
-}
-
-/* 2. Mở rộng khung chữ (tự động đẩy Icon trượt nhẹ sang trái) rồi thu gọn trả Icon về tâm */
-@keyframes splashMaskReveal {
-    0%, 16%   { max-width: 0px; margin-left: 0px; }
-    34%, 60%  { max-width: 170px; margin-left: 10px; }
-    78%, 100% { max-width: 0px; margin-left: 0px; }
-}
-
-/* 3. Chữ Crown trượt từ trong Icon sang phải rồi trượt ngược lại biến mất */
-@keyframes splashWordSlide {
-    0%, 16%   { transform: translateX(-105%); opacity: 0; }
-    34%, 60%  { transform: translateX(0%); opacity: 1; }
-    76%       { transform: translateX(-105%); opacity: 0; }
-    100%      { transform: translateX(-105%); opacity: 0; }
-}
-
-/* 4. Toàn bộ Icon và nền trắng mờ dần cùng lúc để lộ giao diện chính */
-@keyframes splashIconFade {
-    0%, 80% { opacity: 1; }
-    100%    { opacity: 0; }
-}
-
-@keyframes splashOverlayFade {
-    0%, 80% { opacity: 1; visibility: visible; }
-    99%     { opacity: 0; visibility: visible; }
-    100%    { opacity: 0; visibility: hidden; }
-}
-</style>
-"""
-
-st.markdown(BASE_CSS, unsafe_allow_html=True)
-
-# --- KHỞI TẠO TRẠNG THÁI PHIÊN (SESSION STATE) ---
-if "intro_played" not in st.session_state:
-    st.session_state.intro_played = False
-
-if "messages" not in st.session_state:
-    st.session_state.messages = []
-
-if "lang" not in st.session_state:
-    st.session_state.lang = "Tiếng Việt"
-
-if "mode" not in st.session_state:
-    st.session_state.mode = "Mode: Standard"
-
-if "create_image" not in st.session_state:
-    st.session_state.create_image = False
-
-# --- HIỂN THỊ SPLASH ANIMATION 1 LẦN DUY NHẤT KHI MỚI VÀO WEB ---
-if not st.session_state.intro_played:
-    splash_html = f"""
-<div class="crown-splash-overlay">
-<div class="crown-splash-stage">
-<div class="crown-splash-icon-box">{CROWN_SVG_SPLASH}</div>
-<div class="crown-splash-text-mask"><span class="crown-splash-word">Crown</span></div>
-</div>
-</div>
-"""
-    st.markdown(splash_html, unsafe_allow_html=True)
-    st.session_state.intro_played = True
-
-# --- TỪ ĐIỂN NGÔN NGỮ (VIỆT / ENGLISH) ---
-TEXTS = {
-    "Tiếng Việt": {
-        "settings": "Cài đặt",
-        "language": "Ngôn ngữ",
-        "subscription": "Gói & Chế độ",
-        "create_image": "Create Image (Flux-1 Schnell)",
-        "new_chat": "Cuộc trò chuyện mới",
-        "placeholder_chat": "Nhắn gì đó cho Crown...",
-        "placeholder_img": "Mô tả hình ảnh bạn muốn tạo...",
-        "thinking": "Crown đang suy nghĩ...",
-        "generating_img": "Đang tạo hình ảnh...",
-        "missing_secrets": "Thiếu CLOUDFLARE_API_TOKEN hoặc CLOUDFLARE_ACCOUNT_ID trong mục Secrets.",
-        "img_mode_badge": "Đang bật chế độ Create Image — nhập mô tả ảnh để tạo.",
-        "system_prompt": "Bạn là Crown, một trợ lý AI thông minh, thân thiện và trả lời rõ ràng bằng tiếng Việt trừ khi người dùng yêu cầu ngôn ngữ khác.",
+# ==========================================
+# 2. BILINGUAL DICTIONARY
+# ==========================================
+UI_TEXT = {
+    "Việt": {
+        "welcome_sub": "Tôi có thể hỗ trợ gì cho bạn hôm nay?",
+        "chat_placeholder": "Nhập tin nhắn gửi Crown...",
+        "attach_badge": "Tệp đính kèm:", "remove_file": "Gỡ tệp",
+        "del_help": "Xóa lịch sử này", "tools_help": "Công cụ Crown",
+        "mode_panel_title": "Chọn gói Subscription & Chế độ phân tích",
+        "close_panel": "Đóng", "standard_btn": "Sử dụng Standard (Miễn phí)",
+        "glean_price": "149.000₫", "per_month": "/ tháng",
+        "glean_sub": "Phân tích nhanh & đi đúng trọng tâm",
+        "glean_bullets": "• Tóm tắt trực diện kết luận cốt lõi ngay lập tức<br>• Trình bày gọn gàng, loại bỏ thông tin dư thừa<br>• Tối ưu tốc độ phản hồi trên hạ tầng Cloudflare AI",
+        "glean_btn": "Chọn Glean & Giao dịch", "glean_active_btn": "Đang dùng Glean (Mở giao dịch)",
+        "bright_price": "299.000₫", "bright_sub": "Phân tích sâu & câu hỏi chi tiết",
+        "bright_bullets": "• Phân tích đa chiều, bóc tách nguyên nhân & hệ quả<br>• Chủ động đặt bộ câu hỏi chi tiết định hướng vấn đề<br>• Ưu tiên Deep Research & xử lý tài liệu chuyên sâu",
+        "bright_btn": "Chọn Bright & Giao dịch", "bright_active_btn": "Đang dùng Bright (Mở giao dịch)",
+        "tx_title": "Giao diện giao dịch gói", "tx_name_label": "Tên hiển thị / Tài khoản",
+        "tx_name_ph": "Ví dụ: Nguyễn Văn A", "tx_pay_label": "Phương thức thanh toán",
+        "tx_pay_opts": ["Chuyển khoản QR Ngân hàng", "Thẻ Visa / Mastercard", "Ví điện tử (MoMo / ZaloPay)"],
+        "tx_confirm": "Xác nhận thanh toán & Kích hoạt", "tx_cancel": "Hủy",
+        "tx_success": "Giao dịch thành công ({code}) — Đã kích hoạt gói **Crown {plan}** qua {method}.",
+        "status_img": "*Crown đang tạo hình ảnh trên Cloudflare AI...*",
+        "status_research": "*Crown đang nghiên cứu chuyên sâu (Deep Research)...*",
+        "status_reply": "*Crown đang phản hồi...*", "img_done": "Đã tạo hình ảnh theo yêu cầu:",
+        "suggestions": [
+            ("Tóm tắt kiến thức trọng tâm", "Tóm tắt ngắn gọn các xu hướng ứng dụng AI nổi bật hiện nay."),
+            ("Phân tích ý tưởng dự án", "Phân tích ưu nhược điểm và lộ trình triển khai một ứng dụng web trợ lý AI."),
+            ("Viết & tối ưu code Python", "Viết một đoạn code Python sạch để xử lý và lọc dữ liệu từ file CSV."),
+            ("So sánh Glean & Bright", "Giải thích sự khác biệt giữa chế độ phân tích nhanh Glean và phân tích sâu Bright."),
+        ],
     },
     "English": {
-        "settings": "Settings",
-        "language": "Language",
-        "subscription": "Subscription & Mode",
-        "create_image": "Create Image (Flux-1 Schnell)",
-        "new_chat": "New Chat",
-        "placeholder_chat": "Message Crown...",
-        "placeholder_img": "Describe the image you want to create...",
-        "thinking": "Crown is thinking...",
-        "generating_img": "Generating image...",
-        "missing_secrets": "Missing CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID in Secrets.",
-        "img_mode_badge": "Create Image mode is ON — describe an image to generate.",
-        "system_prompt": "You are Crown, a helpful, concise, and intelligent AI assistant. Reply clearly in English unless asked otherwise.",
+        "welcome_sub": "How can I assist you today?",
+        "chat_placeholder": "Send a message to Crown...",
+        "attach_badge": "Attached file:", "remove_file": "Remove",
+        "del_help": "Delete chat", "tools_help": "Crown Tools",
+        "mode_panel_title": "Select Subscription Plan & Analysis Mode",
+        "close_panel": "Close", "standard_btn": "Switch to Standard (Free)",
+        "glean_price": "$5.99", "per_month": "/ month",
+        "glean_sub": "Fast & straight-to-the-point analysis",
+        "glean_bullets": "• Immediate, sharp core conclusions first<br>• Concise bullet points without filler<br>• High-speed responses powered by Cloudflare AI",
+        "glean_btn": "Select Glean & Checkout", "glean_active_btn": "Active: Glean (Open Checkout)",
+        "bright_price": "$11.99", "bright_sub": "Deep analysis & detailed clarifying questions",
+        "bright_bullets": "• Multi-layered breakdown of root causes & trade-offs<br>• Proactive follow-up questions to refine your goals<br>• Priority Deep Research & document synthesis",
+        "bright_btn": "Select Bright & Checkout", "bright_active_btn": "Active: Bright (Open Checkout)",
+        "tx_title": "Subscription Checkout", "tx_name_label": "Display Name / Account",
+        "tx_name_ph": "e.g. Alex Morgan", "tx_pay_label": "Payment Method",
+        "tx_pay_opts": ["Bank QR Transfer", "Visa / Mastercard", "E-Wallet (MoMo / PayPal)"],
+        "tx_confirm": "Confirm Payment & Activate", "tx_cancel": "Cancel",
+        "tx_success": "Transaction successful ({code}) — Activated **Crown {plan}** via {method}.",
+        "status_img": "*Crown is generating your image on Cloudflare AI...*",
+        "status_research": "*Crown is conducting Deep Research...*",
+        "status_reply": "*Crown is thinking...*", "img_done": "Generated image for:",
+        "suggestions": [
+            ("Key AI Trends Summary", "Summarize the most impactful practical AI trends right now."),
+            ("Project Roadmap Analysis", "Analyze pros, cons, and a launch roadmap for an AI web assistant."),
+            ("Clean Python Data Script", "Write a clean Python script to parse and filter records from a CSV file."),
+            ("Compare Glean & Bright", "Explain the difference between fast Glean mode and deep Bright mode."),
+        ],
     },
 }
 
+# ==========================================
+# 3. THEME CSS & SPLASH ANIMATION
+# ==========================================
+st.set_page_config(page_title="Crown", page_icon=CROWN_ICON, layout="wide", initial_sidebar_state="expanded")
 
-# --- LẤY KHÓA BẢO MẬT AN TOÀN ---
-def get_cloudflare_credentials():
-    try:
-        token = str(st.secrets.get("CLOUDFLARE_API_TOKEN", "")).strip()
-        account_id = str(st.secrets.get("CLOUDFLARE_ACCOUNT_ID", "")).strip()
-        return token, account_id
-    except Exception:
-        return "", ""
+CUSTOM_CSS = f"""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{ background-color:#FFFFFF !important; color:#111111 !important; font-family:'Inter',-apple-system,sans-serif !important; }}
+[data-testid="stHeader"] {{ background-color:rgba(255,255,255,0.92) !important; border-bottom:1px solid #F1E9D2 !important; }}
+.stMainBlockContainer {{ max-width:860px !important; margin:0 auto !important; padding-top:1.4rem !important; padding-bottom:1rem !important; min-height:94vh; display:flex; flex-direction:column; }}
 
+/* Sidebar */
+[data-testid="stSidebar"] {{ background-color:#FCFBF7 !important; border-right:1px solid #EFE5C8 !important; }}
+[data-testid="stSidebar"] p, [data-testid="stSidebar"] span, [data-testid="stSidebar"] label, [data-testid="stSidebar"] button {{ color:#111111 !important; }}
+.sidebar-brand {{ display:flex; align-items:center; gap:10px; padding:4px 2px 12px 2px; }}
+.sidebar-brand-name {{ font-size:1.3rem; font-weight:700; color:#111111 !important; letter-spacing:-0.3px; }}
+.sidebar-section-title {{ font-size:0.78rem; font-weight:700; color:#5C5338 !important; text-transform:uppercase; letter-spacing:0.5px; margin:16px 0 8px 4px; }}
+[data-testid="stSidebar"] div.stButton:first-of-type > button {{ background-color:#FBF4DF !important; border:1px solid #E3C878 !important; border-radius:12px !important; color:#111111 !important; font-weight:600 !important; padding:0.58rem 0.9rem !important; display:flex !important; align-items:center !important; justify-content:flex-start !important; gap:8px !important; }}
+[data-testid="stSidebar"] div.stButton:first-of-type > button::before {{ content:""; display:inline-block; width:30px; height:20px; background-image:url("{NEW_CHAT_ICON_URI}"); background-size:contain; background-repeat:no-repeat; background-position:center; flex-shrink:0; }}
+[data-testid="stSidebar"] div.stButton:first-of-type > button:hover {{ background-color:#F4E6BE !important; border-color:#D4A72C !important; }}
+[data-testid="stSidebar"] div.stButton:not(:first-of-type) > button {{ background-color:transparent !important; border:1px solid transparent !important; border-radius:10px !important; color:#1A1A1A !important; text-align:left !important; justify-content:flex-start !important; padding:0.45rem 0.75rem !important; font-size:0.88rem !important; font-weight:400 !important; }}
+[data-testid="stSidebar"] div.stButton:not(:first-of-type) > button:hover {{ background-color:#F6EED6 !important; }}
+[data-testid="stSidebar"] div.stButton:not(:first-of-type) > button[kind="primary"] {{ background-color:#F5E7C0 !important; border-color:#DFC372 !important; color:#111111 !important; font-weight:600 !important; }}
 
-# --- GỌI CLOUDFLARE WORKERS AI (CHAT) ---
-def call_cloudflare_chat(messages_history, system_prompt, mode):
-    token, account_id = get_cloudflare_credentials()
-    if not token or not account_id:
-        return None, TEXTS[st.session_state.lang]["missing_secrets"]
+/* Topbar & Mode Panel */
+.crown-topbar-divider {{ border-bottom:1px solid #F2EAD3; margin:0.45rem 0 0.75rem 0; }}
+.crown-pill {{ display:inline-block; font-size:0.78rem; font-weight:500; color:#111111; background-color:#FBF6E8; border:1px solid #E8D59E; border-radius:999px; padding:4px 12px; }}
+div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-topbar-anchor) div.stButton > button {{ background-color:#FBF6E8 !important; border:1px solid #DFC477 !important; border-radius:999px !important; color:#111111 !important; font-size:0.82rem !important; font-weight:600 !important; padding:0.25rem 0.85rem !important; min-height:32px !important; height:32px !important; }}
+div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-topbar-anchor) div.stButton > button:hover {{ background-color:#F3E3B4 !important; border-color:#D4A72C !important; }}
+div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-mode-dropdown-anchor) {{ background-color:#FFFFFF !important; border:1.5px solid #E4CD88 !important; border-radius:16px !important; padding:1.1rem 1.25rem 1.2rem 1.25rem !important; margin-bottom:1rem !important; box-shadow:0 10px 28px rgba(212,167,44,0.12) !important; }}
+div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-tx-anchor) {{ background-color:#FCF9F0 !important; border:1.5px solid #D4A72C !important; border-radius:14px !important; padding:1rem 1.15rem !important; margin-top:0.75rem !important; }}
 
-    model = (
-        "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
-        if mode == "Mode: Pro"
-        else "@cf/meta/llama-3.1-8b-instruct"
-    )
-    url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/{model}"
-    headers = {
-        "Authorization": f"Bearer {token}",
-        "Content-Type": "application/json",
-    }
+/* Welcome Center (Icon Only, No "Crown" Text) */
+.crown-welcome {{ text-align:center; padding:2.8rem 1rem 1.6rem 1rem; }}
+.crown-welcome-icon {{ display:flex; justify-content:center; align-items:center; margin-bottom:0.85rem; }}
+.crown-welcome-sub {{ font-size:1rem; color:#4A4A4A; margin-bottom:1.4rem; }}
 
-    api_messages = [{"role": "system", "content": str(system_prompt)}]
-    for msg in messages_history[-10:]:
-        if msg.get("type") == "text":
-            api_messages.append(
-                {
-                    "role": str(msg.get("role", "user")),
-                    "content": str(msg.get("content", "")),
-                }
-            )
+/* Splash Intro Animation */
+.crown-splash-overlay {{ position:fixed; inset:0; width:100vw; height:100vh; background-color:#FFFFFF; z-index:9999999; display:flex; justify-content:center; align-items:center; pointer-events:none; animation:crownSplashOverlayFade 3.6s cubic-bezier(0.4,0,0.2,1) forwards; }}
+.crown-splash-stage {{ display:flex; align-items:center; justify-content:center; }}
+.crown-splash-icon-wrap {{ position:relative; z-index:2; background-color:#FFFFFF; padding:4px; display:flex; align-items:center; justify-content:center; animation:crownSplashIconAnim 3.6s cubic-bezier(0.4,0,0.2,1) forwards; }}
+.crown-splash-text-mask {{ position:relative; z-index:1; overflow:hidden; display:flex; align-items:center; max-width:0px; margin-left:0px; animation:crownSplashMaskAnim 3.6s cubic-bezier(0.65,0,0.35,1) forwards; }}
+.crown-splash-word {{ font-family:'Inter',-apple-system,sans-serif; font-size:2.6rem; font-weight:700; letter-spacing:-0.6px; color:#111111; white-space:nowrap; padding-right:4px; opacity:0; transform:translateX(-105%); animation:crownSplashWordAnim 3.6s cubic-bezier(0.65,0,0.35,1) forwards; }}
+@keyframes crownSplashIconAnim {{ 0% {{ opacity:0; transform:scale(0.76); }} 14% {{ opacity:1; transform:scale(1); }} 80% {{ opacity:1; transform:scale(1); }} 100% {{ opacity:0; transform:scale(0.94); }} }}
+@keyframes crownSplashMaskAnim {{ 0%,18% {{ max-width:0px; margin-left:0px; }} 36%,58% {{ max-width:175px; margin-left:12px; }} 76%,100% {{ max-width:0px; margin-left:0px; }} }}
+@keyframes crownSplashWordAnim {{ 0%,18% {{ transform:translateX(-105%); opacity:0; }} 36%,58% {{ transform:translateX(0%); opacity:1; }} 75%,100% {{ transform:translateX(-105%); opacity:0; }} }}
+@keyframes crownSplashOverlayFade {{ 0%,80% {{ opacity:1; visibility:visible; }} 99% {{ opacity:0; visibility:visible; }} 100% {{ opacity:0; visibility:hidden; }} }}
 
-    try:
-        resp = requests.post(
-            url,
-            headers=headers,
-            json={"messages": api_messages},
-            timeout=60,
-        )
-        if resp.status_code != 200:
-            return None, f"Cloudflare HTTP {resp.status_code}: {resp.text}"
+/* Buttons, Messages & Bottom Dock */
+.stMainBlockContainer div.stButton > button {{ background-color:#FBF5E2 !important; color:#111111 !important; border:1px solid #E3C97B !important; border-radius:12px !important; font-weight:500 !important; }}
+.stMainBlockContainer div.stButton > button:hover {{ background-color:#E5BC46 !important; border-color:#D4A72C !important; }}
+.stMainBlockContainer div.stButton > button[kind="primary"] {{ background-color:#D4A72C !important; border-color:#BE921E !important; color:#111111 !important; font-weight:600 !important; }}
+[data-testid="stChatMessage"] {{ background-color:#FFFFFF !important; color:#111111 !important; border:none !important; padding:0.85rem 0.25rem !important; }}
+[data-testid="stChatMessage"] p, [data-testid="stChatMessage"] li, [data-testid="stChatMessage"] span, [data-testid="stChatMessage"] h1, [data-testid="stChatMessage"] h2, [data-testid="stChatMessage"] h3 {{ color:#111111 !important; }}
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {{ background-color:#FCF9F0 !important; border:1px solid #EFE4C4 !important; border-radius:16px !important; padding:0.85rem 1.15rem !important; margin:0.45rem 0 !important; }}
+div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-bottom-anchor) {{ position:sticky !important; bottom:0 !important; background-color:#FFFFFF !important; border-top:1px solid #F3ECD8 !important; padding:0.85rem 0 !important; margin-top:auto !important; z-index:99 !important; }}
+div[data-testid="stPopover"] > button {{ width:44px !important; height:44px !important; min-height:44px !important; border-radius:12px !important; background-color:#FBF5E2 !important; border:1px solid #E0C472 !important; color:#111111 !important; font-size:1.1rem !important; font-weight:700 !important; padding:0 !important; display:flex !important; align-items:center !important; justify-content:center !important; }}
+div[data-testid="stPopover"] > button:hover {{ background-color:#E5BC46 !important; border-color:#D4A72C !important; }}
+div[data-testid="stPopover"] > button svg {{ display:none !important; }}
+div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-bottom-anchor) div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {{ background-color:#FBF5E2 !important; border:1px solid #E3C97B !important; border-radius:12px !important; min-height:44px !important; height:44px !important; color:#111111 !important; font-weight:600 !important; }}
+div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-bottom-anchor) div[data-testid="stSelectbox"] div[data-baseweb="select"] span, div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-bottom-anchor) div[data-testid="stSelectbox"] svg {{ color:#111111 !important; fill:#111111 !important; }}
+[data-testid="stPopoverBody"] {{ background-color:#FFFFFF !important; border:1px solid #E5D29A !important; border-radius:14px !important; color:#111111 !important; box-shadow:0 8px 24px rgba(0,0,0,0.08) !important; }}
+[data-testid="stPopoverBody"] p, [data-testid="stPopoverBody"] label, [data-testid="stPopoverBody"] span {{ color:#111111 !important; }}
+[data-testid="stChatInput"] {{ background-color:#FFFFFF !important; border:1.5px solid #DFC477 !important; border-radius:14px !important; }}
+[data-testid="stChatInput"]:focus-within {{ border-color:#D4A72C !important; box-shadow:0 0 0 2px rgba(212,167,44,0.18) !important; }}
+[data-testid="stChatInput"] textarea {{ color:#111111 !important; background-color:#FFFFFF !important; }}
+[data-testid="stChatInputSubmitButton"] {{ background-color:#D4A72C !important; color:#111111 !important; border-radius:10px !important; }}
+[data-testid="stChatInputSubmitButton"] svg {{ fill:#111111 !important; color:#111111 !important; }}
+.sub-card {{ background-color:#FCF9F0; border:1px solid #E4CD88; border-radius:14px; padding:1rem 1.15rem; margin-bottom:0.65rem; }}
+.sub-card-bright {{ background-color:#FBF4DC; border:1.5px solid #D4A72C; border-radius:14px; padding:1rem 1.15rem; margin-bottom:0.65rem; }}
+.sub-title {{ font-size:1.12rem; font-weight:700; color:#111111; margin-bottom:0.15rem; }}
+.sub-price {{ font-size:1.3rem; font-weight:700; color:#9A740E; margin-bottom:0.45rem; }}
+.sub-desc {{ font-size:0.88rem; color:#222222; line-height:1.5; }}
+.attach-badge {{ display:inline-block; background-color:#FBF5E2; border:1px solid #DFC477; color:#111111; border-radius:8px; padding:4px 10px; font-size:0.82rem; margin-bottom:6px; }}
+</style>
+"""
+render_html(CUSTOM_CSS)
 
-        try:
-            data = resp.json()
-        except ValueError:
-            return None, f"Phản hồi không phải JSON hợp lệ: {resp.text[:300]}"
-
-        if not isinstance(data, dict):
-            return str(data), None
-
-        if not data.get("success", True):
-            errors = data.get("errors", [])
-            return None, f"Cloudflare API Error: {errors}"
-
-        result_obj = data.get("result", {})
-        if isinstance(result_obj, dict):
-            reply = result_obj.get("response", "")
-        else:
-            reply = result_obj
-
-        return str(reply), None
-
-    except requests.exceptions.RequestException as exc:
-        return None, f"Lỗi kết nối mạng: {exc}"
-    except Exception as exc:
-        return None, f"Lỗi hệ thống: {exc}"
-
-
-# --- GỌI CLOUDFLARE WORKERS AI (TẠO ẢNH FLUX-1 SCHNELL) ---
-def call_cloudflare_image(prompt_text):
-    token, account_id = get_cloudflare_credentials()
-    if not token or not account_id:
-        return None, TEXTS[st.session_state.lang]["missing_secrets"]
-
-    model = "@cf/black-forest-labs/flux-1-schnell"
-    url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/{model}"
-    headers = {
-        "Authorization": f"Bearer {token}",
-        "Content-Type": "application/json",
-    }
-
-    try:
-        resp = requests.post(
-            url,
-            headers=headers,
-            json={"prompt": str(prompt_text), "steps": 4},
-            timeout=90,
-        )
-        if resp.status_code != 200:
-            return None, f"Cloudflare Image HTTP {resp.status_code}: {resp.text}"
-
-        content_type = str(resp.headers.get("Content-Type", "")).lower()
-        if "application/json" in content_type:
-            data = resp.json()
-            if not data.get("success", True):
-                return None, f"Cloudflare Image Error: {data.get('errors', [])}"
-            b64_img = data.get("result", {}).get("image", "")
-            if not b64_img:
-                return None, "Không nhận được dữ liệu ảnh từ Cloudflare."
-            img_bytes = base64.b64decode(str(b64_img))
-            Image.open(BytesIO(img_bytes)).verify()
-            return img_bytes, None
-        else:
-            img_bytes = resp.content
-            Image.open(BytesIO(img_bytes)).verify()
-            return img_bytes, None
-
-    except requests.exceptions.RequestException as exc:
-        return None, f"Lỗi kết nối tạo ảnh: {exc}"
-    except Exception as exc:
-        return None, f"Lỗi xử lý hình ảnh: {exc}"
-
-
-# --- SIDEBAR: NGÔN NGỮ, SUBSCRIPTION/MODE, CREATE IMAGE ---
-t = TEXTS[st.session_state.lang]
-
-with st.sidebar:
-    st.markdown(f"### {t['settings']}")
-
-    selected_lang = st.selectbox(
-        t["language"],
-        ["Tiếng Việt", "English"],
-        index=0 if st.session_state.lang == "Tiếng Việt" else 1,
-    )
-    if selected_lang != st.session_state.lang:
-        st.session_state.lang = selected_lang
-        st.rerun()
-
-    st.session_state.mode = st.selectbox(
-        t["subscription"],
-        ["Mode: Standard", "Mode: Pro"],
-        index=0 if st.session_state.mode == "Mode: Standard" else 1,
-    )
-
-    st.session_state.create_image = st.toggle(
-        t["create_image"],
-        value=st.session_state.create_image,
-    )
-
-    st.divider()
-    if st.button(t["new_chat"], use_container_width=True):
-        st.session_state.messages = []
-        st.rerun()
-
-# Cập nhật lại ngôn ngữ sau thao tác sidebar
-t = TEXTS[st.session_state.lang]
-
-# --- GIAO DIỆN CHÍNH ---
-if st.session_state.create_image:
-    st.caption(f"🎨 {t['img_mode_badge']}")
-
-if len(st.session_state.messages) == 0:
-    # Chỉ hiển thị duy nhất Icon Crown ở chính giữa khung chat (không có chữ Crown)
-    st.markdown(
-        f'<div class="crown-center-stage">{CROWN_SVG_CENTER}</div>',
-        unsafe_allow_html=True,
-    )
-else:
-    for msg in st.session_state.messages:
-        role = msg.get("role", "assistant")
-        avatar = "👑" if role == "assistant" else None
-        with st.chat_message(role, avatar=avatar):
-            if msg.get("type") == "image":
-                st.image(msg["content"], use_container_width=True)
-            else:
-                st.markdown(str(msg.get("content", "")))
-
-# --- Ô NHẬP TIN NHẮN ---
-placeholder = t["placeholder_img"] if st.session_state.create_image else t["placeholder_chat"]
-user_prompt = st.chat_input(placeholder)
-
-if user_prompt:
-    st.session_state.messages.append(
-        {"role": "user", "type": "text", "content": str(user_prompt)}
-    )
-    st.rerun()
-
-# --- XỬ LÝ PHẢN HỒI KHI TIN NHẮN CUỐI LÀ CỦA NGƯỜI DÙNG ---
-if st.session_state.messages and st.session_state.messages[-1]["role"] == "user":
-    last_prompt = str(st.session_state.messages[-1]["content"])
-
-    with st.chat_message("assistant", avatar="👑"):
-        if st.session_state.create_image:
-            with st.spinner(t["generating_img"]):
-                img_bytes, err = call_cloudflare_image(last_prompt)
-            if err:
-                st.error(str(err))
-                st.session_state.messages.append(
-                    {"role": "assistant", "type": "text", "content": f"⚠️ {err}"}
-                )
-            else:
-                st.image(img_bytes, use_container_width=True)
-                st.session_state.messages.append(
-                    {"role": "assistant", "type": "image", "content": img_bytes}
-                )
-        else:
-            with st.spinner(t["thinking"]):
-                reply, err = call_cloudflare_chat(
-                    st.session_state.messages,
-                    t["system_prompt"],
-                    st.session_state.mode,
-                )
-            if err:
-                st.error(str(err))
-                st.session_state.messages.append(
-                    {"role": "assistant", "type": "text", "content": f"⚠️ {err}"}
-                )
-            else:
-                st.markdown(str(reply))
-                st.session_state.messages.append(
-                    {"role": "assistant", "type": "text", "content": str(reply)}
-                )
+# ==========================================
+# 4. CREDENTIALS & CLOUDFLARE AI HELPERS
+# ==========================================
+def _read_config_value(key
