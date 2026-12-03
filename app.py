@@ -19,20 +19,37 @@ CROWN_PATHS = """
   <polygon points="78.5,74.8 85.5,78.2 78.5,81.6 71.5,78.2" fill="#E6C35C"/>
   <path d="M26.5 88.5 Q60 80.5 93.5 88.5 L92.2 92.8 Q60 85.2 27.8 92.8 Z" fill="#D4A72C"/>
 """
-CROWN_SVG_RAW = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="none">{CROWN_PATHS}<polygon points="25.5,77.2 31.5,80.2 26.2,83.2" fill="#E6C35C"/><polygon points="94.5,77.2 88.5,80.2 93.8,83.2" fill="#E6C35C"/></svg>'
-NEW_CHAT_ICON_SVG = f'<svg xmlns="http://www.w3.org/2000/svg" width="34" height="22" viewBox="0 0 155 100" fill="none">{CROWN_PATHS}<g transform="translate(115,48) rotate(35)"><rect x="0" y="0" width="9" height="28" rx="1.8" fill="#1F1F1F"/><rect x="0" y="5" width="9" height="3" fill="#D4A72C"/><polygon points="0,28 9,28 4.5,37" fill="#D4A72C"/></g></svg>'
+CROWN_SVG_RAW = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="none">'
+    + CROWN_PATHS
+    + '<polygon points="25.5,77.2 31.5,80.2 26.2,83.2" fill="#E6C35C"/>'
+    + '<polygon points="94.5,77.2 88.5,80.2 93.8,83.2" fill="#E6C35C"/></svg>'
+)
+NEW_CHAT_ICON_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" width="34" height="22" viewBox="0 0 155 100" fill="none">'
+    + CROWN_PATHS
+    + '<g transform="translate(115,48) rotate(35)">'
+    + '<rect x="0" y="0" width="9" height="28" rx="1.8" fill="#1F1F1F"/>'
+    + '<rect x="0" y="5" width="9" height="3" fill="#D4A72C"/>'
+    + '<polygon points="0,28 9,28 4.5,37" fill="#D4A72C"/></g></svg>'
+)
 
 def _svg_uri(svg: str) -> str:
-    return f"data:image/svg+xml;base64,{base64.b64encode(svg.strip().encode('utf-8')).decode('ascii')}"
+    encoded = base64.b64encode(svg.strip().encode("utf-8")).decode("ascii")
+    return f"data:image/svg+xml;base64,{encoded}"
 
 CROWN_ICON_URI = _svg_uri(CROWN_SVG_RAW)
 NEW_CHAT_ICON_URI = _svg_uri(NEW_CHAT_ICON_SVG)
 
 def crown_img_tag(size: int) -> str:
-    return f'<img src="{CROWN_ICON_URI}" width="{size}" height="{size}" alt="Crown" style="display:block;width:{size}px;height:{size}px;object-fit:contain;" />'
+    return (
+        f'<img src="{CROWN_ICON_URI}" width="{size}" height="{size}" alt="Crown" '
+        f'style="display:block;width:{size}px;height:{size}px;object-fit:contain;" />'
+    )
 
 def render_html(html_block: str):
-    st.markdown("\n".join(line.lstrip() for line in textwrap.dedent(html_block).strip().splitlines()), unsafe_allow_html=True)
+    cleaned = "\n".join(line.lstrip() for line in textwrap.dedent(html_block).strip().splitlines())
+    st.markdown(cleaned, unsafe_allow_html=True)
 
 @lru_cache(maxsize=1)
 def get_crown_pil_icon() -> Image.Image:
@@ -89,91 +106,4 @@ UI_TEXT = {
         "tx_pay_opts": ["Chuyển khoản QR Ngân hàng", "Thẻ Visa / Mastercard", "Ví điện tử (MoMo / ZaloPay)"],
         "tx_confirm": "Xác nhận thanh toán & Kích hoạt", "tx_cancel": "Hủy",
         "tx_success": "Giao dịch thành công ({code}) — Đã kích hoạt gói **Crown {plan}** qua {method}.",
-        "status_img": "*Crown đang tạo hình ảnh trên Cloudflare AI...*",
-        "status_research": "*Crown đang nghiên cứu chuyên sâu (Deep Research)...*",
-        "status_reply": "*Crown đang phản hồi...*", "img_done": "Đã tạo hình ảnh theo yêu cầu:",
-        "suggestions": [
-            ("Tóm tắt kiến thức trọng tâm", "Tóm tắt ngắn gọn các xu hướng ứng dụng AI nổi bật hiện nay."),
-            ("Phân tích ý tưởng dự án", "Phân tích ưu nhược điểm và lộ trình triển khai một ứng dụng web trợ lý AI."),
-            ("Viết & tối ưu code Python", "Viết một đoạn code Python sạch để xử lý và lọc dữ liệu từ file CSV."),
-            ("So sánh Glean & Bright", "Giải thích sự khác biệt giữa chế độ phân tích nhanh Glean và phân tích sâu Bright."),
-        ],
-    },
-    "English": {
-        "welcome_sub": "How can I assist you today?",
-        "chat_placeholder": "Send a message to Crown...",
-        "attach_badge": "Attached file:", "remove_file": "Remove",
-        "del_help": "Delete chat", "tools_help": "Crown Tools",
-        "mode_panel_title": "Select Subscription Plan & Analysis Mode",
-        "close_panel": "Close", "standard_btn": "Switch to Standard (Free)",
-        "glean_price": "$5.99", "per_month": "/ month",
-        "glean_sub": "Fast & straight-to-the-point analysis",
-        "glean_bullets": "• Immediate, sharp core conclusions first<br>• Concise bullet points without filler<br>• High-speed responses powered by Cloudflare AI",
-        "glean_btn": "Select Glean & Checkout", "glean_active_btn": "Active: Glean (Open Checkout)",
-        "bright_price": "$11.99", "bright_sub": "Deep analysis & detailed clarifying questions",
-        "bright_bullets": "• Multi-layered breakdown of root causes & trade-offs<br>• Proactive follow-up questions to refine your goals<br>• Priority Deep Research & document synthesis",
-        "bright_btn": "Select Bright & Checkout", "bright_active_btn": "Active: Bright (Open Checkout)",
-        "tx_title": "Subscription Checkout", "tx_name_label": "Display Name / Account",
-        "tx_name_ph": "e.g. Alex Morgan", "tx_pay_label": "Payment Method",
-        "tx_pay_opts": ["Bank QR Transfer", "Visa / Mastercard", "E-Wallet (MoMo / PayPal)"],
-        "tx_confirm": "Confirm Payment & Activate", "tx_cancel": "Cancel",
-        "tx_success": "Transaction successful ({code}) — Activated **Crown {plan}** via {method}.",
-        "status_img": "*Crown is generating your image on Cloudflare AI...*",
-        "status_research": "*Crown is conducting Deep Research...*",
-        "status_reply": "*Crown is thinking...*", "img_done": "Generated image for:",
-        "suggestions": [
-            ("Key AI Trends Summary", "Summarize the most impactful practical AI trends right now."),
-            ("Project Roadmap Analysis", "Analyze pros, cons, and a launch roadmap for an AI web assistant."),
-            ("Clean Python Data Script", "Write a clean Python script to parse and filter records from a CSV file."),
-            ("Compare Glean & Bright", "Explain the difference between fast Glean mode and deep Bright mode."),
-        ],
-    },
-}
-
-# ==========================================
-# 3. PAGE CONFIG, THEME CSS & UNIFIED GPU SPLASH
-# ==========================================
-st.set_page_config(page_title="Crown", page_icon=CROWN_ICON, layout="wide", initial_sidebar_state="expanded")
-
-just_played_splash = not st.session_state.get("splash_played", False)
-if just_played_splash:
-    st.session_state.splash_played = True
-
-CUSTOM_CSS = f"""
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&subset=vietnamese&display=swap');
-:root {{ color-scheme: light !important; }}
-html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{ background-color:#FFFFFF !important; color:#111111 !important; font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif !important; }}
-[data-testid="stHeader"] {{ background-color:rgba(255,255,255,0.92) !important; border-bottom:1px solid #F1E9D2 !important; }}
-.stMainBlockContainer {{ max-width:860px !important; margin:0 auto !important; padding-top:1.4rem !important; padding-bottom:1rem !important; min-height:94vh; display:flex; flex-direction:column; }}
-
-/* Sidebar */
-[data-testid="stSidebar"] {{ background-color:#FCFBF7 !important; border-right:1px solid #EFE5C8 !important; }}
-[data-testid="stSidebar"] p, [data-testid="stSidebar"] span, [data-testid="stSidebar"] label, [data-testid="stSidebar"] button {{ color:#111111 !important; line-height:1.4 !important; }}
-.sidebar-brand {{ display:flex; align-items:center; gap:10px; padding:4px 2px 12px 2px; }}
-.sidebar-brand-name {{ font-size:1.3rem; font-weight:700; color:#111111 !important; letter-spacing:-0.3px; }}
-.sidebar-section-title {{ font-size:0.78rem; font-weight:700; color:#5C5338 !important; text-transform:uppercase; letter-spacing:0.5px; margin:16px 0 8px 4px; }}
-[data-testid="stSidebar"] div.stButton:first-of-type > button {{ background-color:#FBF4DF !important; border:1px solid #E3C878 !important; border-radius:12px !important; color:#111111 !important; font-weight:600 !important; padding:0.58rem 0.9rem !important; display:flex !important; align-items:center !important; justify-content:flex-start !important; gap:8px !important; }}
-[data-testid="stSidebar"] div.stButton:first-of-type > button::before {{ content:""; display:inline-block; width:30px; height:20px; background-image:url("{NEW_CHAT_ICON_URI}"); background-size:contain; background-repeat:no-repeat; background-position:center; flex-shrink:0; }}
-[data-testid="stSidebar"] div.stButton:first-of-type > button:hover {{ background-color:#F4E6BE !important; border-color:#D4A72C !important; }}
-[data-testid="stSidebar"] div.stButton:not(:first-of-type) > button {{ background-color:transparent !important; border:1px solid transparent !important; border-radius:10px !important; color:#1A1A1A !important; text-align:left !important; justify-content:flex-start !important; padding:0.45rem 0.75rem !important; font-size:0.88rem !important; font-weight:400 !important; }}
-[data-testid="stSidebar"] div.stButton:not(:first-of-type) > button:hover {{ background-color:#F6EED6 !important; }}
-[data-testid="stSidebar"] div.stButton:not(:first-of-type) > button[kind="primary"] {{ background-color:#F5E7C0 !important; border-color:#DFC372 !important; color:#111111 !important; font-weight:600 !important; }}
-
-/* Topbar & Mode Panel */
-.crown-topbar-divider {{ border-bottom:1px solid #F2EAD3; margin:0.45rem 0 0.75rem 0; }}
-.crown-pill {{ display:inline-block; font-size:0.78rem; font-weight:500; color:#111111; background-color:#FBF6E8; border:1px solid #E8D59E; border-radius:999px; padding:4px 12px; line-height:1.4; }}
-div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-topbar-anchor) div.stButton > button {{ background-color:#FBF6E8 !important; border:1px solid #DFC477 !important; border-radius:999px !important; color:#111111 !important; font-size:0.82rem !important; font-weight:600 !important; padding:0.25rem 0.85rem !important; min-height:34px !important; height:auto !important; line-height:1.35 !important; }}
-div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-topbar-anchor) div.stButton > button:hover {{ background-color:#F3E3B4 !important; border-color:#D4A72C !important; }}
-div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-mode-dropdown-anchor) {{ background-color:#FFFFFF !important; border:1.5px solid #E4CD88 !important; border-radius:16px !important; padding:1.1rem 1.25rem 1.2rem 1.25rem !important; margin-bottom:1rem !important; box-shadow:0 10px 28px rgba(212,167,44,0.12) !important; }}
-div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-tx-anchor) {{ background-color:#FCF9F0 !important; border:1.5px solid #D4A72C !important; border-radius:14px !important; padding:1rem 1.15rem !important; margin-top:0.75rem !important; }}
-
-/* Welcome Center Slot */
-.crown-welcome {{ text-align:center; padding:2.8rem 1rem 1.6rem 1rem; }}
-.crown-welcome-slot {{ width:74px; height:74px; margin:0 auto 0.85rem auto; display:flex; justify-content:center; align-items:center; }}
-.crown-welcome-sub {{ font-size:1rem; color:#4A4A4A; margin-bottom:1.4rem; line-height:1.5; }}
-
-/* Unified GPU Splash (Pure Transform & Opacity - Zero Reflow, Zero Mid-Flight Shift) */
-.crown-splash-bg {{ position:fixed; inset:0; background:#FFFFFF !important; color-scheme:light !important; z-index:9999998; pointer-events:none; will-change:opacity; }}
-.crown-splash-anchor {{ position:fixed; left:50vw; top:50vh; width:74px; height:74px; margin-left:-37px; margin-top:-37px; z-index:9999999; pointer-events:none; will-change:transform; }}
-.crown-splash-icon {{ position:relative; z-index:2; width:74px
+        "status_img": "*Crown đang
