@@ -1,4 +1,4 @@
-import os, json, uuid, base64, textwrap
+import io, os, json, uuid, base64, textwrap
 from functools import lru_cache
 import requests
 import streamlit as st
@@ -19,6 +19,17 @@ CROWN_PATHS = """
   <polygon points="78.5,74.8 85.5,78.2 78.5,81.6 71.5,78.2" fill="#E6C35C"/>
   <path d="M26.5 88.5 Q60 80.5 93.5 88.5 L92.2 92.8 Q60 85.2 27.8 92.8 Z" fill="#D4A72C"/>
 """
+CROWN_PATHS_DARK = """
+  <path d="M22 72 L10 35 L33 53 L36 22 L53 49 L60 15 L67 49 L84 22 L87 53 L110 35 L98 72 Q60 63 22 72 Z" fill="#181818"/>
+  <circle cx="9.5" cy="33" r="5.5" fill="#181818"/><circle cx="35.5" cy="20" r="5.8" fill="#181818"/>
+  <circle cx="60" cy="12.5" r="6.2" fill="#181818"/><circle cx="84.5" cy="20" r="5.8" fill="#181818"/>
+  <circle cx="110.5" cy="33" r="5.5" fill="#181818"/>
+  <path d="M23.5 75.5 Q60 66.5 96.5 75.5 L94.5 85.5 Q60 77.5 25.5 85.5 Z" fill="#181818"/>
+  <polygon points="60,72.8 68.5,76.8 60,80.8 51.5,76.8" fill="#FFF3C4"/>
+  <polygon points="41.5,74.8 48.5,78.2 41.5,81.6 34.5,78.2" fill="#FFF3C4"/>
+  <polygon points="78.5,74.8 85.5,78.2 78.5,81.6 71.5,78.2" fill="#FFF3C4"/>
+  <path d="M26.5 88.5 Q60 80.5 93.5 88.5 L92.2 92.8 Q60 85.2 27.8 92.8 Z" fill="#181818"/>
+"""
 CROWN_SVG_RAW = (
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="none">'
     + CROWN_PATHS
@@ -27,11 +38,29 @@ CROWN_SVG_RAW = (
 )
 NEW_CHAT_ICON_SVG = (
     '<svg xmlns="http://www.w3.org/2000/svg" width="34" height="22" viewBox="0 0 155 100" fill="none">'
-    + CROWN_PATHS
+    + CROWN_PATHS_DARK
     + '<g transform="translate(115,48) rotate(35)">'
-    + '<rect x="0" y="0" width="9" height="28" rx="1.8" fill="#1F1F1F"/>'
-    + '<rect x="0" y="5" width="9" height="3" fill="#D4A72C"/>'
-    + '<polygon points="0,28 9,28 4.5,37" fill="#D4A72C"/></g></svg>'
+    + '<rect x="0" y="0" width="9" height="28" rx="1.8" fill="#181818"/>'
+    + '<rect x="0" y="5" width="9" height="3" fill="#FFF3C4"/>'
+    + '<polygon points="0,28 9,28 4.5,37" fill="#181818"/></g></svg>'
+)
+STAR_SPARKLE_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="34" height="34" '
+    'style="display:block;width:34px;height:34px;overflow:visible;">'
+    '<defs>'
+    '<radialGradient id="crownWhiteGoldGlow" cx="50%" cy="50%" r="50%">'
+    '<stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>'
+    '<stop offset="42%" stop-color="#FFFDF2" stop-opacity="0.96"/>'
+    '<stop offset="76%" stop-color="#F6D975" stop-opacity="0.78"/>'
+    '<stop offset="100%" stop-color="#D4A72C" stop-opacity="0"/>'
+    '</radialGradient>'
+    '</defs>'
+    '<circle cx="32" cy="32" r="25" fill="url(#crownWhiteGoldGlow)"/>'
+    '<path d="M32 2 C33.7 22.6 41.4 30.3 62 32 C41.4 33.7 33.7 41.4 32 62 '
+    'C30.3 41.4 22.6 33.7 2 32 C22.6 30.3 30.3 22.6 32 2 Z" fill="#FFFFFF"/>'
+    '<path d="M32 9 C33.1 24.6 39.4 30.9 55 32 C39.4 33.1 33.1 39.4 32 55 '
+    'C30.9 39.4 24.6 33.1 9 32 C24.6 30.9 30.9 24.6 32 9 Z" fill="#FFF7D6" opacity="0.92"/>'
+    '</svg>'
 )
 
 def _svg_uri(svg: str) -> str:
@@ -52,36 +81,59 @@ def render_html(html_block: str):
     st.markdown(cleaned, unsafe_allow_html=True)
 
 @lru_cache(maxsize=1)
-def get_crown_pil_icon() -> Image.Image:
-    for f in ["Crown.png", "crown.png", "crown_icon.png"]:
-        if os.path.exists(f):
-            try:
-                return Image.open(f).convert("RGBA").resize((128, 128), Image.Resampling.LANCZOS)
-            except Exception:
-                pass
-    s, y = 4, 10
-    img = Image.new("RGBA", (120 * s, 120 * s), (255, 255, 255, 0))
+def get_crown_avatar_bytes() -> bytes:
+    """Render high-DPI PNG bytes with safe circular padding so chat avatars never clip or break."""
+    size = 256
+    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    gold, l_gold = (212, 167, 44, 255), (232, 196, 88, 255)
-    d.polygon([(x * s, (py + y) * s) for x, py in [(22,72),(10,35),(33,53),(36,22),(53,49),(60,15),(67,49),(84,22),(87,53),(110,35),(98,72),(60,66)]], fill=gold)
-    for cx, cy, r in [(9.5,33,5.5),(35.5,20,5.8),(60,12.5,6.2),(84.5,20,5.8),(110.5,33,5.5)]:
-        d.ellipse([(cx - r) * s, (cy + y - r) * s, (cx + r) * s, (cy + y + r) * s], fill=gold)
-    d.polygon([(x * s, (py + y) * s) for x, py in [(23.5,75.5),(60,69.5),(96.5,75.5),(94.5,85.5),(60,79.5),(25.5,85.5)]], fill=gold)
-    d.polygon([(x * s, (py + y) * s) for x, py in [(60,73.5),(68,77.5),(60,81.5),(52,77.5)]], fill=l_gold)
-    d.polygon([(x * s, (py + y) * s) for x, py in [(26.5,88.5),(60,82.5),(93.5,88.5),(92.2,92.8),(60,86.8),(27.8,92.8)]], fill=gold)
-    return img.resize((128, 128), Image.Resampling.LANCZOS)
+    # Soft warm-ivory medallion with metallic gold rim so circular avatar framing stays crisp
+    d.ellipse([8, 8, size - 8, size - 8], fill=(253, 249, 236, 255), outline=(212, 167, 44, 255), width=8)
+
+    gold = (212, 167, 44, 255)
+    l_gold = (238, 203, 98, 255)
+    scale = 1.48
+    ox, oy = 39.0, 52.0
+
+    def pt(x: float, y: float):
+        return (ox + x * scale, oy + y * scale)
+
+    body = [(22, 72), (10, 35), (33, 53), (36, 22), (53, 49), (60, 15), (67, 49), (84, 22), (87, 53), (110, 35), (98, 72), (60, 65)]
+    d.polygon([pt(x, y) for x, y in body], fill=gold)
+
+    for cx, cy, r in [(9.5, 33, 5.5), (35.5, 20, 5.8), (60, 12.5, 6.2), (84.5, 20, 5.8), (110.5, 33, 5.5)]:
+        px, py = pt(cx, cy)
+        pr = r * scale
+        d.ellipse([px - pr, py - pr, px + pr, py + pr], fill=gold)
+
+    band1 = [(23.5, 75.5), (60, 68.5), (96.5, 75.5), (94.5, 85.5), (60, 78.5), (25.5, 85.5)]
+    d.polygon([pt(x, y) for x, y in band1], fill=gold)
+
+    for dx, dy, rx, ry in [(60, 76.8, 8.2, 3.8), (41.5, 78.2, 6.8, 3.2), (78.5, 78.2, 6.8, 3.2)]:
+        d.polygon([pt(dx, dy - ry), pt(dx + rx, dy), pt(dx, dy + ry), pt(dx - rx, dy)], fill=l_gold)
+
+    band2 = [(26.5, 88.5), (60, 81.8), (93.5, 88.5), (92.2, 92.8), (60, 86.2), (27.8, 92.8)]
+    d.polygon([pt(x, y) for x, y in band2], fill=gold)
+
+    out = img.resize((128, 128), Image.Resampling.LANCZOS)
+    buf = io.BytesIO()
+    out.save(buf, format="PNG")
+    return buf.getvalue()
 
 @lru_cache(maxsize=1)
-def get_user_pil_icon() -> Image.Image:
+def get_user_avatar_bytes() -> bytes:
     s = 4
     img = Image.new("RGBA", (64 * s, 64 * s), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     d.ellipse([2 * s, 2 * s, 62 * s, 62 * s], fill=(247, 239, 214, 255), outline=(212, 167, 44, 255), width=2 * s)
     d.ellipse([23 * s, 16 * s, 41 * s, 34 * s], fill=(34, 34, 34, 255))
     d.pieslice([13 * s, 37 * s, 51 * s, 68 * s], 180, 360, fill=(34, 34, 34, 255))
-    return img.resize((64, 64), Image.Resampling.LANCZOS)
+    out = img.resize((96, 96), Image.Resampling.LANCZOS)
+    buf = io.BytesIO()
+    out.save(buf, format="PNG")
+    return buf.getvalue()
 
-CROWN_ICON, USER_ICON = get_crown_pil_icon(), get_user_pil_icon()
+CROWN_ICON = get_crown_avatar_bytes()
+USER_ICON = get_user_avatar_bytes()
 
 # ==========================================
 # 2. BILINGUAL DICTIONARY
@@ -148,7 +200,7 @@ UI_TEXT = {
 }
 
 # ==========================================
-# 3. PAGE CONFIG, THEME CSS & GOLD-GLINT GPU SPLASH
+# 3. PAGE CONFIG, METALLIC GOLD THEME & SPLASH
 # ==========================================
 st.set_page_config(page_title="Crown", page_icon=CROWN_ICON, layout="wide", initial_sidebar_state="expanded")
 
@@ -170,19 +222,58 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] { backgro
 .sidebar-brand { display:flex; align-items:center; gap:10px; padding:4px 2px 12px 2px; }
 .sidebar-brand-name { font-size:1.3rem; font-weight:700; color:#111111 !important; letter-spacing:-0.3px; }
 .sidebar-section-title { font-size:0.78rem; font-weight:700; color:#5C5338 !important; text-transform:uppercase; letter-spacing:0.5px; margin:16px 0 8px 4px; }
-[data-testid="stSidebar"] div.stButton:first-of-type > button { background-color:#FBF4DF !important; border:1px solid #E3C878 !important; border-radius:12px !important; color:#111111 !important; font-weight:600 !important; padding:0.58rem 0.9rem !important; display:flex !important; align-items:center !important; justify-content:flex-start !important; gap:8px !important; }
+
+/* Sidebar New Chat Button - Metallic Gold */
+[data-testid="stSidebar"] div.stButton:first-of-type > button {
+  background:linear-gradient(135deg, #EDD074 0%, #D4A72C 55%, #C1921B 100%) !important;
+  border:1px solid #A87D12 !important;
+  border-radius:12px !important;
+  color:#111111 !important;
+  font-weight:700 !important;
+  padding:0.58rem 0.9rem !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:8px !important;
+  box-shadow:0 2px 8px rgba(212,167,44,0.28) !important;
+}
 [data-testid="stSidebar"] div.stButton:first-of-type > button::before { content:""; display:inline-block; width:30px; height:20px; background-image:url("__NEW_CHAT_ICON_URI__"); background-size:contain; background-repeat:no-repeat; background-position:center; flex-shrink:0; }
-[data-testid="stSidebar"] div.stButton:first-of-type > button:hover { background-color:#F4E6BE !important; border-color:#D4A72C !important; }
+[data-testid="stSidebar"] div.stButton:first-of-type > button:hover {
+  background:linear-gradient(135deg, #F4DC8B 0%, #DFB336 55%, #CC9D22 100%) !important;
+  border-color:#8F680B !important;
+}
+
+/* Sidebar History Items */
 [data-testid="stSidebar"] div.stButton:not(:first-of-type) > button { background-color:transparent !important; border:1px solid transparent !important; border-radius:10px !important; color:#1A1A1A !important; text-align:left !important; justify-content:flex-start !important; padding:0.45rem 0.75rem !important; font-size:0.88rem !important; font-weight:400 !important; }
-[data-testid="stSidebar"] div.stButton:not(:first-of-type) > button:hover { background-color:#F6EED6 !important; }
-[data-testid="stSidebar"] div.stButton:not(:first-of-type) > button[kind="primary"] { background-color:#F5E7C0 !important; border-color:#DFC372 !important; color:#111111 !important; font-weight:600 !important; }
+[data-testid="stSidebar"] div.stButton:not(:first-of-type) > button:hover { background-color:#F5E5B2 !important; }
+[data-testid="stSidebar"] div.stButton:not(:first-of-type) > button[kind="primary"] {
+  background:linear-gradient(135deg, #EED278 0%, #D4A72C 100%) !important;
+  border-color:#B58917 !important;
+  color:#111111 !important;
+  font-weight:600 !important;
+}
 
 /* Topbar & Mode Panel */
 .crown-topbar-divider { border-bottom:1px solid #F2EAD3; margin:0.45rem 0 0.75rem 0; }
-.crown-pill { display:inline-block; font-size:0.78rem; font-weight:500; color:#111111; background-color:#FBF6E8; border:1px solid #E8D59E; border-radius:999px; padding:4px 12px; line-height:1.4; }
-div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-topbar-anchor) div.stButton > button { background-color:#FBF6E8 !important; border:1px solid #DFC477 !important; border-radius:999px !important; color:#111111 !important; font-size:0.82rem !important; font-weight:600 !important; padding:0.25rem 0.85rem !important; min-height:34px !important; height:auto !important; line-height:1.35 !important; }
-div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-topbar-anchor) div.stButton > button:hover { background-color:#F3E3B4 !important; border-color:#D4A72C !important; }
-div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-mode-dropdown-anchor) { background-color:#FFFFFF !important; border:1.5px solid #E4CD88 !important; border-radius:16px !important; padding:1.1rem 1.25rem 1.2rem 1.25rem !important; margin-bottom:1rem !important; box-shadow:0 10px 28px rgba(212,167,44,0.12) !important; }
+.crown-pill { display:inline-block; font-size:0.78rem; font-weight:600; color:#111111; background:linear-gradient(135deg, #F6E4A6 0%, #E7C45B 100%); border:1px solid #C69820; border-radius:999px; padding:4px 12px; line-height:1.4; }
+div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-topbar-anchor) div.stButton > button {
+  background:linear-gradient(135deg, #EDD074 0%, #D4A72C 60%, #C2941D 100%) !important;
+  border:1px solid #A87D12 !important;
+  border-radius:999px !important;
+  color:#111111 !important;
+  font-size:0.82rem !important;
+  font-weight:700 !important;
+  padding:0.25rem 0.85rem !important;
+  min-height:34px !important;
+  height:auto !important;
+  line-height:1.35 !important;
+  box-shadow:0 2px 6px rgba(212,167,44,0.24) !important;
+}
+div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-topbar-anchor) div.stButton > button:hover {
+  background:linear-gradient(135deg, #F5DD8E 0%, #E0B437 60%, #CE9F24 100%) !important;
+  border-color:#8F680B !important;
+}
+div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-mode-dropdown-anchor) { background-color:#FFFFFF !important; border:1.5px solid #D4A72C !important; border-radius:16px !important; padding:1.1rem 1.25rem 1.2rem 1.25rem !important; margin-bottom:1rem !important; box-shadow:0 10px 28px rgba(212,167,44,0.16) !important; }
 div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-tx-anchor) { background-color:#FCF9F0 !important; border:1.5px solid #D4A72C !important; border-radius:14px !important; padding:1rem 1.15rem !important; margin-top:0.75rem !important; }
 
 /* Welcome Center Slot */
@@ -190,7 +281,7 @@ div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-tx-anc
 .crown-welcome-slot { width:74px; height:74px; margin:0 auto 0.85rem auto; display:flex; justify-content:center; align-items:center; }
 .crown-welcome-sub { font-size:1rem; color:#4A4A4A; margin-bottom:1.4rem; line-height:1.5; }
 
-/* Unified GPU Splash: Vertical Text Drop + Sparkling White-on-Gold Glint */
+/* Unified GPU Splash: Vertical Text Drop + White-on-Gold Glint + 4-Point White-Gold Star */
 .crown-splash-bg { position:fixed; inset:0; background:#FFFFFF !important; color-scheme:light !important; z-index:9999998; pointer-events:none; will-change:opacity; }
 .crown-splash-anchor { position:fixed; left:50vw; top:50vh; width:74px; height:74px; margin-left:-37px; margin-top:-37px; z-index:9999999; pointer-events:none; will-change:transform; }
 .crown-splash-icon { position:relative; z-index:2; width:74px; height:74px; background:#FFFFFF; display:flex; align-items:center; justify-content:center; will-change:transform,opacity; }
@@ -210,12 +301,25 @@ div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-tx-anc
   background:linear-gradient(
     90deg,
     rgba(255,255,255,0) 0%,
-    rgba(255,255,255,0.45) 28%,
+    rgba(255,255,255,0.48) 28%,
     rgba(255,255,255,1) 50%,
-    rgba(255,255,255,0.45) 72%,
+    rgba(255,255,255,0.48) 72%,
     rgba(255,255,255,0) 100%
   );
-  transform:translate3d(-60px,0,0) skewX(-24deg);
+  transform:translate3d(-70px,0,0) skewX(-24deg);
+  will-change:transform,opacity;
+}
+.crown-splash-star {
+  position:absolute;
+  top:-9px;
+  right:-9px;
+  width:34px;
+  height:34px;
+  z-index:4;
+  pointer-events:none;
+  opacity:0;
+  transform:scale(0) rotate(-18deg);
+  filter:drop-shadow(0 0 6px rgba(255,255,255,0.95)) drop-shadow(0 0 11px rgba(212,167,44,0.85));
   will-change:transform,opacity;
 }
 .crown-splash-word-clip {
@@ -231,32 +335,87 @@ div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-tx-anc
   will-change:transform,opacity;
 }
 
-/* Buttons, Messages & Bottom Dock */
-.stMainBlockContainer div.stButton > button { background-color:#FBF5E2 !important; color:#111111 !important; border:1px solid #E3C97B !important; border-radius:12px !important; font-weight:500 !important; line-height:1.45 !important; }
-.stMainBlockContainer div.stButton > button:hover { background-color:#E5BC46 !important; border-color:#D4A72C !important; }
-.stMainBlockContainer div.stButton > button[kind="primary"] { background-color:#D4A72C !important; border-color:#BE921E !important; color:#111111 !important; font-weight:600 !important; }
+/* All Colored Action Buttons - Metallic Gold (Vàng Kim) */
+.stMainBlockContainer div.stButton > button {
+  background:linear-gradient(135deg, #F4DF95 0%, #E4BE53 60%, #D4A72C 100%) !important;
+  color:#111111 !important;
+  border:1px solid #B88B18 !important;
+  border-radius:12px !important;
+  font-weight:600 !important;
+  line-height:1.45 !important;
+  box-shadow:0 2px 6px rgba(212,167,44,0.18) !important;
+}
+.stMainBlockContainer div.stButton > button:hover {
+  background:linear-gradient(135deg, #F8E8AE 0%, #EBC864 60%, #DCB135 100%) !important;
+  border-color:#9A720E !important;
+  box-shadow:0 4px 12px rgba(212,167,44,0.32) !important;
+}
+.stMainBlockContainer div.stButton > button[kind="primary"] {
+  background:linear-gradient(135deg, #E8C558 0%, #D4A72C 55%, #BE8F17 100%) !important;
+  border:1px solid #9E740D !important;
+  color:#111111 !important;
+  font-weight:700 !important;
+  box-shadow:0 3px 10px rgba(212,167,44,0.34) !important;
+}
+.stMainBlockContainer div.stButton > button[kind="primary"]:hover {
+  background:linear-gradient(135deg, #F1D372 0%, #DFB336 55%, #CA9A20 100%) !important;
+  border-color:#845F08 !important;
+}
+
+/* Messages & Avatars */
 [data-testid="stChatMessage"] { background-color:#FFFFFF !important; color:#111111 !important; border:none !important; padding:0.85rem 0.25rem !important; line-height:1.6 !important; }
 [data-testid="stChatMessage"] p, [data-testid="stChatMessage"] li, [data-testid="stChatMessage"] span, [data-testid="stChatMessage"] h1, [data-testid="stChatMessage"] h2, [data-testid="stChatMessage"] h3 { color:#111111 !important; line-height:1.6 !important; }
 [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) { background-color:#FCF9F0 !important; border:1px solid #EFE4C4 !important; border-radius:16px !important; padding:0.85rem 1.15rem !important; margin:0.45rem 0 !important; }
+[data-testid="stChatMessageAvatarAssistant"] img, [data-testid="stChatMessageAvatarUser"] img { object-fit:contain !important; border-radius:50% !important; }
+
+/* Bottom Composer & Metallic Gold Controls */
 div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-bottom-anchor) { position:sticky !important; bottom:0 !important; background-color:#FFFFFF !important; border-top:1px solid #F3ECD8 !important; padding:0.85rem 0 !important; margin-top:auto !important; z-index:99 !important; }
-div[data-testid="stPopover"] > button { width:44px !important; height:44px !important; min-height:44px !important; border-radius:12px !important; background-color:#FBF5E2 !important; border:1px solid #E0C472 !important; color:#111111 !important; font-size:1.1rem !important; font-weight:700 !important; padding:0 !important; display:flex !important; align-items:center !important; justify-content:center !important; }
-div[data-testid="stPopover"] > button:hover { background-color:#E5BC46 !important; border-color:#D4A72C !important; }
+div[data-testid="stPopover"] > button {
+  width:44px !important; height:44px !important; min-height:44px !important;
+  border-radius:12px !important;
+  background:linear-gradient(135deg, #EDD074 0%, #D4A72C 60%, #C1921B 100%) !important;
+  border:1px solid #A87D12 !important;
+  color:#111111 !important;
+  font-size:1.1rem !important; font-weight:700 !important; padding:0 !important;
+  display:flex !important; align-items:center !important; justify-content:center !important;
+  box-shadow:0 2px 6px rgba(212,167,44,0.24) !important;
+}
+div[data-testid="stPopover"] > button:hover {
+  background:linear-gradient(135deg, #F5DD8E 0%, #E0B437 60%, #CE9F24 100%) !important;
+  border-color:#8F680B !important;
+}
 div[data-testid="stPopover"] > button svg { display:none !important; }
-div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-bottom-anchor) div[data-testid="stSelectbox"] div[data-baseweb="select"] > div { background-color:#FBF5E2 !important; border:1px solid #E3C97B !important; border-radius:12px !important; min-height:46px !important; height:auto !important; padding-top:2px !important; padding-bottom:2px !important; color:#111111 !important; font-weight:600 !important; line-height:1.4 !important; }
-div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-bottom-anchor) div[data-testid="stSelectbox"] div[data-baseweb="select"] span, div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-bottom-anchor) div[data-testid="stSelectbox"] svg { color:#111111 !important; fill:#111111 !important; line-height:1.4 !important; overflow:visible !important; }
-[data-testid="stPopoverBody"] { background-color:#FFFFFF !important; border:1px solid #E5D29A !important; border-radius:14px !important; color:#111111 !important; box-shadow:0 8px 24px rgba(0,0,0,0.08) !important; }
+div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-bottom-anchor) div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+  background:linear-gradient(135deg, #EDD074 0%, #D4A72C 60%, #C1921B 100%) !important;
+  border:1px solid #A87D12 !important;
+  border-radius:12px !important;
+  min-height:46px !important; height:auto !important;
+  padding-top:2px !important; padding-bottom:2px !important;
+  color:#111111 !important; font-weight:700 !important; line-height:1.4 !important;
+  box-shadow:0 2px 6px rgba(212,167,44,0.24) !important;
+}
+div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-bottom-anchor) div[data-testid="stSelectbox"] div[data-baseweb="select"] span,
+div[data-testid="stVerticalBlock"]:has(> div.element-container span.crown-bottom-anchor) div[data-testid="stSelectbox"] svg { color:#111111 !important; fill:#111111 !important; line-height:1.4 !important; overflow:visible !important; }
+[data-testid="stPopoverBody"] { background-color:#FFFFFF !important; border:1px solid #D4A72C !important; border-radius:14px !important; color:#111111 !important; box-shadow:0 8px 24px rgba(0,0,0,0.08) !important; }
 [data-testid="stPopoverBody"] p, [data-testid="stPopoverBody"] label, [data-testid="stPopoverBody"] span { color:#111111 !important; }
-[data-testid="stChatInput"] { background-color:#FFFFFF !important; border:1.5px solid #DFC477 !important; border-radius:14px !important; }
-[data-testid="stChatInput"]:focus-within { border-color:#D4A72C !important; box-shadow:0 0 0 2px rgba(212,167,44,0.18) !important; }
+[data-testid="stChatInput"] { background-color:#FFFFFF !important; border:1.5px solid #D4A72C !important; border-radius:14px !important; }
+[data-testid="stChatInput"]:focus-within { border-color:#B58917 !important; box-shadow:0 0 0 2px rgba(212,167,44,0.22) !important; }
 [data-testid="stChatInput"] textarea { color:#111111 !important; background-color:#FFFFFF !important; line-height:1.5 !important; }
-[data-testid="stChatInputSubmitButton"] { background-color:#D4A72C !important; color:#111111 !important; border-radius:10px !important; }
+[data-testid="stChatInputSubmitButton"] {
+  background:linear-gradient(135deg, #EDD074 0%, #D4A72C 60%, #BE8F17 100%) !important;
+  border:1px solid #A87D12 !important;
+  color:#111111 !important;
+  border-radius:10px !important;
+}
 [data-testid="stChatInputSubmitButton"] svg { fill:#111111 !important; color:#111111 !important; }
+
+/* Subscription Cards */
 .sub-card { background-color:#FCF9F0; border:1px solid #E4CD88; border-radius:14px; padding:1rem 1.15rem; margin-bottom:0.65rem; }
 .sub-card-bright { background-color:#FBF4DC; border:1.5px solid #D4A72C; border-radius:14px; padding:1rem 1.15rem; margin-bottom:0.65rem; }
 .sub-title { font-size:1.12rem; font-weight:700; color:#111111; margin-bottom:0.15rem; }
 .sub-price { font-size:1.3rem; font-weight:700; color:#9A740E; margin-bottom:0.45rem; }
 .sub-desc { font-size:0.88rem; color:#222222; line-height:1.55; }
-.attach-badge { display:inline-block; background-color:#FBF5E2; border:1px solid #DFC477; color:#111111; border-radius:8px; padding:4px 10px; font-size:0.82rem; margin-bottom:6px; }
+.attach-badge { display:inline-block; background:linear-gradient(135deg, #F5E2A1 0%, #E6C35A 100%); border:1px solid #C4961E; color:#111111; border-radius:8px; padding:4px 10px; font-size:0.82rem; font-weight:600; margin-bottom:6px; }
 iframe[height="0"] { display:block; height:0 !important; width:0 !important; border:0 !important; }
 </style>
 """.replace("__NEW_CHAT_ICON_URI__", NEW_CHAT_ICON_URI).replace("__CROWN_ICON_URI__", CROWN_ICON_URI)
@@ -268,6 +427,7 @@ if just_played_splash:
         '<div class="crown-splash-anchor" id="crown-splash-anchor">'
         f'<div class="crown-splash-icon" id="crown-splash-icon">{crown_img_tag(74)}'
         '<div class="crown-splash-glint-mask"><div class="crown-splash-glint-beam" id="crown-splash-glint"></div></div>'
+        f'<div class="crown-splash-star" id="crown-splash-star">{STAR_SPARKLE_SVG}</div>'
         '</div>'
         '<div class="crown-splash-word-clip"><span class="crown-splash-word" id="crown-splash-word">Crown</span></div>'
         '</div>'
@@ -647,7 +807,7 @@ if prompt:
         st.rerun()
 
 # ==========================================
-# 10. SINGLE-TIMELINE GPU CHOREOGRAPHY
+# 10. SINGLE-TIMELINE GPU CHOREOGRAPHY + 4-POINT STAR
 # ==========================================
 if just_played_splash:
     components.html(
@@ -673,6 +833,7 @@ if just_played_splash:
             const anchor = doc.getElementById('crown-splash-anchor');
             const iconWrap = doc.getElementById('crown-splash-icon');
             const glint = doc.getElementById('crown-splash-glint');
+            const star = doc.getElementById('crown-splash-star');
             const word = doc.getElementById('crown-splash-word');
             const slot = doc.getElementById('crown-welcome-slot');
 
@@ -686,7 +847,7 @@ if just_played_splash:
             if (anchor.dataset.running === '1') return;
             anchor.dataset.running = '1';
 
-            setTimeout(() => finishCleanup(doc, anchor, bg, iconWrap, slot), 3500);
+            setTimeout(() => finishCleanup(doc, anchor, bg, iconWrap, slot), 3700);
 
             try {
               iconWrap.animate(
@@ -701,22 +862,34 @@ if just_played_splash:
                 glint.animate(
                   [
                     { transform: 'translate3d(-70px, 0, 0) skewX(-24deg)', opacity: 0, offset: 0 },
-                    { opacity: 1, offset: 0.15 },
-                    { opacity: 1, offset: 0.85 },
+                    { opacity: 1, offset: 0.16 },
+                    { opacity: 1, offset: 0.84 },
                     { transform: 'translate3d(210px, 0, 0) skewX(-24deg)', opacity: 0, offset: 1 }
                   ],
-                  { delay: 560, duration: 640, easing: 'cubic-bezier(0.25, 0.9, 0.3, 1)', fill: 'forwards' }
+                  { delay: 500, duration: 580, easing: 'cubic-bezier(0.25, 0.9, 0.3, 1)', fill: 'forwards' }
+                );
+              }
+
+              if (star) {
+                star.animate(
+                  [
+                    { transform: 'scale(0) rotate(-18deg)', opacity: 0, offset: 0 },
+                    { transform: 'scale(1.22) rotate(10deg)', opacity: 1, offset: 0.34, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+                    { transform: 'scale(0.96) rotate(22deg)', opacity: 1, offset: 0.68 },
+                    { transform: 'scale(0) rotate(42deg)', opacity: 0, offset: 1, easing: 'cubic-bezier(0.55, 0, 0.45, 1)' }
+                  ],
+                  { delay: 980, duration: 760, fill: 'forwards' }
                 );
               }
 
               const wordAnim = word.animate(
                 [
                   { transform: 'translate3d(0, -115%, 0)', opacity: 0, offset: 0 },
-                  { transform: 'translate3d(0, 0%, 0)', opacity: 1, offset: 0.30, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
-                  { transform: 'translate3d(0, 0%, 0)', opacity: 1, offset: 0.72 },
+                  { transform: 'translate3d(0, 0%, 0)', opacity: 1, offset: 0.28, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+                  { transform: 'translate3d(0, 0%, 0)', opacity: 1, offset: 0.76 },
                   { transform: 'translate3d(0, -115%, 0)', opacity: 0, offset: 1, easing: 'cubic-bezier(0.55, 0, 0.45, 1)' }
                 ],
-                { delay: 280, duration: 1680, fill: 'forwards' }
+                { delay: 280, duration: 1850, fill: 'forwards' }
               );
 
               wordAnim.onfinish = () => {
