@@ -197,37 +197,30 @@ UI_TEXT = {
         "quota_msg_reached": "Bạn đã dùng hết **15/15 tin nhắn miễn phí** hôm nay của gói **Standard**. Hãy nâng cấp lên **Crown Royal** hoặc **Crown Imperial** ở thanh phía trên.",
         "quota_img_reached": "Bạn đã dùng hết hạn mức tạo ảnh của gói **{plan}** ({used}/{limit} ảnh). Nâng cấp gói cao hơn để tiếp tục.",
         "research_locked": "Tính năng **Deep Research** dành riêng cho gói **Crown Royal** và **Crown Imperial**. Hãy tắt Deep Research hoặc nâng cấp gói ở thanh phía trên.",
-        "holo_eyebrow": "HOLOGRAM TRẠNG THÁI HỆ THỐNG",
-        "holo_engine_ok": "CLOUDFLARE AI · TRỰC TUYẾN",
-        "holo_engine_warn": "CHƯA GẮN API SECRETS",
-        "holo_tier_tag": {
-            "Standard": "PRISM PEARL CORE · MIỄN PHÍ",
-            "Royal": "ROYAL AURORA CORE · 199K/THÁNG",
-            "Imperial": "SOVEREIGN OBSIDIAN CORE · 399K/THÁNG",
-        },
-        "holo_tier_desc": {
-            "Standard": "Hologram pha lê ngọc trai ánh vàng kim — đầy đủ lõi hội thoại thông minh, đọc tệp & tạo ảnh AI tiêu chuẩn.",
-            "Royal": "Hologram cực quang hoàng gia — mở khóa Deep Research, tăng tốc phản hồi và bộ nhớ ngữ cảnh 24 lượt.",
-            "Imperial": "Hologram lõi đen vàng ròng cao cấp nhất — không giới hạn tin nhắn, trí tuệ điều hành chiến lược & bộ nhớ 32 lượt.",
-        },
-        "holo_preview_label": "Chế độ hiển thị Hologram:",
-        "holo_preview_note": "Đang xem trước giao diện Hologram gói **{plan}** (gói thực tế của bạn: **Crown {real}**).",
-        "holo_msg_label": "Hạn mức tin nhắn",
-        "holo_img_label": "Hạn mức tạo ảnh AI",
-        "holo_ctx_label": "Bộ nhớ ngữ cảnh",
-        "holo_ctx_unit": "lượt liên tục",
+        "holo_preview_label": "Hologram theo gói:",
+        "holo_preview_note": "Đang xem trước Hologram 3D gói **{plan}** (gói thực tế: **Crown {real}**).",
+        "holo_engine_ok": "CLOUDFLARE AI · ONLINE",
+        "holo_engine_warn": "CHƯA CÓ API SECRETS",
+        "holo_hint": "Kéo chuột xoay 360° • Cuộn thu phóng • Bấm nút quỹ đạo để xem chi tiết",
+        "holo_pause": "Tạm dừng quay",
+        "holo_resume": "Tiếp tục quay",
+        "holo_reset": "Đặt lại góc",
         "holo_unlimited": "Không giới hạn",
-        "holo_controls_title": "Điều khiển nhanh mô-đun AI",
-        "holo_features_title": "Trạng thái lõi & tính năng Crown",
+        "holo_ctx_unit": "lượt",
+        "holo_controls_title": "Bật / tắt nhanh mô-đun AI (đồng bộ trực tiếp vào Hologram)",
         "st_on": "ĐANG BẬT",
         "st_ready": "SẴN SÀNG",
-        "st_locked": "CẦN ROYAL+",
-        "holo_f_core": ("Lõi hội thoại Llama 3.3 70B", "Streaming 4.096 tokens chống ngắt câu giữa chừng"),
-        "holo_f_title": ("Tự tổng quan đặt tên chat", "Llama 3.1 8B tự tóm tắt chủ đề hội thoại"),
-        "holo_f_img": ("Tạo ảnh AI (Flux / SDXL)", "Tạo hình ảnh độ phân giải cao trực tiếp trong chat"),
-        "holo_f_search": ("Tổng hợp tri thức & Google Search", "Định hướng lập luận cập nhật và có cấu trúc"),
-        "holo_f_research": ("Deep Research chuyên sâu", "Phân tích đa tầng, lập luận & phản biện chuyên sâu"),
-        "holo_f_vision": ("Thị giác AI & Đọc tệp", "Phân tích ảnh (Llama 3.2 Vision) cùng file mã/dữ liệu"),
+        "st_locked": "ROYAL+",
+        "holo_nodes": {
+            "msg": ("Tin nhắn", "Hạn mức hội thoại theo gói đang chọn"),
+            "img": ("Ảnh AI", "Tạo ảnh độ phân giải cao bằng Flux / SDXL"),
+            "ctx": ("Bộ nhớ", "Số lượt hội thoại liên tục được AI ghi nhớ"),
+            "core": ("Llama 3.3 70B", "Lõi hội thoại streaming 4.096 tokens chống ngắt câu"),
+            "research": ("Deep Research", "Phân tích đa tầng, bóc tách rủi ro & lập báo cáo"),
+            "search": ("Google Search", "Tổng hợp thông tin có cấu trúc & cập nhật"),
+            "vision": ("Vision & Files", "Đọc ảnh (Llama 3.2 Vision), code & tệp dữ liệu"),
+            "title": ("Auto Topic", "Llama 3.1 8B tự động đặt tên cuộc trò chuyện"),
+        },
         "suggestions": [
             ("Tóm tắt kiến thức trọng tâm", "Tóm tắt ngắn gọn các xu hướng ứng dụng AI nổi bật hiện nay."),
             ("Phân tích ý tưởng dự án", "Phân tích ưu nhược điểm và lộ trình triển khai một ứng dụng web trợ lý AI."),
@@ -277,37 +270,30 @@ UI_TEXT = {
         "quota_msg_reached": "You have reached today's **15/15 free messages** on **Crown Standard**. Upgrade to **Crown Royal** or **Crown Imperial** above.",
         "quota_img_reached": "You have reached your AI image limit on **Crown {plan}** ({used}/{limit} images). Upgrade to generate more.",
         "research_locked": "**Deep Research** is exclusive to **Crown Royal** and **Crown Imperial**. Toggle off Deep Research or upgrade above.",
-        "holo_eyebrow": "HOLOGRAPHIC STATUS CONSOLE",
+        "holo_preview_label": "Hologram Tier:",
+        "holo_preview_note": "Previewing **Crown {plan}** 3D hologram (your active plan: **Crown {real}**).",
         "holo_engine_ok": "CLOUDFLARE AI · ONLINE",
         "holo_engine_warn": "API SECRETS MISSING",
-        "holo_tier_tag": {
-            "Standard": "PRISM PEARL CORE · FREE TIER",
-            "Royal": "ROYAL AURORA CORE · $8.99/MO",
-            "Imperial": "SOVEREIGN OBSIDIAN CORE · $17.99/MO",
-        },
-        "holo_tier_desc": {
-            "Standard": "Pearl-gold prismatic hologram — core conversational engine, file analysis, and daily AI image generation.",
-            "Royal": "Royal aurora hologram — unlocks Deep Research, priority speed, and 24-turn extended memory.",
-            "Imperial": "Flagship obsidian-gold hologram — unlimited messages, executive strategic reasoning, and 32-turn deep memory.",
-        },
-        "holo_preview_label": "Hologram Tier View:",
-        "holo_preview_note": "Previewing **Crown {plan}** hologram (your active plan is **Crown {real}**).",
-        "holo_msg_label": "Message Quota",
-        "holo_img_label": "AI Image Quota",
-        "holo_ctx_label": "Context Memory",
-        "holo_ctx_unit": "turns retained",
+        "holo_hint": "Drag to orbit 360° • Scroll to zoom • Click any orbiting node to inspect",
+        "holo_pause": "Pause Orbit",
+        "holo_resume": "Resume Orbit",
+        "holo_reset": "Reset View",
         "holo_unlimited": "Unlimited",
-        "holo_controls_title": "Quick AI Module Controls",
-        "holo_features_title": "Crown Core & Feature Telemetry",
+        "holo_ctx_unit": "turns",
+        "holo_controls_title": "Quick AI Module Controls (syncs live with 3D Hologram)",
         "st_on": "ACTIVE",
         "st_ready": "READY",
         "st_locked": "ROYAL+",
-        "holo_f_core": ("Llama 3.3 70B Core Engine", "Streaming responses up to 4,096 tokens without cutoff"),
-        "holo_f_title": ("Smart Topic Auto-Naming", "Llama 3.1 8B summarizes chat topics automatically"),
-        "holo_f_img": ("AI Image Studio (Flux / SDXL)", "High-speed image generation directly inside chat"),
-        "holo_f_search": ("Factual Synthesis & Google Search", "Structured, up-to-date reasoning enhancement"),
-        "holo_f_research": ("Deep Research Mode", "Multi-layered analysis with executive structure"),
-        "holo_f_vision": ("Vision & File Intelligence", "Reads images (Llama 3.2 Vision), code & text files"),
+        "holo_nodes": {
+            "msg": ("Messages", "Conversation message quota for the selected tier"),
+            "img": ("AI Images", "High-speed image synthesis via Flux / SDXL"),
+            "ctx": ("Memory", "Continuous conversation turns retained in context"),
+            "core": ("Llama 3.3 70B", "4,096-token streaming engine with cutoff protection"),
+            "research": ("Deep Research", "Multi-layered analysis, risk matrix & deep synthesis"),
+            "search": ("Google Search", "Structured, up-to-date factual synthesis mode"),
+            "vision": ("Vision & Files", "Reads images (Llama 3.2 Vision), code & text files"),
+            "title": ("Auto Topic", "Llama 3.1 8B automatic conversation title generator"),
+        },
         "suggestions": [
             ("Key AI Trends Summary", "Summarize the most impactful practical AI trends right now."),
             ("Project Roadmap Analysis", "Analyze pros, cons, and a launch roadmap for an AI web assistant."),
@@ -318,7 +304,7 @@ UI_TEXT = {
 }
 
 # ==========================================
-# 3. PAGE CONFIG & METALLIC GOLD + HOLOGRAM CSS
+# 3. PAGE CONFIG & CORE UI CSS
 # ==========================================
 st.set_page_config(
     page_title="Crown",
@@ -345,9 +331,9 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
   border-bottom:1px solid #F1E9D2 !important;
 }
 .stMainBlockContainer {
-  max-width:880px !important;
+  max-width:920px !important;
   margin:0 auto !important;
-  padding-top:1.3rem !important;
+  padding-top:1.25rem !important;
   padding-bottom:1rem !important;
   min-height:94vh;
   display:flex;
@@ -497,152 +483,6 @@ div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor) div[data-testid
 [data-testid="stChatInputSubmitButton"] svg { fill:#111111 !important; color:#111111 !important; }
 .attach-badge { display:inline-block; background:linear-gradient(135deg, #F5E2A1 0%, #E6C35A 100%); border:1px solid #C4961E; color:#111111; border-radius:8px; padding:4px 10px; font-size:0.82rem; font-weight:600; margin-bottom:6px; }
 
-/* ==========================================
-   HOLOGRAM STATUS INTERFACE (3 TIERS)
-   ========================================== */
-.holo-stage {
-  position:relative; overflow:hidden; border-radius:24px; padding:1.7rem 1.6rem 1.6rem 1.6rem;
-  margin:0.2rem 0 1rem 0; isolation:isolate;
-}
-.holo-stage::before {
-  content:""; position:absolute; inset:0; pointer-events:none; z-index:0; opacity:0.36;
-  background-image:
-    linear-gradient(rgba(130,225,255,0.18) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(212,167,44,0.18) 1px, transparent 1px);
-  background-size:28px 28px;
-}
-.holo-stage::after {
-  content:""; position:absolute; left:-20%; right:-20%; height:110px; top:-130px; pointer-events:none; z-index:1;
-  background:linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(135,235,255,0.22) 45%, rgba(255,228,140,0.34) 54%, rgba(255,255,255,0) 100%);
-  animation:holoScanSweep 4.4s linear infinite;
-}
-@keyframes holoScanSweep {
-  0% { transform:translateY(0); opacity:0; }
-  12% { opacity:1; }
-  88% { opacity:1; }
-  100% { transform:translateY(820px); opacity:0; }
-}
-.holo-tier-standard {
-  background:radial-gradient(circle at 50% 18%, rgba(154,230,255,0.36) 0%, rgba(255,252,242,0.96) 52%, #F9EFC9 100%);
-  border:2px solid #D4A72C; color:#151515;
-  box-shadow:0 14px 36px rgba(125,205,255,0.26), 0 4px 20px rgba(212,167,44,0.18);
-}
-.holo-tier-royal {
-  background:radial-gradient(circle at 50% 16%, rgba(124,104,255,0.34) 0%, #191B38 48%, #2E2212 100%);
-  border:2px solid #E8C358; color:#FAF7EE;
-  box-shadow:0 16px 42px rgba(42,36,112,0.38), 0 0 28px rgba(212,167,44,0.28);
-}
-.holo-tier-imperial {
-  background:radial-gradient(circle at 50% 15%, rgba(244,208,98,0.26) 0%, #0D0C12 46%, #241A05 100%);
-  border:2px solid #F5D97E; color:#FFFDF5;
-  box-shadow:0 20px 50px rgba(6,6,12,0.52), 0 0 36px rgba(244,208,98,0.42);
-}
-.holo-top-row {
-  position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center;
-  flex-wrap:wrap; gap:8px; margin-bottom:1rem;
-}
-.holo-eyebrow { font-size:0.74rem; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; opacity:0.88; }
-.holo-engine-pill {
-  font-size:0.71rem; font-weight:700; letter-spacing:0.7px; padding:4px 12px; border-radius:999px;
-  border:1px solid rgba(212,167,44,0.72); background:rgba(212,167,44,0.18);
-  display:inline-flex; align-items:center; gap:6px;
-}
-.holo-pulse-dot {
-  width:7px; height:7px; border-radius:50%; background:#43F5A6;
-  box-shadow:0 0 8px #43F5A6; animation:holoDotPulse 1.8s ease-in-out infinite;
-}
-@keyframes holoDotPulse { 0%, 100% { opacity:1; transform:scale(1); } 50% { opacity:0.45; transform:scale(0.8); } }
-
-.holo-hero { position:relative; z-index:2; text-align:center; padding:0.45rem 0 1.25rem 0; }
-.holo-core-wrap {
-  position:relative; width:154px; height:154px; margin:0 auto 0.85rem auto;
-  display:flex; align-items:center; justify-content:center;
-}
-.holo-aura {
-  position:absolute; inset:16px; border-radius:50%;
-  background:radial-gradient(circle, rgba(132,235,255,0.42) 0%, rgba(244,212,110,0.28) 52%, rgba(255,255,255,0) 75%);
-  filter:blur(6px); animation:holoAuraPulse 3.2s ease-in-out infinite;
-}
-@keyframes holoAuraPulse { 0%, 100% { transform:scale(0.94); opacity:0.75; } 50% { transform:scale(1.1); opacity:1; } }
-.holo-ring-1 {
-  position:absolute; inset:0; border-radius:50%;
-  border:1.6px dashed rgba(212,167,44,0.82);
-  box-shadow:0 0 22px rgba(124,232,255,0.34), inset 0 0 18px rgba(212,167,44,0.24);
-  animation:holoSpinCW 15s linear infinite;
-}
-.holo-ring-2 {
-  position:absolute; inset:12px; border-radius:50%;
-  border:2px solid transparent;
-  border-top-color:#7CE8FF; border-right-color:#F4D46E; border-bottom-color:#DF9EFF;
-  animation:holoSpinCCW 7.2s linear infinite;
-}
-.holo-ring-3 {
-  position:absolute; inset:25px; border-radius:50%;
-  border:1px solid rgba(255,255,255,0.38);
-  animation:holoSpinCW 5.5s linear infinite;
-}
-@keyframes holoSpinCW { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
-@keyframes holoSpinCCW { from { transform:rotate(360deg); } to { transform:rotate(0deg); } }
-.holo-crown-float {
-  position:relative; z-index:3;
-  filter:drop-shadow(0 0 14px rgba(244,212,110,0.85)) drop-shadow(0 0 24px rgba(124,232,255,0.52));
-  animation:holoFloat 3.4s ease-in-out infinite;
-}
-@keyframes holoFloat { 0%, 100% { transform:translateY(0px) scale(1); } 50% { transform:translateY(-7px) scale(1.05); } }
-.holo-base-beam {
-  width:116px; height:14px; margin:-4px auto 0.65rem auto; border-radius:50%;
-  background:radial-gradient(ellipse at center, rgba(132,235,255,0.62) 0%, rgba(244,212,110,0.38) 55%, rgba(255,255,255,0) 78%);
-}
-.holo-tier-chip {
-  display:inline-block; font-size:0.7rem; font-weight:800; letter-spacing:1.1px;
-  padding:3px 12px; border-radius:999px; margin-bottom:0.45rem;
-  border:1px solid rgba(212,167,44,0.68); background:rgba(212,167,44,0.16);
-}
-.holo-tier-title {
-  font-size:1.78rem; font-weight:800; letter-spacing:-0.5px; margin:0.05rem 0 0.35rem 0;
-  background:linear-gradient(95deg, #F6DC84 0%, #7CE8FF 34%, #FFF3C4 66%, #E2A2FF 100%);
-  -webkit-background-clip:text; background-clip:text; color:transparent;
-}
-.holo-tier-standard .holo-tier-title {
-  background:linear-gradient(95deg, #9C720A 0%, #0B7DA8 38%, #C18F12 72%, #7D3CC9 100%);
-  -webkit-background-clip:text; background-clip:text; color:transparent;
-}
-.holo-tier-sub { font-size:0.9rem; max-width:620px; margin:0 auto; opacity:0.88; line-height:1.5; }
-
-.holo-metrics-grid {
-  position:relative; z-index:2; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr));
-  gap:12px; margin:1.1rem 0 1.3rem 0;
-}
-.holo-metric-card { border-radius:15px; padding:0.95rem 1.05rem; backdrop-filter:blur(10px); }
-.holo-tier-standard .holo-metric-card { background:rgba(255,255,255,0.78); border:1px solid rgba(212,167,44,0.46); }
-.holo-tier-royal .holo-metric-card, .holo-tier-imperial .holo-metric-card { background:rgba(255,255,255,0.07); border:1px solid rgba(243,213,116,0.34); }
-.holo-metric-label { font-size:0.73rem; font-weight:700; text-transform:uppercase; letter-spacing:0.7px; opacity:0.78; margin-bottom:4px; }
-.holo-metric-val { font-size:1.22rem; font-weight:800; margin-bottom:8px; }
-.holo-bar-track { height:7px; border-radius:999px; background:rgba(150,150,150,0.24); overflow:hidden; }
-.holo-bar-fill { height:100%; border-radius:999px; background:linear-gradient(90deg, #D4A72C 0%, #7AE8FF 52%, #F6DC84 100%); }
-
-.holo-section-hd {
-  position:relative; z-index:2; font-size:0.8rem; font-weight:800; text-transform:uppercase;
-  letter-spacing:1px; opacity:0.85; margin:0.15rem 0 0.7rem 0;
-}
-.holo-features-grid {
-  position:relative; z-index:2; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px;
-}
-.holo-feat-item {
-  border-radius:14px; padding:0.8rem 0.98rem; display:flex; justify-content:space-between; align-items:flex-start; gap:10px;
-}
-.holo-tier-standard .holo-feat-item { background:rgba(255,255,255,0.74); border:1px solid rgba(212,167,44,0.36); }
-.holo-tier-royal .holo-feat-item, .holo-tier-imperial .holo-feat-item { background:rgba(255,255,255,0.06); border:1px solid rgba(243,213,116,0.26); }
-.holo-feat-name { font-size:0.88rem; font-weight:700; margin-bottom:2px; }
-.holo-feat-desc { font-size:0.78rem; opacity:0.8; line-height:1.4; }
-.holo-badge-on { flex-shrink:0; font-size:0.67rem; font-weight:800; padding:3px 9px; border-radius:999px; background:linear-gradient(135deg, #F5D97E 0%, #D4A72C 100%); color:#111111; }
-.holo-badge-ready { flex-shrink:0; font-size:0.67rem; font-weight:700; padding:3px 9px; border-radius:999px; background:rgba(124,232,255,0.22); border:1px solid rgba(124,232,255,0.62); }
-.holo-badge-locked { flex-shrink:0; font-size:0.67rem; font-weight:700; padding:3px 9px; border-radius:999px; background:rgba(160,160,160,0.22); border:1px solid rgba(160,160,160,0.45); opacity:0.82; }
-
-.holo-control-deck {
-  background:#FCF9F0; border:1.2px solid #E5CE89; border-radius:16px; padding:0.9rem 1.1rem; margin-bottom:0.85rem;
-}
-
 /* SPLASH OVERLAY */
 .crown-splash-bg { position:fixed; inset:0; background:#FFFFFF !important; z-index:9999998; pointer-events:none; will-change:opacity; }
 .crown-splash-anchor { position:fixed; left:50vw; top:50vh; width:74px; height:74px; margin-left:-37px; margin-top:-37px; z-index:9999999; pointer-events:none; will-change:transform; }
@@ -672,9 +512,6 @@ div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor) div[data-testid
   letter-spacing:-0.6px; color:#111111 !important; white-space:nowrap;
   opacity:0; transform:translate3d(0,-115%,0);
 }
-@media (max-width: 720px) {
-  .holo-metrics-grid, .holo-features-grid { grid-template-columns:1fr; }
-}
 iframe[height="0"] { display:block; height:0 !important; width:0 !important; border:0 !important; }
 </style>
 """.replace("__NEW_CHAT_ICON_URI__", NEW_CHAT_ICON_URI).replace("__CROWN_ICON_URI__", CROWN_ICON_URI)
@@ -682,7 +519,932 @@ iframe[height="0"] { display:block; height:0 !important; width:0 !important; bor
 render_html(CUSTOM_CSS)
 
 # ==========================================
-# 4. CLOUDFLARE AI ENGINE HELPERS
+# 4. INTERACTIVE 3D ATOMIC HOLOGRAM ENGINE
+# ==========================================
+HOLOGRAM_3D_TEMPLATE = """
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&subset=vietnamese&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: transparent;
+  }
+  #holo-root {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 24px;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: none;
+  }
+  #holo-root:active { cursor: grabbing; }
+
+  /* Tier Backgrounds */
+  .tier-standard {
+    background: radial-gradient(circle at 50% 48%, #0E233A 0%, #071324 52%, #030812 100%);
+    border: 2px solid rgba(116, 224, 255, 0.55);
+    box-shadow: inset 0 0 80px rgba(96, 218, 255, 0.16), 0 14px 36px rgba(10, 30, 58, 0.32);
+  }
+  .tier-royal {
+    background: radial-gradient(circle at 50% 48%, #1F1948 0%, #100D2A 54%, #060512 100%);
+    border: 2px solid rgba(232, 195, 88, 0.72);
+    box-shadow: inset 0 0 90px rgba(154, 114, 255, 0.2), 0 16px 40px rgba(24, 16, 68, 0.42);
+  }
+  .tier-imperial {
+    background: radial-gradient(circle at 50% 48%, #261B06 0%, #0E0B06 50%, #040406 100%);
+    border: 2px solid rgba(248, 217, 118, 0.88);
+    box-shadow: inset 0 0 100px rgba(244, 200, 74, 0.22), 0 18px 46px rgba(0, 0, 0, 0.56);
+  }
+
+  /* Scanlines overlay */
+  .holo-scanlines {
+    position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: repeating-linear-gradient(
+      180deg,
+      rgba(255,255,255,0.025) 0px,
+      rgba(255,255,255,0.025) 1px,
+      transparent 2px,
+      transparent 4px
+    );
+  }
+  .holo-laser {
+    position: absolute; left: 0; right: 0; height: 90px; top: -100px; z-index: 3; pointer-events: none;
+    background: linear-gradient(180deg, transparent 0%, rgba(124,232,255,0.12) 48%, rgba(255,224,130,0.22) 52%, transparent 100%);
+    animation: laserSweep 5.2s linear infinite;
+  }
+  @keyframes laserSweep {
+    0% { transform: translateY(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(720px); opacity: 0; }
+  }
+
+  /* Layered 3D Canvases for true front/back depth occlusion */
+  canvas.layer-canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  }
+  #cv-back { z-index: 5; }
+  #cv-crown { z-index: 12; }
+  #cv-front { z-index: 16; }
+
+  /* Orbiting Status Nodes Layer */
+  #nodes-layer {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .holo-node {
+    position: absolute;
+    left: 0; top: 0;
+    pointer-events: auto;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px 7px 9px;
+    border-radius: 999px;
+    background: rgba(10, 18, 34, 0.72);
+    border: 1.2px solid rgba(128, 232, 255, 0.58);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #F6FAFF;
+    white-space: nowrap;
+    box-shadow: 0 0 18px rgba(96, 220, 255, 0.25), inset 0 0 12px rgba(255, 255, 255, 0.06);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    will-change: transform, opacity;
+  }
+  .holo-node:hover, .holo-node.selected {
+    border-color: #FFE082;
+    box-shadow: 0 0 26px rgba(255, 218, 102, 0.65), inset 0 0 14px rgba(255, 224, 130, 0.22);
+  }
+  .holo-node.state-on { border-color: rgba(246, 212, 104, 0.85); }
+  .holo-node.state-ready { border-color: rgba(114, 230, 255, 0.75); }
+  .holo-node.state-locked { border-color: rgba(175, 184, 200, 0.45); background: rgba(16, 18, 26, 0.68); }
+
+  .node-orb {
+    width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+  }
+  .state-on .node-orb { background: #FFD86B; box-shadow: 0 0 10px #FFD86B, 0 0 16px #FFAE00; }
+  .state-ready .node-orb { background: #6EEBFF; box-shadow: 0 0 10px #6EEBFF; }
+  .state-locked .node-orb { background: #94A3B8; box-shadow: 0 0 6px #94A3B8; }
+
+  .node-text { display: flex; flex-direction: column; line-height: 1.15; }
+  .node-title { font-size: 11.5px; font-weight: 700; letter-spacing: 0.2px; color: #FFFFFF; }
+  .node-val { font-size: 10.5px; font-weight: 600; color: #9DEFFF; margin-top: 1px; }
+  .state-on .node-val { color: #FFE184; }
+  .state-locked .node-val { color: #CBD5E1; }
+
+  /* Minimal Corner HUD (never touches the center 3D Crown logo) */
+  .hud-top-left {
+    position: absolute; top: 14px; left: 16px; z-index: 30; pointer-events: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hud-pill {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase;
+    padding: 5px 11px; border-radius: 999px;
+    color: #FFF7DC; background: rgba(8, 12, 22, 0.62);
+    border: 1px solid rgba(244, 212, 110, 0.55);
+    backdrop-filter: blur(8px);
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .live-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: #42F5A4;
+    box-shadow: 0 0 10px #42F5A4;
+  }
+  .live-dot.warn { background: #FF8A65; box-shadow: 0 0 10px #FF8A65; }
+
+  .hud-top-right {
+    position: absolute; top: 14px; right: 16px; z-index: 30;
+    display: flex; gap: 7px;
+  }
+  .hud-btn {
+    cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 700;
+    padding: 5px 11px; border-radius: 999px;
+    color: #FFF8E1; background: rgba(12, 18, 32, 0.72);
+    border: 1px solid rgba(132, 232, 255, 0.52);
+    backdrop-filter: blur(8px);
+    transition: all 0.2s ease;
+  }
+  .hud-btn:hover {
+    border-color: #FFE082; background: rgba(212, 167, 44, 0.28);
+  }
+
+  .hud-bottom-left {
+    position: absolute; bottom: 14px; left: 16px; z-index: 30; pointer-events: none;
+    font-size: 11px; color: rgba(226, 242, 255, 0.76);
+    background: rgba(8, 12, 22, 0.52);
+    border: 1px solid rgba(130, 225, 255, 0.28);
+    padding: 5px 12px; border-radius: 999px; backdrop-filter: blur(6px);
+  }
+
+  .hud-inspector {
+    position: absolute; bottom: 14px; right: 16px; z-index: 32;
+    max-width: 290px; padding: 10px 14px; border-radius: 14px;
+    background: rgba(8, 13, 25, 0.84);
+    border: 1.3px solid rgba(244, 212, 110, 0.75);
+    backdrop-filter: blur(12px);
+    color: #FFFFFF;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+    display: none;
+  }
+  .hud-inspector.show { display: block; }
+  .insp-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .insp-title { font-size: 13px; font-weight: 800; color: #FFE184; }
+  .insp-badge {
+    font-size: 9.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+    background: rgba(124, 232, 255, 0.2); border: 1px solid rgba(124, 232, 255, 0.65); color: #C9F7FF;
+  }
+  .insp-val { font-size: 12px; font-weight: 700; color: #FFFFFF; margin-bottom: 3px; }
+  .insp-desc { font-size: 11px; color: rgba(232, 240, 255, 0.82); line-height: 1.4; }
+</style>
+</head>
+<body>
+<div id="holo-root">
+  <div class="holo-scanlines"></div>
+  <div class="holo-laser"></div>
+
+  <canvas id="cv-back" class="layer-canvas"></canvas>
+  <canvas id="cv-crown" class="layer-canvas"></canvas>
+  <canvas id="cv-front" class="layer-canvas"></canvas>
+  <div id="nodes-layer"></div>
+
+  <div class="hud-top-left">
+    <div class="hud-pill"><span id="hud-dot" class="live-dot"></span><span id="hud-engine"></span></div>
+    <div class="hud-pill" id="hud-tier"></div>
+  </div>
+  <div class="hud-top-right">
+    <button class="hud-btn" id="btn-pause"></button>
+    <button class="hud-btn" id="btn-reset"></button>
+  </div>
+  <div class="hud-bottom-left" id="hud-hint"></div>
+
+  <div class="hud-inspector" id="hud-inspector">
+    <div class="insp-head">
+      <span class="insp-title" id="insp-title"></span>
+      <span class="insp-badge" id="insp-badge"></span>
+    </div>
+    <div class="insp-val" id="insp-val"></div>
+    <div class="insp-desc" id="insp-desc"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const DATA = __HOLO_DATA__;
+  const root = document.getElementById('holo-root');
+  root.classList.add('tier-' + DATA.tier.toLowerCase());
+
+  document.getElementById('hud-engine').textContent = DATA.engineLabel;
+  if (!DATA.engineOk) document.getElementById('hud-dot').classList.add('warn');
+  document.getElementById('hud-tier').textContent = 'TIER · ' + DATA.tier.toUpperCase();
+  document.getElementById('hud-hint').textContent = DATA.hint;
+
+  const btnPause = document.getElementById('btn-pause');
+  const btnReset = document.getElementById('btn-reset');
+  btnPause.textContent = DATA.pauseLabel;
+  btnReset.textContent = DATA.resetLabel;
+
+  const cvBack = document.getElementById('cv-back');
+  const cvCrown = document.getElementById('cv-crown');
+  const cvFront = document.getElementById('cv-front');
+  const ctxBack = cvBack.getContext('2d');
+  const ctxCrown = cvCrown.getContext('2d');
+  const ctxFront = cvFront.getContext('2d');
+  const nodesLayer = document.getElementById('nodes-layer');
+
+  const inspector = document.getElementById('hud-inspector');
+  const inspTitle = document.getElementById('insp-title');
+  const inspBadge = document.getElementById('insp-badge');
+  const inspVal = document.getElementById('insp-val');
+  const inspDesc = document.getElementById('insp-desc');
+
+  // Tier Hologram Palettes
+  const PALETTES = {
+    standard: {
+      orbit: 'rgba(116, 228, 255, 0.34)',
+      orbitFront: 'rgba(130, 236, 255, 0.62)',
+      bond: 'rgba(124, 232, 255, 0.36)',
+      beam: 'rgba(244, 212, 110, 0.28)',
+      wire: 'rgba(142, 240, 255, 0.85)',
+      glowA: 'rgba(110, 228, 255, 0.38)',
+      glowB: 'rgba(244, 206, 92, 0.24)',
+      goldFront: [232, 194, 84],
+      goldSide: [148, 178, 205],
+      gem: '#9CF4FF',
+      particle: 'rgba(154, 236, 255, 0.68)'
+    },
+    royal: {
+      orbit: 'rgba(164, 134, 255, 0.36)',
+      orbitFront: 'rgba(244, 212, 110, 0.68)',
+      bond: 'rgba(176, 146, 255, 0.42)',
+      beam: 'rgba(246, 212, 108, 0.32)',
+      wire: 'rgba(246, 216, 120, 0.9)',
+      glowA: 'rgba(156, 112, 255, 0.42)',
+      glowB: 'rgba(246, 208, 92, 0.32)',
+      goldFront: [242, 204, 88],
+      goldSide: [168, 126, 224],
+      gem: '#D7B4FF',
+      particle: 'rgba(220, 194, 255, 0.72)'
+    },
+    imperial: {
+      orbit: 'rgba(244, 204, 86, 0.36)',
+      orbitFront: 'rgba(255, 224, 124, 0.76)',
+      bond: 'rgba(248, 212, 102, 0.44)',
+      beam: 'rgba(128, 234, 255, 0.32)',
+      wire: 'rgba(255, 238, 172, 0.95)',
+      glowA: 'rgba(252, 210, 84, 0.44)',
+      glowB: 'rgba(116, 232, 255, 0.26)',
+      goldFront: [255, 216, 98],
+      goldSide: [188, 136, 28],
+      gem: '#FFF3B0',
+      particle: 'rgba(255, 226, 132, 0.78)'
+    }
+  };
+  const PAL = PALETTES[DATA.tier.toLowerCase()] || PALETTES.standard;
+
+  let W = 800, H = 600, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  function resize() {
+    const r = root.getBoundingClientRect();
+    W = Math.max(300, r.width);
+    H = Math.max(320, r.height);
+    [cvBack, cvCrown, cvFront].forEach(c => {
+      c.width = Math.round(W * DPR);
+      c.height = Math.round(H * DPR);
+    });
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Camera & Interaction State
+  let camYaw = 0.28;
+  let camPitch = -0.22;
+  let velYaw = 0;
+  let velPitch = 0;
+  let camDist = 540;
+  let targetDist = 540;
+  let isDragging = false;
+  let lastX = 0, lastY = 0;
+  let paused = false;
+  let selectedId = null;
+
+  root.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.hud-btn') || e.target.closest('.hud-inspector')) return;
+    isDragging = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    velYaw = 0;
+    velPitch = 0;
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    velYaw = dx * 0.0085;
+    velPitch = dy * 0.0085;
+    camYaw += velYaw;
+    camPitch = Math.max(-1.42, Math.min(1.42, camPitch + velPitch));
+  });
+  window.addEventListener('pointerup', () => { isDragging = false; });
+
+  root.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    targetDist = Math.max(340, Math.min(800, targetDist + e.deltaY * 0.35));
+  }, { passive: false });
+
+  btnPause.addEventListener('click', (e) => {
+    e.stopPropagation();
+    paused = !paused;
+    btnPause.textContent = paused ? DATA.resumeLabel : DATA.pauseLabel;
+  });
+  btnReset.addEventListener('click', (e) => {
+    e.stopPropagation();
+    camYaw = 0.28;
+    camPitch = -0.22;
+    velYaw = 0;
+    velPitch = 0;
+    targetDist = 540;
+    selectedId = null;
+    inspector.classList.remove('show');
+    nodeEls.forEach(el => el.classList.remove('selected'));
+  });
+
+  // 3D Math Helpers
+  function rotateEuler(x, y, z, rx, ry, rz) {
+    // Rotate X
+    let y1 = y * Math.cos(rx) - z * Math.sin(rx);
+    let z1 = y * Math.sin(rx) + z * Math.cos(rx);
+    let x1 = x;
+    // Rotate Y
+    let x2 = x1 * Math.cos(ry) + z1 * Math.sin(ry);
+    let z2 = -x1 * Math.sin(ry) + z1 * Math.cos(ry);
+    let y2 = y1;
+    // Rotate Z
+    let x3 = x2 * Math.cos(rz) - y2 * Math.sin(rz);
+    let y3 = x2 * Math.sin(rz) + y2 * Math.cos(rz);
+    return { x: x3, y: y3, z: z2 };
+  }
+
+  function toCamera(p) {
+    // Yaw around Y, then Pitch around X
+    const cy = Math.cos(camYaw), sy = Math.sin(camYaw);
+    const x1 = p.x * cy + p.z * sy;
+    const z1 = -p.x * sy + p.z * cy;
+    const cx = Math.cos(camPitch), sx = Math.sin(camPitch);
+    const y2 = p.y * cx - z1 * sx;
+    const z2 = p.y * sx + z1 * cx;
+    return { x: x1, y: y2, z: z2 };
+  }
+
+  function project(cp) {
+    const fov = Math.min(W, H) * 1.12;
+    const depth = camDist + cp.z;
+    if (depth < 40) return null;
+    const scale = fov / depth;
+    return {
+      x: W * 0.5 + cp.x * scale,
+      y: H * 0.5 + cp.y * scale,
+      z: cp.z,
+      scale: scale
+    };
+  }
+
+  // ==========================================
+  // TRUE 3D EXTRUDED CROWN GEOMETRY (CENTER ONLY, NO TEXT)
+  // ==========================================
+  const S = 1.28;
+  function mapPt(x, y) { return [(x - 60) * S, (y - 54) * S]; }
+
+  const CROWN_BODY_2D = [
+    [22,72],[10,35],[33,53],[36,22],[53,49],[60,15],
+    [67,49],[84,22],[87,53],[110,35],[98,72],[60,65]
+  ].map(p => mapPt(p[0], p[1]));
+
+  const CROWN_BAND1_2D = [
+    [23.5,75.5],[60,68.5],[96.5,75.5],[94.5,85.5],[60,78.5],[25.5,85.5]
+  ].map(p => mapPt(p[0], p[1]));
+
+  const CROWN_BAND2_2D = [
+    [26.5,88.5],[60,81.8],[93.5,88.5],[92.2,92.8],[60,86.2],[27.8,92.8]
+  ].map(p => mapPt(p[0], p[1]));
+
+  const CROWN_GEMS_2D = [
+    [[60,72.8],[68.5,76.8],[60,80.8],[51.5,76.8]],
+    [[41.5,74.8],[48.5,78.2],[41.5,81.6],[34.5,78.2]],
+    [[78.5,74.8],[85.5,78.2],[78.5,81.6],[71.5,78.2]]
+  ].map(poly => poly.map(p => mapPt(p[0], p[1])));
+
+  const CROWN_ORBS = [
+    [9.5,33,5.5], [35.5,20,5.8], [60,12.5,6.3], [84.5,20,5.8], [110.5,33,5.5]
+  ].map(o => ({ x: (o[0] - 60) * S, y: (o[1] - 54) * S, z: 0, r: o[2] * S }));
+
+  function buildExtrudedFaces(poly2d, halfDepth, kind) {
+    const faces = [];
+    const front = poly2d.map(p => ({ x: p[0], y: p[1], z: -halfDepth }));
+    const back = poly2d.slice().reverse().map(p => ({ x: p[0], y: p[1], z: halfDepth }));
+    faces.push({ verts: front, kind: kind, isCap: true, nz: -1 });
+    faces.push({ verts: back, kind: kind, isCap: true, nz: 1 });
+    const n = poly2d.length;
+    for (let i = 0; i < n; i++) {
+      const a = poly2d[i];
+      const b = poly2d[(i + 1) % n];
+      faces.push({
+        verts: [
+          { x: a[0], y: a[1], z: -halfDepth },
+          { x: b[0], y: b[1], z: -halfDepth },
+          { x: b[0], y: b[1], z: halfDepth },
+          { x: a[0], y: a[1], z: halfDepth }
+        ],
+        kind: 'side',
+        isCap: false
+      });
+    }
+    return faces;
+  }
+
+  const CROWN_FACES = [
+    ...buildExtrudedFaces(CROWN_BODY_2D, 11, 'body'),
+    ...buildExtrudedFaces(CROWN_BAND1_2D, 13.5, 'band'),
+    ...buildExtrudedFaces(CROWN_BAND2_2D, 12.2, 'band')
+  ];
+  // Add dual-sided 3D gems so back view is equally detailed
+  CROWN_GEMS_2D.forEach(poly => {
+    CROWN_FACES.push({
+      verts: poly.map(p => ({ x: p[0], y: p[1], z: -15.2 })),
+      kind: 'gem', isCap: true
+    });
+    CROWN_FACES.push({
+      verts: poly.slice().reverse().map(p => ({ x: p[0], y: p[1], z: 15.2 })),
+      kind: 'gem', isCap: true
+    });
+  });
+
+  // ==========================================
+  // MULTI-DIRECTIONAL ATOMIC ORBITS & STATUS NODES
+  // ==========================================
+  const ORBITS = [
+    { rx: 222, ry: 208, tiltX: 0.42, tiltY: 0.22, tiltZ: 0.18, speed: 0.0052 },
+    { rx: 236, ry: 214, tiltX: -0.58, tiltY: 0.88, tiltZ: -0.35, speed: -0.0046 },
+    { rx: 215, ry: 228, tiltX: 1.05, tiltY: -0.48, tiltZ: 0.55, speed: 0.0049 },
+    { rx: 244, ry: 196, tiltX: -0.92, tiltY: -0.78, tiltZ: 0.28, speed: -0.0042 }
+  ];
+
+  // Create DOM elements for orbiting status nodes
+  const nodeStates = DATA.nodes.map((n, idx) => {
+    const orbitIdx = idx % ORBITS.length;
+    const pairSlot = Math.floor(idx / ORBITS.length);
+    const phase = pairSlot * Math.PI + (orbitIdx * 0.85);
+    const el = document.createElement('div');
+    el.className = 'holo-node state-' + n.state;
+    el.innerHTML =
+      '<span class="node-orb"></span>' +
+      '<div class="node-text">' +
+        '<span class="node-title">' + n.title + '</span>' +
+        '<span class="node-val">' + n.value + '</span>' +
+      '</div>';
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      selectedId = (selectedId === n.id) ? null : n.id;
+      nodeEls.forEach(item => item.classList.remove('selected'));
+      if (selectedId) {
+        el.classList.add('selected');
+        inspTitle.textContent = n.title;
+        inspBadge.textContent = n.badge;
+        inspVal.textContent = n.value;
+        inspDesc.textContent = n.desc;
+        inspector.classList.add('show');
+      } else {
+        inspector.classList.remove('show');
+      }
+    });
+    nodesLayer.appendChild(el);
+    return { data: n, orbitIdx, angle: phase, el, world: {x:0,y:0,z:0}, cam: {x:0,y:0,z:0}, proj: null };
+  });
+  const nodeEls = nodeStates.map(s => s.el);
+
+  // Ambient Hologram Dust Particles in 3D Sphere
+  const PARTICLES = Array.from({ length: 68 }, (_, i) => {
+    const u = Math.random();
+    const v = Math.random();
+    const theta = u * 2 * Math.PI;
+    const phi = Math.acos(2 * v - 1);
+    const rad = 115 + Math.random() * 195;
+    return {
+      x: rad * Math.sin(phi) * Math.cos(theta),
+      y: rad * Math.sin(phi) * Math.sin(theta),
+      z: rad * Math.cos(phi),
+      size: 1.1 + Math.random() * 1.9,
+      phase: i * 0.4
+    };
+  });
+
+  function orbitPoint(orb, theta) {
+    const lx = Math.cos(theta) * orb.rx;
+    const ly = Math.sin(theta) * orb.ry;
+    return rotateEuler(lx, ly, 0, orb.tiltX, orb.tiltY, orb.tiltZ);
+  }
+
+  let tick = 0;
+
+  function render() {
+    tick += 0.016;
+    camDist += (targetDist - camDist) * 0.12;
+
+    if (!isDragging) {
+      camYaw += velYaw;
+      camPitch = Math.max(-1.42, Math.min(1.42, camPitch + velPitch));
+      velYaw *= 0.93;
+      velPitch *= 0.93;
+      if (!paused) {
+        camYaw += 0.0024;
+      }
+    }
+
+    // Advance orbital angles
+    if (!paused) {
+      nodeStates.forEach(ns => {
+        ns.angle += ORBITS[ns.orbitIdx].speed;
+      });
+    }
+
+    // Clear all 3 canvases
+    [ctxBack, ctxCrown, ctxFront].forEach(ctx => {
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+    });
+
+    const cx = W * 0.5, cy = H * 0.5;
+
+    // 1. Background Hologram Core Aura + Equatorial Grid Ring
+    const aura = ctxBack.createRadialGradient(cx, cy, 12, cx, cy, Math.min(W, H) * 0.44);
+    aura.addColorStop(0, PAL.glowA);
+    aura.addColorStop(0.45, PAL.glowB);
+    aura.addColorStop(1, 'rgba(0,0,0,0)');
+    ctxBack.fillStyle = aura;
+    ctxBack.fillRect(0, 0, W, H);
+
+    // Subtle 3D holographic base projection ring below crown
+    ctxBack.save();
+    ctxBack.strokeStyle = PAL.orbit;
+    ctxBack.lineWidth = 1;
+    for (let r = 110; r <= 230; r += 60) {
+      ctxBack.beginPath();
+      let started = false;
+      for (let a = 0; a <= 64; a++) {
+        const ang = (a / 64) * Math.PI * 2;
+        const wp = { x: Math.cos(ang) * r, y: 128, z: Math.sin(ang) * r };
+        const pr = project(toCamera(wp));
+        if (!pr) continue;
+        if (!started) { ctxBack.moveTo(pr.x, pr.y); started = true; }
+        else ctxBack.lineTo(pr.x, pr.y);
+      }
+      ctxBack.globalAlpha = 0.25;
+      ctxBack.stroke();
+    }
+    ctxBack.restore();
+
+    // 2. Compute Status Node World / Camera / Screen Positions
+    nodeStates.forEach(ns => {
+      ns.world = orbitPoint(ORBITS[ns.orbitIdx], ns.angle);
+      ns.cam = toCamera(ns.world);
+      ns.proj = project(ns.cam);
+    });
+
+    // 3. Draw Multi-Directional Atomic Orbit Rings (split back vs front of center)
+    const SEGMENTS = 72;
+    ORBITS.forEach((orb, oi) => {
+      for (let i = 0; i < SEGMENTS; i++) {
+        const a0 = (i / SEGMENTS) * Math.PI * 2;
+        const a1 = ((i + 1) / SEGMENTS) * Math.PI * 2;
+        const c0 = toCamera(orbitPoint(orb, a0));
+        const c1 = toCamera(orbitPoint(orb, a1));
+        const p0 = project(c0);
+        const p1 = project(c1);
+        if (!p0 || !p1) continue;
+        const midZ = (c0.z + c1.z) * 0.5;
+        const targetCtx = midZ > 0 ? ctxBack : ctxFront;
+        targetCtx.beginPath();
+        targetCtx.moveTo(p0.x, p0.y);
+        targetCtx.lineTo(p1.x, p1.y);
+        targetCtx.strokeStyle = midZ > 0 ? PAL.orbit : PAL.orbitFront;
+        targetCtx.lineWidth = midZ > 0 ? 1.1 : 1.7;
+        targetCtx.stroke();
+      }
+
+      // Traveling energy photon on each atomic ring
+      const photonAng = tick * (orb.speed * 130) + oi * 1.7;
+      const pc = toCamera(orbitPoint(orb, photonAng));
+      const pp = project(pc);
+      if (pp) {
+        const tCtx = pc.z > 0 ? ctxBack : ctxFront;
+        tCtx.beginPath();
+        tCtx.arc(pp.x, pp.y, Math.max(2, 3.2 * pp.scale), 0, Math.PI * 2);
+        tCtx.fillStyle = '#FFFFFF';
+        tCtx.shadowColor = PAL.wire;
+        tCtx.shadowBlur = 12;
+        tCtx.fill();
+        tCtx.shadowBlur = 0;
+      }
+    });
+
+    // 4. Draw Atomic Inter-Node Bonds & Core Energy Beams
+    const centerProj = project(toCamera({ x: 0, y: 0, z: 0 }));
+    for (let i = 0; i < nodeStates.length; i++) {
+      const a = nodeStates[i];
+      if (!a.proj) continue;
+
+      // Subtle energy tether from node to central 3D Crown core
+      if (centerProj) {
+        const midZ = a.cam.z * 0.5;
+        const tCtx = midZ > 0 ? ctxBack : ctxFront;
+        tCtx.save();
+        tCtx.beginPath();
+        tCtx.moveTo(centerProj.x, centerProj.y);
+        tCtx.lineTo(a.proj.x, a.proj.y);
+        tCtx.strokeStyle = PAL.beam;
+        tCtx.lineWidth = (selectedId === a.data.id) ? 2.0 : 0.9;
+        tCtx.setLineDash([4, 6]);
+        tCtx.lineDashOffset = -tick * 24;
+        tCtx.stroke();
+        tCtx.restore();
+      }
+
+      // Inter-node atomic connections (connect each node to next 2 nodes in shell)
+      for (let step = 1; step <= 2; step++) {
+        const b = nodeStates[(i + step) % nodeStates.length];
+        if (!b.proj) continue;
+        const midZ = (a.cam.z + b.cam.z) * 0.5;
+        const tCtx = midZ > 0 ? ctxBack : ctxFront;
+        tCtx.save();
+        tCtx.beginPath();
+        tCtx.moveTo(a.proj.x, a.proj.y);
+        tCtx.lineTo(b.proj.x, b.proj.y);
+        tCtx.strokeStyle = PAL.bond;
+        tCtx.lineWidth = 1.05;
+        tCtx.stroke();
+
+        // Moving signal pulse along inter-node bond
+        const u = (tick * 0.35 + i * 0.27 + step * 0.4) % 1;
+        const sx = a.proj.x + (b.proj.x - a.proj.x) * u;
+        const sy = a.proj.y + (b.proj.y - a.proj.y) * u;
+        tCtx.beginPath();
+        tCtx.arc(sx, sy, 2.0, 0, Math.PI * 2);
+        tCtx.fillStyle = PAL.wire;
+        tCtx.fill();
+        tCtx.restore();
+      }
+    }
+
+    // 5. Floating Hologram Dust Particles
+    PARTICLES.forEach(pt => {
+      const cp = toCamera(pt);
+      const pr = project(cp);
+      if (!pr) return;
+      const tCtx = cp.z > 0 ? ctxBack : ctxFront;
+      const pulse = 0.45 + 0.55 * Math.sin(tick * 2.2 + pt.phase);
+      tCtx.beginPath();
+      tCtx.arc(pr.x, pr.y, Math.max(0.8, pt.size * pr.scale), 0, Math.PI * 2);
+      tCtx.fillStyle = PAL.particle;
+      tCtx.globalAlpha = pulse * (cp.z > 0 ? 0.55 : 0.9);
+      tCtx.fill();
+      tCtx.globalAlpha = 1;
+    });
+
+    // 6. Render True 3D Volumetric Crown Logo at Exact Center (0, 0, 0)
+    const floatY = Math.sin(tick * 2.1) * 5.5;
+    const crownItems = [];
+
+    CROWN_FACES.forEach(face => {
+      const camVerts = face.verts.map(v => toCamera({ x: v.x, y: v.y + floatY, z: v.z }));
+      const projVerts = camVerts.map(project);
+      if (projVerts.some(v => !v)) return;
+      const avgZ = camVerts.reduce((acc, v) => acc + v.z, 0) / camVerts.length;
+
+      // Compute 3D surface normal for metallic holographic shading
+      const v0 = camVerts[0], v1 = camVerts[1], v2 = camVerts[2];
+      const ax = v1.x - v0.x, ay = v1.y - v0.y, az = v1.z - v0.z;
+      const bx = v2.x - v0.x, by = v2.y - v0.y, bz = v2.z - v0.z;
+      let nx = ay * bz - az * by;
+      let ny = az * bx - ax * bz;
+      let nz = ax * by - ay * bx;
+      const nLen = Math.hypot(nx, ny, nz) || 1;
+      nx /= nLen; ny /= nLen; nz /= nLen;
+
+      // Light vector coming from upper-front-left
+      const light = Math.abs(nx * -0.35 + ny * -0.45 + nz * -0.82);
+      crownItems.push({ type: 'face', z: avgZ, projVerts, kind: face.kind, light });
+    });
+
+    CROWN_ORBS.forEach(orb => {
+      const cp = toCamera({ x: orb.x, y: orb.y + floatY, z: orb.z });
+      const pr = project(cp);
+      if (pr) crownItems.push({ type: 'orb', z: cp.z, pr, r: orb.r * pr.scale });
+    });
+
+    // Painter's Algorithm (back to front)
+    crownItems.sort((a, b) => b.z - a.z);
+
+    // Subtle energy halo behind crown
+    if (centerProj) {
+      const haloR = 92 * centerProj.scale;
+      const gHalo = ctxCrown.createRadialGradient(centerProj.x, centerProj.y + floatY * centerProj.scale, 8, centerProj.x, centerProj.y + floatY * centerProj.scale, haloR);
+      gHalo.addColorStop(0, PAL.glowA);
+      gHalo.addColorStop(0.55, PAL.glowB);
+      gHalo.addColorStop(1, 'rgba(0,0,0,0)');
+      ctxCrown.fillStyle = gHalo;
+      ctxCrown.beginPath();
+      ctxCrown.arc(centerProj.x, centerProj.y + floatY * centerProj.scale, haloR, 0, Math.PI * 2);
+      ctxCrown.fill();
+    }
+
+    crownItems.forEach(item => {
+      if (item.type === 'face') {
+        ctxCrown.beginPath();
+        item.projVerts.forEach((p, idx) => {
+          if (idx === 0) ctxCrown.moveTo(p.x, p.y);
+          else ctxCrown.lineTo(p.x, p.y);
+        });
+        ctxCrown.closePath();
+
+        if (item.kind === 'gem') {
+          ctxCrown.fillStyle = PAL.gem;
+          ctxCrown.globalAlpha = 0.92;
+          ctxCrown.fill();
+          ctxCrown.strokeStyle = '#FFFFFF';
+          ctxCrown.lineWidth = 1.0;
+          ctxCrown.stroke();
+        } else {
+          const base = item.kind === 'side' ? PAL.goldSide : PAL.goldFront;
+          const shade = 0.58 + item.light * 0.52;
+          const r = Math.min(255, Math.round(base[0] * shade));
+          const g = Math.min(255, Math.round(base[1] * shade));
+          const b = Math.min(255, Math.round(base[2] * shade));
+          ctxCrown.fillStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + (item.kind === 'side' ? 0.74 : 0.86) + ')';
+          ctxCrown.fill();
+          ctxCrown.strokeStyle = PAL.wire;
+          ctxCrown.lineWidth = item.kind === 'side' ? 0.75 : 1.25;
+          ctxCrown.stroke();
+        }
+        ctxCrown.globalAlpha = 1;
+      } else if (item.type === 'orb') {
+        const { x, y } = item.pr;
+        const rad = Math.max(3, item.r);
+        const og = ctxCrown.createRadialGradient(x - rad * 0.32, y - rad * 0.32, rad * 0.1, x, y, rad);
+        og.addColorStop(0, '#FFFFFF');
+        og.addColorStop(0.45, '#FFE07D');
+        og.addColorStop(1, '#B38212');
+        ctxCrown.beginPath();
+        ctxCrown.arc(x, y, rad, 0, Math.PI * 2);
+        ctxCrown.fillStyle = og;
+        ctxCrown.shadowColor = PAL.wire;
+        ctxCrown.shadowBlur = 10;
+        ctxCrown.fill();
+        ctxCrown.shadowBlur = 0;
+      }
+    });
+
+    // 7. Position Orbiting HTML Status Nodes with True Depth Layering
+    nodeStates.forEach(ns => {
+      if (!ns.proj) {
+        ns.el.style.opacity = '0';
+        return;
+      }
+      const depthScale = Math.max(0.68, Math.min(1.16, ns.proj.scale * 0.9));
+      const isBehind = ns.cam.z > 0;
+      const alpha = isBehind
+        ? Math.max(0.42, 0.84 - (ns.cam.z / 420))
+        : 1.0;
+
+      ns.el.style.transform =
+        'translate3d(' + ns.proj.x.toFixed(1) + 'px,' + ns.proj.y.toFixed(1) + 'px,0) translate(-50%,-50%) scale(' + depthScale.toFixed(3) + ')';
+      ns.el.style.opacity = alpha.toFixed(2);
+      // Behind crown => zIndex 8..11 (under #cv-crown at 12); In front => zIndex 18..25 (above #cv-front at 16)
+      ns.el.style.zIndex = isBehind
+        ? String(Math.max(7, Math.min(11, Math.round(11 - ns.cam.z / 90))))
+        : String(Math.max(18, Math.min(26, Math.round(22 - ns.cam.z / 70))));
+    });
+
+    requestAnimationFrame(render);
+  }
+
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>
+"""
+
+
+def build_hologram_3d_html(view_plan: str, T: dict, engine_ok: bool) -> str:
+    limits = PLAN_LIMITS[view_plan]
+    msg_val = (
+        f"{st.session_state.msg_used} / ∞ ({T['holo_unlimited']})"
+        if view_plan == "Imperial"
+        else f"{st.session_state.msg_used} / {limits['msg']}"
+    )
+    img_val = f"{st.session_state.img_used} / {limits['img']}"
+    ctx_val = f"{limits['history_window']} {T['holo_ctx_unit']}"
+
+    research_state = (
+        "locked"
+        if not limits["deep_research"]
+        else ("on" if st.session_state.deep_research else "ready")
+    )
+    img_state = "on" if st.session_state.create_image_mode else "ready"
+    search_state = "on" if st.session_state.use_search else "ready"
+
+    badge_map = {"on": T["st_on"], "ready": T["st_ready"], "locked": T["st_locked"]}
+    n_meta = T["holo_nodes"]
+
+    nodes = [
+        {
+            "id": "msg",
+            "title": n_meta["msg"][0],
+            "value": msg_val,
+            "desc": n_meta["msg"][1],
+            "state": "on",
+            "badge": T["st_on"],
+        },
+        {
+            "id": "img",
+            "title": n_meta["img"][0],
+            "value": img_val,
+            "desc": n_meta["img"][1],
+            "state": img_state,
+            "badge": badge_map[img_state],
+        },
+        {
+            "id": "ctx",
+            "title": n_meta["ctx"][0],
+            "value": ctx_val,
+            "desc": n_meta["ctx"][1],
+            "state": "on",
+            "badge": T["st_on"],
+        },
+        {
+            "id": "core",
+            "title": n_meta["core"][0],
+            "value": "4096 tok",
+            "desc": n_meta["core"][1],
+            "state": "on",
+            "badge": T["st_on"],
+        },
+        {
+            "id": "research",
+            "title": n_meta["research"][0],
+            "value": badge_map[research_state],
+            "desc": n_meta["research"][1],
+            "state": research_state,
+            "badge": badge_map[research_state],
+        },
+        {
+            "id": "search",
+            "title": n_meta["search"][0],
+            "value": badge_map[search_state],
+            "desc": n_meta["search"][1],
+            "state": search_state,
+            "badge": badge_map[search_state],
+        },
+        {
+            "id": "vision",
+            "title": n_meta["vision"][0],
+            "value": "Llama 3.2",
+            "desc": n_meta["vision"][1],
+            "state": "ready",
+            "badge": T["st_ready"],
+        },
+        {
+            "id": "title",
+            "title": n_meta["title"][0],
+            "value": "Llama 3.1",
+            "desc": n_meta["title"][1],
+            "state": "on",
+            "badge": T["st_on"],
+        },
+    ]
+
+    payload = {
+        "tier": view_plan,
+        "engineOk": engine_ok,
+        "engineLabel": T["holo_engine_ok"] if engine_ok else T["holo_engine_warn"],
+        "hint": T["holo_hint"],
+        "pauseLabel": T["holo_pause"],
+        "resumeLabel": T["holo_resume"],
+        "resetLabel": T["holo_reset"],
+        "nodes": nodes,
+    }
+    safe_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
+    return HOLOGRAM_3D_TEMPLATE.replace("__HOLO_DATA__", safe_json)
+
+
+# ==========================================
+# 5. CLOUDFLARE AI ENGINE HELPERS
 # ==========================================
 def _read_config_value(key: str) -> str:
     if os.environ.get(key, "").strip():
@@ -892,7 +1654,7 @@ def generate_chat_title(token: str, account_id: str, messages: list, ui_lang: st
 
 
 # ==========================================
-# 5. SESSION STATE INITIALIZATION
+# 6. SESSION STATE INITIALIZATION
 # ==========================================
 if "chats" not in st.session_state:
     init_id = str(uuid.uuid4())
@@ -938,7 +1700,7 @@ if active_lang not in UI_TEXT:
 T = UI_TEXT[active_lang]
 
 # ==========================================
-# 6. LEFT SIDEBAR
+# 7. LEFT SIDEBAR
 # ==========================================
 with st.sidebar:
     render_html(f'<div class="sidebar-brand">{crown_img_tag(30)}<span class="sidebar-brand-name">Crown</span></div>')
@@ -970,7 +1732,7 @@ with st.sidebar:
                 st.rerun()
 
 # ==========================================
-# 7. TOP BAR & SUBSCRIPTION PANEL
+# 8. TOP BAR & SUBSCRIPTION PANEL
 # ==========================================
 cf_token = _read_config_value("CLOUDFLARE_API_TOKEN")
 cf_account_id = _read_config_value("CLOUDFLARE_ACCOUNT_ID")
@@ -1086,16 +1848,15 @@ if st.session_state.show_mode_panel:
                 st.rerun()
 
 # ==========================================
-# 8. HOLOGRAM VIEW OR MAIN CHAT VIEW
+# 9. HOLOGRAM 3D VIEW OR MAIN CHAT VIEW
 # ==========================================
-def render_hologram_view():
+if st.session_state.active_view == "hologram":
     real_plan = st.session_state.active_plan
     view_plan = st.session_state.holo_preview_tier or real_plan
     if view_plan not in PLAN_LIMITS:
         view_plan = real_plan
 
-    # Quick Tier Preview Bar for all 3 Hologram styles
-    p_lbl, p1, p2, p3 = st.columns([3.1, 2.3, 2.3, 2.3], vertical_alignment="center")
+    p_lbl, p1, p2, p3 = st.columns([2.8, 2.4, 2.4, 2.4], vertical_alignment="center")
     p_lbl.markdown(f"**{T['holo_preview_label']}**")
     for col, tier_name in zip((p1, p2, p3), ("Standard", "Royal", "Imperial")):
         badge = " ★" if tier_name == real_plan else ""
@@ -1107,100 +1868,15 @@ def render_hologram_view():
     if view_plan != real_plan:
         st.info(T["holo_preview_note"].format(plan=view_plan, real=real_plan))
 
-    limits = PLAN_LIMITS[view_plan]
-    tier_cls = f"holo-tier-{view_plan.lower()}"
-    engine_ok = bool(cf_token and cf_account_id)
-    engine_status = T["holo_engine_ok"] if engine_ok else T["holo_engine_warn"]
+    holo_html = build_hologram_3d_html(view_plan, T, bool(cf_token and cf_account_id))
+    components.html(holo_html, height=600, scrolling=False)
 
-    if view_plan == "Imperial":
-        msg_val_str = f"{st.session_state.msg_used} / ∞ ({T['holo_unlimited']})"
-        msg_pct = 100
-    else:
-        msg_val_str = f"{st.session_state.msg_used} / {limits['msg']}"
-        msg_pct = min(100, int((st.session_state.msg_used / max(1, limits["msg"])) * 100))
-
-    img_val_str = f"{st.session_state.img_used} / {limits['img']}"
-    img_pct = min(100, int((st.session_state.img_used / max(1, limits["img"])) * 100))
-    ctx_val_str = f"{limits['history_window']} {T['holo_ctx_unit']}"
-    ctx_pct = int((limits["history_window"] / 32) * 100)
-
-    def _feat_card(title: str, desc: str, badge_type: str) -> str:
-        if badge_type == "on":
-            b_html = f'<span class="holo-badge-on">{T["st_on"]}</span>'
-        elif badge_type == "ready":
-            b_html = f'<span class="holo-badge-ready">{T["st_ready"]}</span>'
-        else:
-            b_html = f'<span class="holo-badge-locked">{T["st_locked"]}</span>'
-        return (
-            '<div class="holo-feat-item">'
-            f'<div><div class="holo-feat-name">{title}</div><div class="holo-feat-desc">{desc}</div></div>'
-            f'{b_html}</div>'
-        )
-
-    research_state = "locked" if not limits["deep_research"] else ("on" if st.session_state.deep_research else "ready")
-    img_state = "on" if st.session_state.create_image_mode else "ready"
-    search_state = "on" if st.session_state.use_search else "ready"
-
-    features_html = "".join([
-        _feat_card(T["holo_f_core"][0], T["holo_f_core"][1], "on"),
-        _feat_card(T["holo_f_title"][0], T["holo_f_title"][1], "on"),
-        _feat_card(T["holo_f_img"][0], T["holo_f_img"][1], img_state),
-        _feat_card(T["holo_f_search"][0], T["holo_f_search"][1], search_state),
-        _feat_card(T["holo_f_research"][0], T["holo_f_research"][1], research_state),
-        _feat_card(T["holo_f_vision"][0], T["holo_f_vision"][1], "ready"),
-    ])
-
-    dot_html = '<span class="holo-pulse-dot"></span>' if engine_ok else ""
-    holo_html = f"""
-    <div class="holo-stage {tier_cls}">
-      <div class="holo-top-row">
-        <span class="holo-eyebrow">✦ {T["holo_eyebrow"]}</span>
-        <span class="holo-engine-pill">{dot_html}{engine_status}</span>
-      </div>
-      <div class="holo-hero">
-        <div class="holo-core-wrap">
-          <div class="holo-aura"></div>
-          <div class="holo-ring-1"></div>
-          <div class="holo-ring-2"></div>
-          <div class="holo-ring-3"></div>
-          <div class="holo-crown-float">{crown_img_tag(72)}</div>
-        </div>
-        <div class="holo-base-beam"></div>
-        <div class="holo-tier-chip">{T["holo_tier_tag"][view_plan]}</div>
-        <div class="holo-tier-title">Crown {view_plan} Hologram</div>
-        <div class="holo-tier-sub">{T["holo_tier_desc"][view_plan]}</div>
-      </div>
-      <div class="holo-metrics-grid">
-        <div class="holo-metric-card">
-          <div class="holo-metric-label">{T["holo_msg_label"]}</div>
-          <div class="holo-metric-val">{msg_val_str}</div>
-          <div class="holo-bar-track"><div class="holo-bar-fill" style="width:{max(6, msg_pct)}%;"></div></div>
-        </div>
-        <div class="holo-metric-card">
-          <div class="holo-metric-label">{T["holo_img_label"]}</div>
-          <div class="holo-metric-val">{img_val_str}</div>
-          <div class="holo-bar-track"><div class="holo-bar-fill" style="width:{max(6, img_pct)}%;"></div></div>
-        </div>
-        <div class="holo-metric-card">
-          <div class="holo-metric-label">{T["holo_ctx_label"]}</div>
-          <div class="holo-metric-val">{ctx_val_str}</div>
-          <div class="holo-bar-track"><div class="holo-bar-fill" style="width:{ctx_pct}%;"></div></div>
-        </div>
-      </div>
-      <div class="holo-section-hd">{T["holo_features_title"]}</div>
-      <div class="holo-features-grid">{features_html}</div>
-    </div>
-    """
-    render_html(holo_html)
-
-    # Interactive Module Deck right under the Hologram
-    with st.container():
-        st.markdown(f"**{T['holo_controls_title']}**")
-        t1, t2, t3 = st.columns(3)
-        t1.toggle("Create Image", key="create_image_mode")
-        dr_lbl = "Deep Research (Royal+)" if real_plan == "Standard" else "Deep Research"
-        t2.toggle(dr_lbl, key="deep_research")
-        t3.toggle("Google Search", key="use_search")
+    st.markdown(f"**{T['holo_controls_title']}**")
+    t1, t2, t3 = st.columns(3)
+    t1.toggle("Create Image", key="create_image_mode")
+    dr_lbl = "Deep Research (Royal+)" if real_plan == "Standard" else "Deep Research"
+    t2.toggle(dr_lbl, key="deep_research")
+    t3.toggle("Google Search", key="use_search")
 
     ha1, ha2, ha3 = st.columns([4.2, 4.1, 1.7], vertical_alignment="center")
     with ha1:
@@ -1214,10 +1890,6 @@ def render_hologram_view():
             st.rerun()
     with ha3:
         st.selectbox("Language", options=["Việt", "English"], key="ui_language", label_visibility="collapsed")
-
-
-if st.session_state.active_view == "hologram":
-    render_hologram_view()
 else:
     if not cf_token or not cf_account_id:
         st.warning("Chưa phát hiện đủ `CLOUDFLARE_API_TOKEN` và `CLOUDFLARE_ACCOUNT_ID` trong Secrets.")
@@ -1274,7 +1946,7 @@ else:
         cl.selectbox("Language", options=["Việt", "English"], key="ui_language", label_visibility="collapsed")
 
     # ==========================================
-    # 9. MESSAGE EXECUTION & QUOTA ENFORCEMENT
+    # 10. MESSAGE EXECUTION & QUOTA ENFORCEMENT
     # ==========================================
     prompt = st.session_state.pending_prompt or typed_prompt
     st.session_state.pending_prompt = None
@@ -1357,7 +2029,7 @@ else:
             st.rerun()
 
 # ==========================================
-# 10. SPLASH INTRO CHOREOGRAPHY
+# 11. SPLASH INTRO CHOREOGRAPHY
 # ==========================================
 if just_played_splash and st.session_state.active_view == "chat":
     splash_script = """
