@@ -151,8 +151,8 @@ def _build_avatar_images():
 
 def get_avatar_paths():
     tmp_dir = tempfile.gettempdir()
-    c_path = os.path.join(tmp_dir, "crown_assistant_avatar_v7.png")
-    u_path = os.path.join(tmp_dir, "crown_user_avatar_v7.png")
+    c_path = os.path.join(tmp_dir, "crown_assistant_avatar_v8.png")
+    u_path = os.path.join(tmp_dir, "crown_user_avatar_v8.png")
     if not os.path.exists(c_path) or not os.path.exists(u_path):
         c_img, u_img = _build_avatar_images()
         c_img.save(c_path, format="PNG")
@@ -181,7 +181,6 @@ UI_TEXT = {
         "tools_help": "Công cụ Crown",
         "status_btn": "✦ Status",
         "back_chat_top": "← Chat",
-        "back_chat_btn": "← Quay lại khung Chat",
         "open_upgrade_btn": "Nâng cấp / Đổi gói Crown",
         "mode_panel_title": "Chọn gói Subscription & Cấp độ trí tuệ Crown",
         "close_panel": "Đóng",
@@ -237,17 +236,19 @@ UI_TEXT = {
             "Tính năng **Deep Research** dành riêng cho gói **Crown Royal** và **Crown Imperial**. "
             "Hãy tắt Deep Research hoặc nâng cấp gói ở thanh phía trên."
         ),
-        "holo_preview_label": "Hologram theo gói:",
-        "holo_preview_note": "Đang xem trước Hologram 3D gói **{plan}** (gói thực tế: **Crown {real}**).",
+        "holo_tools_btn": "⚙ Công cụ",
+        "holo_preview_note": "Xem trước gói {plan} (Gói đang dùng: Crown {real})",
         "holo_engine_ok": "CLOUDFLARE AI · ONLINE",
         "holo_engine_warn": "CHƯA CÓ API SECRETS",
         "holo_hint": "Kéo chuột xoay 360° • Cuộn thu phóng • Bấm nút quỹ đạo để xem chi tiết",
-        "holo_pause": "Tạm dừng quay",
-        "holo_resume": "Tiếp tục quay",
+        "holo_pause": "Tạm dừng",
+        "holo_resume": "Tiếp tục",
         "holo_reset": "Đặt lại góc",
+        "holo_full": "⛶ Toàn màn",
+        "holo_exit_full": "⤫ Thu nhỏ",
         "holo_unlimited": "Không giới hạn",
         "holo_ctx_unit": "lượt",
-        "holo_controls_title": "Bật / tắt nhanh mô-đun AI (đồng bộ trực tiếp vào Hologram)",
+        "holo_controls_title": "Bật / tắt nhanh mô-đun AI",
         "st_on": "ĐANG BẬT",
         "st_ready": "SẴN SÀNG",
         "st_locked": "ROYAL+",
@@ -277,7 +278,6 @@ UI_TEXT = {
         "tools_help": "Crown Tools",
         "status_btn": "✦ Status",
         "back_chat_top": "← Chat",
-        "back_chat_btn": "← Return to Chat",
         "open_upgrade_btn": "Upgrade / Change Crown Plan",
         "mode_panel_title": "Select Subscription Plan & Crown Intelligence Tier",
         "close_panel": "Close",
@@ -333,17 +333,19 @@ UI_TEXT = {
             "**Deep Research** is exclusive to **Crown Royal** and **Crown Imperial**. "
             "Toggle off Deep Research or upgrade above."
         ),
-        "holo_preview_label": "Hologram Tier:",
-        "holo_preview_note": "Previewing **Crown {plan}** 3D hologram (your active plan: **Crown {real}**).",
+        "holo_tools_btn": "⚙ Tools",
+        "holo_preview_note": "Previewing {plan} (Active plan: Crown {real})",
         "holo_engine_ok": "CLOUDFLARE AI · ONLINE",
         "holo_engine_warn": "API SECRETS MISSING",
         "holo_hint": "Drag to orbit 360° • Scroll to zoom • Click any orbiting node to inspect",
-        "holo_pause": "Pause Orbit",
-        "holo_resume": "Resume Orbit",
-        "holo_reset": "Reset View",
+        "holo_pause": "Pause",
+        "holo_resume": "Resume",
+        "holo_reset": "Reset",
+        "holo_full": "⛶ Fullscreen",
+        "holo_exit_full": "⤫ Exit Full",
         "holo_unlimited": "Unlimited",
         "holo_ctx_unit": "turns",
-        "holo_controls_title": "Quick AI Module Controls (syncs live with 3D Hologram)",
+        "holo_controls_title": "Quick AI Module Controls",
         "st_on": "ACTIVE",
         "st_ready": "READY",
         "st_locked": "ROYAL+",
@@ -367,7 +369,7 @@ UI_TEXT = {
 }
 
 # ==========================================
-# 3. PAGE CONFIG & CORE UI CSS
+# 3. PAGE CONFIG & SESSION STATE
 # ==========================================
 st.set_page_config(
     page_title="Crown",
@@ -380,6 +382,54 @@ just_played_splash = not st.session_state.get("splash_played", False)
 if just_played_splash:
     st.session_state.splash_played = True
 
+if "chats" not in st.session_state or not st.session_state.chats:
+    init_id = str(uuid.uuid4())
+    st.session_state.chats = {init_id: {"title": "New Chat", "messages": []}}
+    st.session_state.current_chat_id = init_id
+
+today_str = str(date.today())
+defaults = {
+    "pending_prompt": None,
+    "uploader_key": 0,
+    "use_search": True,
+    "deep_research": False,
+    "create_image_mode": False,
+    "active_plan": "Standard",
+    "subscribed_plans": ["Standard"],
+    "show_mode_panel": False,
+    "selected_checkout_plan": None,
+    "tx_receipt": None,
+    "ui_language": "Việt",
+    "usage_date": today_str,
+    "msg_used": 0,
+    "img_used": 0,
+    "active_view": "chat",
+    "holo_preview_tier": None,
+}
+for k, v in defaults.items():
+    st.session_state.setdefault(k, v)
+
+if st.session_state.active_plan not in PLAN_LIMITS:
+    st.session_state.active_plan = "Standard"
+if st.session_state.active_view not in ("chat", "hologram"):
+    st.session_state.active_view = "chat"
+if st.session_state.usage_date != today_str:
+    st.session_state.usage_date = today_str
+    st.session_state.msg_used = 0
+    st.session_state.img_used = 0
+if st.session_state.current_chat_id not in st.session_state.chats:
+    st.session_state.current_chat_id = list(st.session_state.chats.keys())[-1]
+
+active_lang = st.session_state.get("ui_language", "Việt")
+if active_lang not in UI_TEXT:
+    active_lang = "Việt"
+T = UI_TEXT[active_lang]
+
+is_hologram_view = st.session_state.active_view == "hologram"
+
+# ==========================================
+# 4. CORE & FULLSCREEN HOLOGRAM CSS
+# ==========================================
 CUSTOM_CSS = r"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&subset=vietnamese&display=swap');
@@ -539,7 +589,7 @@ div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor) div[data-testid
 }
 div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor) div[data-testid="stSelectbox"] span,
 div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor) div[data-testid="stSelectbox"] svg { color:#111111 !important; fill:#111111 !important; }
-[data-testid="stPopoverBody"] { background-color:#FFFFFF !important; border:1px solid #D4A72C !important; border-radius:14px !important; color:#111111 !important; }
+[data-testid="stPopoverBody"] { background-color:#FFFFFF !important; border:1px solid #D4A72C !important; border-radius:14px !important; color:#111111 !important; z-index:99999 !important; }
 [data-testid="stChatInput"] { background-color:#FFFFFF !important; border:1.5px solid #D4A72C !important; border-radius:14px !important; }
 [data-testid="stChatInput"] textarea { color:#111111 !important; background-color:#FFFFFF !important; }
 [data-testid="stChatInputSubmitButton"] { background:linear-gradient(135deg, #EDD074 0%, #D4A72C 60%, #BE8F17 100%) !important; border:1px solid #A87D12 !important; border-radius:10px !important; }
@@ -581,8 +631,104 @@ iframe[height="0"] { display:block; height:0 !important; width:0 !important; bor
 
 render_html(CUSTOM_CSS)
 
+if is_hologram_view:
+    HOLO_FULLSCREEN_CSS = r"""
+    <style>
+    html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+      background-color:#030812 !important;
+      overflow:hidden !important;
+    }
+    [data-testid="stSidebar"],
+    [data-testid="stSidebarCollapsedControl"],
+    [data-testid="collapsedControl"],
+    [data-testid="stHeader"],
+    [data-testid="stToolbar"],
+    footer {
+      display:none !important;
+    }
+    .stMainBlockContainer {
+      max-width:100vw !important;
+      width:100vw !important;
+      min-height:100vh !important;
+      padding:0 !important;
+      margin:0 !important;
+    }
+
+    /* Full-Viewport Hologram Iframe */
+    div[data-testid="stVerticalBlock"]:has(span.crown-holo-stage-anchor) iframe,
+    iframe[height="800"] {
+      position:fixed !important;
+      top:0 !important;
+      left:0 !important;
+      width:100vw !important;
+      height:100vh !important;
+      border:none !important;
+      margin:0 !important;
+      padding:0 !important;
+      z-index:10 !important;
+    }
+
+    /* Floating Glass Top Bar Over Hologram */
+    div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar) {
+      position:fixed !important;
+      top:14px !important;
+      left:50% !important;
+      transform:translateX(-50%) !important;
+      z-index:500 !important;
+      width:min(94vw, 760px) !important;
+      background:rgba(8, 14, 28, 0.72) !important;
+      backdrop-filter:blur(14px) !important;
+      -webkit-backdrop-filter:blur(14px) !important;
+      border:1px solid rgba(244, 212, 110, 0.48) !important;
+      border-radius:999px !important;
+      padding:6px 12px !important;
+      box-shadow:0 8px 30px rgba(0, 0, 0, 0.45), 0 0 18px rgba(116, 224, 255, 0.16) !important;
+    }
+    div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar) div.stButton > button {
+      border-radius:999px !important;
+      min-height:36px !important;
+      padding:0.25rem 0.75rem !important;
+      font-size:0.82rem !important;
+      font-weight:700 !important;
+    }
+    div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar) div.stButton > button[kind="secondary"] {
+      background:rgba(16, 26, 48, 0.78) !important;
+      color:#EAF6FF !important;
+      border:1px solid rgba(132, 232, 255, 0.45) !important;
+      box-shadow:none !important;
+    }
+    div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar) div.stButton > button[kind="secondary"]:hover {
+      background:rgba(212, 167, 44, 0.28) !important;
+      border-color:#FFE082 !important;
+      color:#FFFFFF !important;
+    }
+    div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar) div[data-testid="stPopover"] > button {
+      width:100% !important;
+      height:36px !important;
+      min-height:36px !important;
+      border-radius:999px !important;
+      font-size:0.82rem !important;
+      padding:0 0.75rem !important;
+    }
+
+    /* Floating Upgrade Modal Over Fullscreen Hologram */
+    div[data-testid="stVerticalBlock"]:has(span.crown-mode-dropdown-anchor) {
+      position:fixed !important;
+      top:76px !important;
+      left:50% !important;
+      transform:translateX(-50%) !important;
+      width:min(94vw, 840px) !important;
+      max-height:calc(100vh - 96px) !important;
+      overflow-y:auto !important;
+      z-index:650 !important;
+      box-shadow:0 18px 50px rgba(0, 0, 0, 0.65) !important;
+    }
+    </style>
+    """
+    render_html(HOLO_FULLSCREEN_CSS)
+
 # ==========================================
-# 4. INTERACTIVE 3D ATOMIC HOLOGRAM ENGINE
+# 5. INTERACTIVE FULLSCREEN 3D HOLOGRAM ENGINE
 # ==========================================
 HOLOGRAM_3D_TEMPLATE = r"""
 <!DOCTYPE html>
@@ -596,13 +742,13 @@ HOLOGRAM_3D_TEMPLATE = r"""
   html, body {
     width: 100%; height: 100%; overflow: hidden;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background: transparent;
+    background: #030812;
   }
   #holo-root {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    border-radius: 24px;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
     overflow: hidden;
     cursor: grab;
     touch-action: none;
@@ -611,18 +757,12 @@ HOLOGRAM_3D_TEMPLATE = r"""
 
   .tier-standard {
     background: radial-gradient(circle at 50% 48%, #0E233A 0%, #071324 52%, #030812 100%);
-    border: 2px solid rgba(116, 224, 255, 0.55);
-    box-shadow: inset 0 0 80px rgba(96, 218, 255, 0.16), 0 14px 36px rgba(10, 30, 58, 0.32);
   }
   .tier-royal {
     background: radial-gradient(circle at 50% 48%, #1F1948 0%, #100D2A 54%, #060512 100%);
-    border: 2px solid rgba(232, 195, 88, 0.72);
-    box-shadow: inset 0 0 90px rgba(154, 114, 255, 0.2), 0 16px 40px rgba(24, 16, 68, 0.42);
   }
   .tier-imperial {
     background: radial-gradient(circle at 50% 48%, #261B06 0%, #0E0B06 50%, #040406 100%);
-    border: 2px solid rgba(248, 217, 118, 0.88);
-    box-shadow: inset 0 0 100px rgba(244, 200, 74, 0.22), 0 18px 46px rgba(0, 0, 0, 0.56);
   }
 
   .holo-scanlines {
@@ -636,15 +776,15 @@ HOLOGRAM_3D_TEMPLATE = r"""
     );
   }
   .holo-laser {
-    position: absolute; left: 0; right: 0; height: 90px; top: -100px; z-index: 3; pointer-events: none;
-    background: linear-gradient(180deg, transparent 0%, rgba(124,232,255,0.12) 48%, rgba(255,224,130,0.22) 52%, transparent 100%);
-    animation: laserSweep 5.2s linear infinite;
+    position: absolute; left: 0; right: 0; height: 110px; top: -120px; z-index: 3; pointer-events: none;
+    background: linear-gradient(180deg, transparent 0%, rgba(124,232,255,0.12) 48%, rgba(255,224,130,0.2) 52%, transparent 100%);
+    animation: laserSweep 5.8s linear infinite;
   }
   @keyframes laserSweep {
     0% { transform: translateY(0); opacity: 0; }
     10% { opacity: 1; }
     90% { opacity: 1; }
-    100% { transform: translateY(720px); opacity: 0; }
+    100% { transform: translateY(115vh); opacity: 0; }
   }
 
   canvas.layer-canvas {
@@ -665,7 +805,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 7px 12px 7px 9px;
+    padding: 7px 13px 7px 10px;
     border-radius: 999px;
     background: rgba(10, 18, 34, 0.72);
     border: 1.2px solid rgba(128, 232, 255, 0.58);
@@ -691,19 +831,31 @@ HOLOGRAM_3D_TEMPLATE = r"""
   .state-locked .node-orb { background: #94A3B8; box-shadow: 0 0 6px #94A3B8; }
 
   .node-text { display: flex; flex-direction: column; line-height: 1.15; }
-  .node-title { font-size: 11.5px; font-weight: 700; letter-spacing: 0.2px; color: #FFFFFF; }
-  .node-val { font-size: 10.5px; font-weight: 600; color: #9DEFFF; margin-top: 1px; }
+  .node-title { font-size: 12px; font-weight: 700; letter-spacing: 0.2px; color: #FFFFFF; }
+  .node-val { font-size: 11px; font-weight: 600; color: #9DEFFF; margin-top: 1px; }
   .state-on .node-val { color: #FFE184; }
   .state-locked .node-val { color: #CBD5E1; }
 
+  /* Positioned cleanly clear of the centered floating top bar */
+  .hud-preview-banner {
+    position: absolute; top: 76px; left: 50%; transform: translateX(-50%);
+    z-index: 30; pointer-events: none;
+    font-size: 11.5px; font-weight: 600; color: #FFE699;
+    background: rgba(14, 20, 38, 0.74);
+    border: 1px solid rgba(246, 212, 104, 0.55);
+    padding: 5px 14px; border-radius: 999px; backdrop-filter: blur(8px);
+    display: none;
+  }
+  .hud-preview-banner.show { display: block; }
+
   .hud-top-left {
-    position: absolute; top: 14px; left: 16px; z-index: 30; pointer-events: none;
-    display: flex; align-items: center; gap: 8px;
+    position: absolute; top: 76px; left: 20px; z-index: 30; pointer-events: none;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
   }
   .hud-pill {
     font-size: 11px; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase;
-    padding: 5px 11px; border-radius: 999px;
-    color: #FFF7DC; background: rgba(8, 12, 22, 0.62);
+    padding: 5px 12px; border-radius: 999px;
+    color: #FFF7DC; background: rgba(8, 12, 22, 0.64);
     border: 1px solid rgba(244, 212, 110, 0.55);
     backdrop-filter: blur(8px);
     display: inline-flex; align-items: center; gap: 6px;
@@ -715,12 +867,12 @@ HOLOGRAM_3D_TEMPLATE = r"""
   .live-dot.warn { background: #FF8A65; box-shadow: 0 0 10px #FF8A65; }
 
   .hud-top-right {
-    position: absolute; top: 14px; right: 16px; z-index: 30;
-    display: flex; gap: 7px;
+    position: absolute; top: 76px; right: 20px; z-index: 30;
+    display: flex; gap: 7px; flex-wrap: wrap; justify-content: flex-end;
   }
   .hud-btn {
     cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 700;
-    padding: 5px 11px; border-radius: 999px;
+    padding: 6px 12px; border-radius: 999px;
     color: #FFF8E1; background: rgba(12, 18, 32, 0.72);
     border: 1px solid rgba(132, 232, 255, 0.52);
     backdrop-filter: blur(8px);
@@ -729,32 +881,32 @@ HOLOGRAM_3D_TEMPLATE = r"""
   .hud-btn:hover { border-color: #FFE082; background: rgba(212, 167, 44, 0.28); }
 
   .hud-bottom-left {
-    position: absolute; bottom: 14px; left: 16px; z-index: 30; pointer-events: none;
-    font-size: 11px; color: rgba(226, 242, 255, 0.76);
-    background: rgba(8, 12, 22, 0.52);
-    border: 1px solid rgba(130, 225, 255, 0.28);
-    padding: 5px 12px; border-radius: 999px; backdrop-filter: blur(6px);
+    position: absolute; bottom: 18px; left: 20px; z-index: 30; pointer-events: none;
+    font-size: 11.5px; color: rgba(226, 242, 255, 0.78);
+    background: rgba(8, 12, 22, 0.56);
+    border: 1px solid rgba(130, 225, 255, 0.3);
+    padding: 6px 14px; border-radius: 999px; backdrop-filter: blur(6px);
   }
 
   .hud-inspector {
-    position: absolute; bottom: 14px; right: 16px; z-index: 32;
-    max-width: 290px; padding: 10px 14px; border-radius: 14px;
-    background: rgba(8, 13, 25, 0.84);
-    border: 1.3px solid rgba(244, 212, 110, 0.75);
+    position: absolute; bottom: 18px; right: 20px; z-index: 32;
+    max-width: 310px; padding: 12px 15px; border-radius: 15px;
+    background: rgba(8, 13, 25, 0.86);
+    border: 1.3px solid rgba(244, 212, 110, 0.78);
     backdrop-filter: blur(12px);
     color: #FFFFFF;
-    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.48);
     display: none;
   }
   .hud-inspector.show { display: block; }
   .insp-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 4px; }
-  .insp-title { font-size: 13px; font-weight: 800; color: #FFE184; }
+  .insp-title { font-size: 13.5px; font-weight: 800; color: #FFE184; }
   .insp-badge {
     font-size: 9.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
     background: rgba(124, 232, 255, 0.2); border: 1px solid rgba(124, 232, 255, 0.65); color: #C9F7FF;
   }
-  .insp-val { font-size: 12px; font-weight: 700; color: #FFFFFF; margin-bottom: 3px; }
-  .insp-desc { font-size: 11px; color: rgba(232, 240, 255, 0.82); line-height: 1.4; }
+  .insp-val { font-size: 12.5px; font-weight: 700; color: #FFFFFF; margin-bottom: 3px; }
+  .insp-desc { font-size: 11.5px; color: rgba(232, 240, 255, 0.84); line-height: 1.45; }
 </style>
 </head>
 <body>
@@ -767,6 +919,8 @@ HOLOGRAM_3D_TEMPLATE = r"""
   <canvas id="cv-front" class="layer-canvas"></canvas>
   <div id="nodes-layer"></div>
 
+  <div class="hud-preview-banner" id="hud-preview"></div>
+
   <div class="hud-top-left">
     <div class="hud-pill"><span id="hud-dot" class="live-dot"></span><span id="hud-engine"></span></div>
     <div class="hud-pill" id="hud-tier"></div>
@@ -774,6 +928,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
   <div class="hud-top-right">
     <button type="button" class="hud-btn" id="btn-pause"></button>
     <button type="button" class="hud-btn" id="btn-reset"></button>
+    <button type="button" class="hud-btn" id="btn-full"></button>
   </div>
   <div class="hud-bottom-left" id="hud-hint"></div>
 
@@ -798,8 +953,10 @@ HOLOGRAM_3D_TEMPLATE = r"""
   const hudDot = document.getElementById('hud-dot');
   const hudTier = document.getElementById('hud-tier');
   const hudHint = document.getElementById('hud-hint');
+  const hudPreview = document.getElementById('hud-preview');
   const btnPause = document.getElementById('btn-pause');
   const btnReset = document.getElementById('btn-reset');
+  const btnFull = document.getElementById('btn-full');
 
   hudEngine.textContent = DATA.engineLabel;
   if (!DATA.engineOk) hudDot.classList.add('warn');
@@ -807,6 +964,12 @@ HOLOGRAM_3D_TEMPLATE = r"""
   hudHint.textContent = DATA.hint;
   btnPause.textContent = DATA.pauseLabel;
   btnReset.textContent = DATA.resetLabel;
+  btnFull.textContent = DATA.fullLabel;
+
+  if (DATA.previewNote) {
+    hudPreview.textContent = DATA.previewNote;
+    hudPreview.classList.add('show');
+  }
 
   const cvBack = document.getElementById('cv-back');
   const cvCrown = document.getElementById('cv-crown');
@@ -866,8 +1029,8 @@ HOLOGRAM_3D_TEMPLATE = r"""
   };
   const PAL = PALETTES[String(DATA.tier || 'standard').toLowerCase()] || PALETTES.standard;
 
-  let W = 800;
-  let H = 600;
+  let W = window.innerWidth || 1200;
+  let H = window.innerHeight || 800;
   const DPR = Math.min(window.devicePixelRatio || 1, 2);
 
   function resize() {
@@ -889,8 +1052,8 @@ HOLOGRAM_3D_TEMPLATE = r"""
   let camPitch = -0.22;
   let velYaw = 0;
   let velPitch = 0;
-  let camDist = 540;
-  let targetDist = 540;
+  let camDist = 560;
+  let targetDist = 560;
   let isDragging = false;
   let lastX = 0;
   let lastY = 0;
@@ -912,8 +1075,8 @@ HOLOGRAM_3D_TEMPLATE = r"""
     const dy = e.clientY - lastY;
     lastX = e.clientX;
     lastY = e.clientY;
-    velYaw = dx * 0.0085;
-    velPitch = dy * 0.0085;
+    velYaw = dx * 0.008;
+    velPitch = dy * 0.008;
     camYaw += velYaw;
     camPitch = Math.max(-1.42, Math.min(1.42, camPitch + velPitch));
   });
@@ -921,7 +1084,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
 
   root.addEventListener('wheel', function(e) {
     e.preventDefault();
-    targetDist = Math.max(340, Math.min(800, targetDist + e.deltaY * 0.35));
+    targetDist = Math.max(340, Math.min(860, targetDist + e.deltaY * 0.35));
   }, { passive: false });
 
   btnPause.addEventListener('click', function(e) {
@@ -929,16 +1092,46 @@ HOLOGRAM_3D_TEMPLATE = r"""
     paused = !paused;
     btnPause.textContent = paused ? DATA.resumeLabel : DATA.pauseLabel;
   });
+
   btnReset.addEventListener('click', function(e) {
     e.stopPropagation();
     camYaw = 0.28;
     camPitch = -0.22;
     velYaw = 0;
     velPitch = 0;
-    targetDist = 540;
+    targetDist = 560;
     selectedId = null;
     inspector.classList.remove('show');
     nodeEls.forEach(function(el) { el.classList.remove('selected'); });
+  });
+
+  btnFull.addEventListener('click', function(e) {
+    e.stopPropagation();
+    try {
+      const targetDoc = window.parent && window.parent.document ? window.parent.document : document;
+      const targetEl = targetDoc.documentElement || document.documentElement;
+      if (!targetDoc.fullscreenElement) {
+        if (targetEl.requestFullscreen) {
+          targetEl.requestFullscreen().then(function() {
+            btnFull.textContent = DATA.exitFullLabel;
+          }).catch(function() {});
+        }
+      } else {
+        if (targetDoc.exitFullscreen) {
+          targetDoc.exitFullscreen().then(function() {
+            btnFull.textContent = DATA.fullLabel;
+          }).catch(function() {});
+        }
+      }
+    } catch (err) {
+      try {
+        if (!document.fullscreenElement && root.requestFullscreen) {
+          root.requestFullscreen();
+        } else if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      } catch (e2) {}
+    }
   });
 
   function rotateEuler(x, y, z, rx, ry, rz) {
@@ -966,20 +1159,20 @@ HOLOGRAM_3D_TEMPLATE = r"""
   }
 
   function project(cp) {
-    const fov = Math.min(W, H) * 1.12;
+    const fov = Math.min(W * 0.96, H * 1.1);
     const depth = camDist + cp.z;
     if (depth < 40) return null;
     const scale = fov / depth;
     return {
       x: W * 0.5 + cp.x * scale,
-      y: H * 0.5 + cp.y * scale,
+      y: H * 0.52 + cp.y * scale,
       z: cp.z,
       scale: scale
     };
   }
 
   // True 3D Volumetric Crown Logo (Center Only, No Text)
-  const S = 1.28;
+  const S = 1.32;
   function mapPt(x, y) { return [(x - 60) * S, (y - 54) * S]; }
 
   const CROWN_BODY_2D = [
@@ -1028,27 +1221,27 @@ HOLOGRAM_3D_TEMPLATE = r"""
   }
 
   const CROWN_FACES = []
-    .concat(buildExtrudedFaces(CROWN_BODY_2D, 11, 'body'))
-    .concat(buildExtrudedFaces(CROWN_BAND1_2D, 13.5, 'band'))
-    .concat(buildExtrudedFaces(CROWN_BAND2_2D, 12.2, 'band'));
+    .concat(buildExtrudedFaces(CROWN_BODY_2D, 11.5, 'body'))
+    .concat(buildExtrudedFaces(CROWN_BAND1_2D, 14, 'band'))
+    .concat(buildExtrudedFaces(CROWN_BAND2_2D, 12.6, 'band'));
 
   CROWN_GEMS_2D.forEach(function(poly) {
     CROWN_FACES.push({
-      verts: poly.map(function(p) { return { x: p[0], y: p[1], z: -15.2 }; }),
+      verts: poly.map(function(p) { return { x: p[0], y: p[1], z: -15.8 }; }),
       kind: 'gem'
     });
     CROWN_FACES.push({
-      verts: poly.slice().reverse().map(function(p) { return { x: p[0], y: p[1], z: 15.2 }; }),
+      verts: poly.slice().reverse().map(function(p) { return { x: p[0], y: p[1], z: 15.8 }; }),
       kind: 'gem'
     });
   });
 
   // Multi-Directional Atomic Orbits & Interconnected Status Nodes
   const ORBITS = [
-    { rx: 222, ry: 208, tiltX: 0.42, tiltY: 0.22, tiltZ: 0.18, speed: 0.0052 },
-    { rx: 236, ry: 214, tiltX: -0.58, tiltY: 0.88, tiltZ: -0.35, speed: -0.0046 },
-    { rx: 215, ry: 228, tiltX: 1.05, tiltY: -0.48, tiltZ: 0.55, speed: 0.0049 },
-    { rx: 244, ry: 196, tiltX: -0.92, tiltY: -0.78, tiltZ: 0.28, speed: -0.0042 }
+    { rx: 228, ry: 212, tiltX: 0.42, tiltY: 0.22, tiltZ: 0.18, speed: 0.0052 },
+    { rx: 242, ry: 218, tiltX: -0.58, tiltY: 0.88, tiltZ: -0.35, speed: -0.0046 },
+    { rx: 220, ry: 234, tiltX: 1.05, tiltY: -0.48, tiltZ: 0.55, speed: 0.0049 },
+    { rx: 250, ry: 202, tiltX: -0.92, tiltY: -0.78, tiltZ: 0.28, speed: -0.0042 }
   ];
 
   const nodeStates = (DATA.nodes || []).map(function(n, idx) {
@@ -1100,17 +1293,17 @@ HOLOGRAM_3D_TEMPLATE = r"""
   });
 
   const PARTICLES = [];
-  for (let i = 0; i < 68; i++) {
+  for (let i = 0; i < 84; i++) {
     const u = Math.random();
     const v = Math.random();
     const theta = u * 2 * Math.PI;
     const phi = Math.acos(2 * v - 1);
-    const rad = 115 + Math.random() * 195;
+    const rad = 115 + Math.random() * 235;
     PARTICLES.push({
       x: rad * Math.sin(phi) * Math.cos(theta),
       y: rad * Math.sin(phi) * Math.sin(theta),
       z: rad * Math.cos(phi),
-      size: 1.1 + Math.random() * 1.9,
+      size: 1.1 + Math.random() * 2.0,
       phase: i * 0.4
     });
   }
@@ -1147,10 +1340,10 @@ HOLOGRAM_3D_TEMPLATE = r"""
     });
 
     const cx = W * 0.5;
-    const cy = H * 0.5;
+    const cy = H * 0.52;
 
     // 1. Background Core Aura & Holographic Floor Rings
-    const aura = ctxBack.createRadialGradient(cx, cy, 12, cx, cy, Math.min(W, H) * 0.44);
+    const aura = ctxBack.createRadialGradient(cx, cy, 14, cx, cy, Math.min(W, H) * 0.48);
     aura.addColorStop(0, PAL.glowA);
     aura.addColorStop(0.45, PAL.glowB);
     aura.addColorStop(1, 'rgba(0,0,0,0)');
@@ -1160,17 +1353,17 @@ HOLOGRAM_3D_TEMPLATE = r"""
     ctxBack.save();
     ctxBack.strokeStyle = PAL.orbit;
     ctxBack.lineWidth = 1;
-    for (let r = 110; r <= 230; r += 60) {
+    for (let r = 110; r <= 260; r += 75) {
       ctxBack.beginPath();
       let started = false;
       for (let a = 0; a <= 64; a++) {
         const ang = (a / 64) * Math.PI * 2;
-        const pr = project(toCamera({ x: Math.cos(ang) * r, y: 128, z: Math.sin(ang) * r }));
+        const pr = project(toCamera({ x: Math.cos(ang) * r, y: 138, z: Math.sin(ang) * r }));
         if (!pr) continue;
         if (!started) { ctxBack.moveTo(pr.x, pr.y); started = true; }
         else ctxBack.lineTo(pr.x, pr.y);
       }
-      ctxBack.globalAlpha = 0.25;
+      ctxBack.globalAlpha = 0.24;
       ctxBack.stroke();
     }
     ctxBack.restore();
@@ -1199,7 +1392,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
         tCtx.moveTo(p0.x, p0.y);
         tCtx.lineTo(p1.x, p1.y);
         tCtx.strokeStyle = midZ > 0 ? PAL.orbit : PAL.orbitFront;
-        tCtx.lineWidth = midZ > 0 ? 1.1 : 1.7;
+        tCtx.lineWidth = midZ > 0 ? 1.15 : 1.75;
         tCtx.stroke();
       }
 
@@ -1232,7 +1425,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
         tCtx.moveTo(centerProj.x, centerProj.y);
         tCtx.lineTo(a.proj.x, a.proj.y);
         tCtx.strokeStyle = PAL.beam;
-        tCtx.lineWidth = (selectedId === a.data.id) ? 2.0 : 0.9;
+        tCtx.lineWidth = (selectedId === a.data.id) ? 2.1 : 0.95;
         tCtx.setLineDash([4, 6]);
         tCtx.lineDashOffset = -tick * 24;
         tCtx.stroke();
@@ -1316,7 +1509,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
     crownItems.sort(function(a, b) { return b.z - a.z; });
 
     if (centerProj) {
-      const haloR = 92 * centerProj.scale;
+      const haloR = 96 * centerProj.scale;
       const hy = centerProj.y + floatY * centerProj.scale;
       const gHalo = ctxCrown.createRadialGradient(centerProj.x, hy, 8, centerProj.x, hy, haloR);
       gHalo.addColorStop(0, PAL.glowA);
@@ -1381,7 +1574,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
         ns.el.style.opacity = '0';
         return;
       }
-      const depthScale = Math.max(0.68, Math.min(1.16, ns.proj.scale * 0.9));
+      const depthScale = Math.max(0.68, Math.min(1.18, ns.proj.scale * 0.86));
       const isBehind = ns.cam.z > 0;
       const alpha = isBehind ? Math.max(0.42, 0.84 - (ns.cam.z / 420)) : 1.0;
 
@@ -1404,7 +1597,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
 """
 
 
-def build_hologram_3d_html(view_plan: str, T: dict, engine_ok: bool) -> str:
+def build_hologram_3d_html(view_plan: str, real_plan: str, T: dict, engine_ok: bool) -> str:
     safe_plan = view_plan if view_plan in PLAN_LIMITS else "Standard"
     limits = PLAN_LIMITS[safe_plan]
     msg_used = int(st.session_state.get("msg_used", 0))
@@ -1440,6 +1633,12 @@ def build_hologram_3d_html(view_plan: str, T: dict, engine_ok: bool) -> str:
         {"id": "title", "title": n_meta["title"][0], "value": "Llama 3.1", "desc": n_meta["title"][1], "state": "on", "badge": T["st_on"]},
     ]
 
+    preview_note = (
+        T["holo_preview_note"].format(plan=safe_plan, real=real_plan)
+        if safe_plan != real_plan
+        else ""
+    )
+
     payload = {
         "tier": safe_plan,
         "engineOk": bool(engine_ok),
@@ -1448,6 +1647,9 @@ def build_hologram_3d_html(view_plan: str, T: dict, engine_ok: bool) -> str:
         "pauseLabel": T["holo_pause"],
         "resumeLabel": T["holo_resume"],
         "resetLabel": T["holo_reset"],
+        "fullLabel": T["holo_full"],
+        "exitFullLabel": T["holo_exit_full"],
+        "previewNote": preview_note,
         "nodes": nodes,
     }
     safe_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
@@ -1455,7 +1657,7 @@ def build_hologram_3d_html(view_plan: str, T: dict, engine_ok: bool) -> str:
 
 
 # ==========================================
-# 5. CLOUDFLARE AI ENGINE HELPERS
+# 6. CLOUDFLARE AI ENGINE HELPERS
 # ==========================================
 def _read_config_value(key: str) -> str:
     if os.environ.get(key, "").strip():
@@ -1677,124 +1879,9 @@ def generate_chat_title(token: str, account_id: str, messages: list, ui_lang: st
 
 
 # ==========================================
-# 6. SESSION STATE INITIALIZATION
+# 7. SUBSCRIPTION PANEL HELPER
 # ==========================================
-if "chats" not in st.session_state or not st.session_state.chats:
-    init_id = str(uuid.uuid4())
-    st.session_state.chats = {init_id: {"title": "New Chat", "messages": []}}
-    st.session_state.current_chat_id = init_id
-
-today_str = str(date.today())
-defaults = {
-    "pending_prompt": None,
-    "uploader_key": 0,
-    "use_search": True,
-    "deep_research": False,
-    "create_image_mode": False,
-    "active_plan": "Standard",
-    "subscribed_plans": ["Standard"],
-    "show_mode_panel": False,
-    "selected_checkout_plan": None,
-    "tx_receipt": None,
-    "ui_language": "Việt",
-    "usage_date": today_str,
-    "msg_used": 0,
-    "img_used": 0,
-    "active_view": "chat",
-    "holo_preview_tier": None,
-}
-for k, v in defaults.items():
-    st.session_state.setdefault(k, v)
-
-if st.session_state.active_plan not in PLAN_LIMITS:
-    st.session_state.active_plan = "Standard"
-if st.session_state.active_view not in ("chat", "hologram"):
-    st.session_state.active_view = "chat"
-if st.session_state.usage_date != today_str:
-    st.session_state.usage_date = today_str
-    st.session_state.msg_used = 0
-    st.session_state.img_used = 0
-if st.session_state.current_chat_id not in st.session_state.chats:
-    st.session_state.current_chat_id = list(st.session_state.chats.keys())[-1]
-
-active_lang = st.session_state.get("ui_language", "Việt")
-if active_lang not in UI_TEXT:
-    active_lang = "Việt"
-T = UI_TEXT[active_lang]
-
-# ==========================================
-# 7. LEFT SIDEBAR
-# ==========================================
-with st.sidebar:
-    render_html(f'<div class="sidebar-brand">{crown_img_tag(30)}<span class="sidebar-brand-name">Crown</span></div>')
-    if st.button("New Chat", key="btn_new_chat", use_container_width=True):
-        nid = str(uuid.uuid4())
-        st.session_state.chats[nid] = {"title": "New Chat", "messages": []}
-        st.session_state.current_chat_id = nid
-        st.session_state.active_view = "chat"
-        st.rerun()
-
-    render_html('<div class="sidebar-section-title">Chat History</div>')
-    for cid in reversed(list(st.session_state.chats.keys())):
-        c_col, d_col = safe_columns([5.3, 1], vertical_alignment="center")
-        with c_col:
-            is_selected = cid == st.session_state.current_chat_id and st.session_state.active_view == "chat"
-            btn_type = "primary" if is_selected else "secondary"
-            if st.button(
-                st.session_state.chats[cid]["title"],
-                key=f"hist_{cid}",
-                use_container_width=True,
-                type=btn_type,
-            ):
-                st.session_state.current_chat_id = cid
-                st.session_state.active_view = "chat"
-                st.rerun()
-        with d_col:
-            if st.button("×", key=f"del_{cid}", help=T["del_help"]):
-                if len(st.session_state.chats) > 1:
-                    del st.session_state.chats[cid]
-                    if st.session_state.current_chat_id == cid:
-                        st.session_state.current_chat_id = list(st.session_state.chats.keys())[-1]
-                else:
-                    st.session_state.chats[cid] = {"title": "New Chat", "messages": []}
-                st.rerun()
-
-# ==========================================
-# 8. TOP BAR & SUBSCRIPTION PANEL
-# ==========================================
-cf_token = _read_config_value("CLOUDFLARE_API_TOKEN")
-cf_account_id = _read_config_value("CLOUDFLARE_ACCOUNT_ID")
-current_chat = st.session_state.chats[st.session_state.current_chat_id]
-
-with st.container():
-    render_html('<span class="crown-topbar-anchor"></span>')
-    c1, c2, c_spacer, c4 = safe_columns([1.6, 2.7, 3.8, 1.9], vertical_alignment="center")
-    with c1:
-        render_html(
-            f'<div style="display:flex;align-items:center;gap:9px;">{crown_img_tag(24)}'
-            f'<span style="font-weight:700;font-size:1.08rem;color:#111;">Crown</span></div>'
-        )
-    with c2:
-        arrow = "▴" if st.session_state.show_mode_panel else "▾"
-        if st.button(f"Mode: {st.session_state.active_plan} {arrow}", key="toggle_mode_panel_btn"):
-            st.session_state.show_mode_panel = not st.session_state.show_mode_panel
-            if not st.session_state.show_mode_panel:
-                st.session_state.selected_checkout_plan = None
-            st.rerun()
-    with c4:
-        status_btn_label = T["back_chat_top"] if st.session_state.active_view == "hologram" else T["status_btn"]
-        if st.button(status_btn_label, key="toggle_hologram_status_btn", use_container_width=True):
-            if st.session_state.active_view == "hologram":
-                st.session_state.active_view = "chat"
-                st.session_state.holo_preview_tier = None
-            else:
-                st.session_state.active_view = "hologram"
-                st.session_state.holo_preview_tier = st.session_state.active_plan
-            st.session_state.show_mode_panel = False
-            st.rerun()
-render_html('<div class="crown-topbar-divider"></div>')
-
-if st.session_state.show_mode_panel:
+def render_subscription_panel():
     with st.container():
         render_html('<span class="crown-mode-dropdown-anchor"></span>')
         h1, h2 = safe_columns([8.5, 1.5], vertical_alignment="center")
@@ -1883,50 +1970,121 @@ if st.session_state.show_mode_panel:
                 st.session_state.selected_checkout_plan = None
                 st.rerun()
 
+
 # ==========================================
-# 9. HOLOGRAM 3D VIEW OR MAIN CHAT VIEW
+# 8. READ API CONFIG & ROUTE VIEW
 # ==========================================
-if st.session_state.active_view == "hologram":
+cf_token = _read_config_value("CLOUDFLARE_API_TOKEN")
+cf_account_id = _read_config_value("CLOUDFLARE_ACCOUNT_ID")
+current_chat = st.session_state.chats[st.session_state.current_chat_id]
+
+if is_hologram_view:
     real_plan = st.session_state.active_plan
     view_plan = st.session_state.holo_preview_tier or real_plan
     if view_plan not in PLAN_LIMITS:
         view_plan = real_plan
 
-    p_lbl, p1, p2, p3 = safe_columns([2.8, 2.4, 2.4, 2.4], vertical_alignment="center")
-    p_lbl.markdown(f"**{T['holo_preview_label']}**")
-    for col, tier_name in zip((p1, p2, p3), ("Standard", "Royal", "Imperial")):
-        badge = " ★" if tier_name == real_plan else ""
-        b_type = "primary" if tier_name == view_plan else "secondary"
-        if col.button(f"{tier_name}{badge}", key=f"holo_pick_{tier_name}", use_container_width=True, type=b_type):
-            st.session_state.holo_preview_tier = tier_name
-            st.rerun()
-
-    if view_plan != real_plan:
-        st.info(T["holo_preview_note"].format(plan=view_plan, real=real_plan))
-
-    holo_html = build_hologram_3d_html(view_plan, T, bool(cf_token and cf_account_id))
-    components.html(holo_html, height=600, scrolling=False)
-
-    st.markdown(f"**{T['holo_controls_title']}**")
-    t1, t2, t3 = safe_columns(3)
-    t1.toggle("Create Image", key="create_image_mode")
-    dr_lbl = "Deep Research (Royal+)" if real_plan == "Standard" else "Deep Research"
-    t2.toggle(dr_lbl, key="deep_research")
-    t3.toggle("Google Search", key="use_search")
-
-    ha1, ha2, ha3 = safe_columns([4.2, 4.1, 1.7], vertical_alignment="center")
-    with ha1:
-        if st.button(T["back_chat_btn"], key="holo_back_chat_btn", use_container_width=True, type="primary"):
+    # Floating Glass Top HUD Bar
+    with st.container():
+        render_html('<span class="crown-holo-hud-bar"></span>')
+        hb_back, hb_s, hb_r, hb_i, hb_tools = safe_columns([1.8, 2.0, 2.0, 2.2, 2.0], vertical_alignment="center")
+        if hb_back.button(T["back_chat_top"], key="holo_exit_chat_btn", use_container_width=True, type="primary"):
             st.session_state.active_view = "chat"
             st.session_state.holo_preview_tier = None
+            st.session_state.show_mode_panel = False
             st.rerun()
-    with ha2:
-        if st.button(T["open_upgrade_btn"], key="holo_open_upgrade_btn", use_container_width=True):
-            st.session_state.show_mode_panel = True
-            st.rerun()
-    with ha3:
-        st.selectbox("Language", options=["Việt", "English"], key="ui_language", label_visibility="collapsed")
+
+        for col, tier_name in zip((hb_s, hb_r, hb_i), ("Standard", "Royal", "Imperial")):
+            badge = " ★" if tier_name == real_plan else ""
+            b_type = "primary" if tier_name == view_plan else "secondary"
+            if col.button(f"{tier_name}{badge}", key=f"holo_pick_{tier_name}", use_container_width=True, type=b_type):
+                st.session_state.holo_preview_tier = tier_name
+                st.rerun()
+
+        with hb_tools:
+            holo_pop = st.popover(T["holo_tools_btn"]) if hasattr(st, "popover") else st.expander(T["holo_tools_btn"])
+            with holo_pop:
+                st.markdown(f"**{T['holo_controls_title']}**")
+                st.toggle("Create Image", key="create_image_mode")
+                dr_lbl = "Deep Research (Royal+)" if real_plan == "Standard" else "Deep Research"
+                st.toggle(dr_lbl, key="deep_research")
+                st.toggle("Google Search", key="use_search")
+                st.divider()
+                if st.button(T["open_upgrade_btn"], key="holo_open_upgrade_btn", use_container_width=True, type="primary"):
+                    st.session_state.show_mode_panel = not st.session_state.show_mode_panel
+                    st.rerun()
+                st.selectbox("Language", options=["Việt", "English"], key="ui_language", label_visibility="collapsed")
+
+    if st.session_state.show_mode_panel:
+        render_subscription_panel()
+
+    # Full-Viewport 3D Atomic Hologram Stage
+    with st.container():
+        render_html('<span class="crown-holo-stage-anchor"></span>')
+        holo_html = build_hologram_3d_html(view_plan, real_plan, T, bool(cf_token and cf_account_id))
+        components.html(holo_html, height=800, scrolling=False)
 else:
+    # ==========================================
+    # 9. NORMAL CHAT MODE (SIDEBAR + TOPBAR + CHAT)
+    # ==========================================
+    with st.sidebar:
+        render_html(f'<div class="sidebar-brand">{crown_img_tag(30)}<span class="sidebar-brand-name">Crown</span></div>')
+        if st.button("New Chat", key="btn_new_chat", use_container_width=True):
+            nid = str(uuid.uuid4())
+            st.session_state.chats[nid] = {"title": "New Chat", "messages": []}
+            st.session_state.current_chat_id = nid
+            st.session_state.active_view = "chat"
+            st.rerun()
+
+        render_html('<div class="sidebar-section-title">Chat History</div>')
+        for cid in reversed(list(st.session_state.chats.keys())):
+            c_col, d_col = safe_columns([5.3, 1], vertical_alignment="center")
+            with c_col:
+                btn_type = "primary" if cid == st.session_state.current_chat_id else "secondary"
+                if st.button(
+                    st.session_state.chats[cid]["title"],
+                    key=f"hist_{cid}",
+                    use_container_width=True,
+                    type=btn_type,
+                ):
+                    st.session_state.current_chat_id = cid
+                    st.rerun()
+            with d_col:
+                if st.button("×", key=f"del_{cid}", help=T["del_help"]):
+                    if len(st.session_state.chats) > 1:
+                        del st.session_state.chats[cid]
+                        if st.session_state.current_chat_id == cid:
+                            st.session_state.current_chat_id = list(st.session_state.chats.keys())[-1]
+                    else:
+                        st.session_state.chats[cid] = {"title": "New Chat", "messages": []}
+                    st.rerun()
+
+    with st.container():
+        render_html('<span class="crown-topbar-anchor"></span>')
+        c1, c2, c_spacer, c4 = safe_columns([1.6, 2.7, 3.8, 1.9], vertical_alignment="center")
+        with c1:
+            render_html(
+                f'<div style="display:flex;align-items:center;gap:9px;">{crown_img_tag(24)}'
+                f'<span style="font-weight:700;font-size:1.08rem;color:#111;">Crown</span></div>'
+            )
+        with c2:
+            arrow = "▴" if st.session_state.show_mode_panel else "▾"
+            if st.button(f"Mode: {st.session_state.active_plan} {arrow}", key="toggle_mode_panel_btn"):
+                st.session_state.show_mode_panel = not st.session_state.show_mode_panel
+                if not st.session_state.show_mode_panel:
+                    st.session_state.selected_checkout_plan = None
+                st.rerun()
+        with c4:
+            if st.button(T["status_btn"], key="toggle_hologram_status_btn", use_container_width=True):
+                st.session_state.active_view = "hologram"
+                st.session_state.holo_preview_tier = st.session_state.active_plan
+                st.session_state.show_mode_panel = False
+                st.rerun()
+    render_html('<div class="crown-topbar-divider"></div>')
+
+    if st.session_state.show_mode_panel:
+        render_subscription_panel()
+
     if not cf_token or not cf_account_id:
         st.warning("Chưa phát hiện đủ `CLOUDFLARE_API_TOKEN` và `CLOUDFLARE_ACCOUNT_ID` trong Secrets.")
 
@@ -2071,7 +2229,7 @@ else:
 # ==========================================
 # 11. SPLASH INTRO CHOREOGRAPHY
 # ==========================================
-if just_played_splash and st.session_state.active_view == "chat":
+if just_played_splash and not is_hologram_view:
     splash_script = r"""
     <script>
     (function() {
