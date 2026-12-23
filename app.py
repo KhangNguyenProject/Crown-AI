@@ -1,4 +1,5 @@
 import os, json, uuid, base64, tempfile, textwrap
+from datetime import date
 from functools import lru_cache
 import requests
 import streamlit as st
@@ -129,24 +130,33 @@ def get_avatar_paths():
 CROWN_ICON_PATH, USER_ICON_PATH = get_avatar_paths()
 
 # ==========================================
-# 2. BILINGUAL DICTIONARY
+# 2. PLAN QUOTAS & BILINGUAL DICTIONARY
 # ==========================================
+PLAN_LIMITS = {
+    "Standard": {"msg": 15, "img": 2, "history_window": 16, "deep_research": False},
+    "Royal": {"msg": 1000, "img": 100, "history_window": 24, "deep_research": True},
+    "Imperial": {"msg": 999999, "img": 300, "history_window": 32, "deep_research": True},
+}
+
 UI_TEXT = {
     "Việt": {
         "welcome_sub": "Tôi có thể hỗ trợ gì cho bạn hôm nay?",
         "chat_placeholder": "Nhập tin nhắn gửi Crown...",
         "attach_badge": "Tệp đính kèm:", "remove_file": "Gỡ tệp",
         "del_help": "Xóa lịch sử này", "tools_help": "Công cụ Crown",
-        "mode_panel_title": "Chọn gói Subscription & Chế độ phân tích",
-        "close_panel": "Đóng", "standard_btn": "Sử dụng Standard (Miễn phí)",
-        "glean_price": "149.000₫", "per_month": "/ tháng",
-        "glean_sub": "Phân tích nhanh & đi đúng trọng tâm",
-        "glean_bullets": "• Tóm tắt trực diện kết luận cốt lõi ngay lập tức<br>• Trình bày gọn gàng, loại bỏ thông tin dư thừa<br>• Tối ưu tốc độ phản hồi trên hạ tầng Cloudflare AI",
-        "glean_btn": "Chọn Glean & Giao dịch", "glean_active_btn": "Đang dùng Glean (Mở giao dịch)",
-        "bright_price": "299.000₫", "bright_sub": "Phân tích sâu & câu hỏi chi tiết",
-        "bright_bullets": "• Phân tích đa chiều, bóc tách nguyên nhân & hệ quả<br>• Chủ động đặt bộ câu hỏi chi tiết định hướng vấn đề<br>• Ưu tiên Deep Research & xử lý tài liệu chuyên sâu",
-        "bright_btn": "Chọn Bright & Giao dịch", "bright_active_btn": "Đang dùng Bright (Mở giao dịch)",
-        "tx_title": "Giao diện giao dịch gói", "tx_name_label": "Tên hiển thị / Tài khoản",
+        "mode_panel_title": "Chọn gói Subscription & Cấp độ trí tuệ Crown",
+        "close_panel": "Đóng", "standard_btn": "Quay về Standard (Miễn phí)",
+        "per_month": "/ tháng",
+        "royal_price": "199.000₫",
+        "royal_sub": "Nâng cấp toàn diện & mở khóa đầy đủ công cụ",
+        "royal_bullets": "• <strong>1.000 tin nhắn</strong> & <strong>100 hình ảnh AI</strong> / tháng<br>• Mở khóa <strong>Deep Research</strong> & phân tích đa chiều sắc bén<br>• Mở rộng bộ nhớ ngữ cảnh 24 lượt hội thoại liên tục<br>• Ưu tiên tốc độ phản hồi trên hạ tầng Cloudflare AI",
+        "royal_btn": "Chọn Royal & Thanh toán", "royal_active_btn": "Đang dùng Royal (Gia hạn / Đổi)",
+        "imperial_badge": "CAO CẤP NHẤT",
+        "imperial_price": "399.000₫",
+        "imperial_sub": "Trí tuệ cấp điều hành & không giới hạn tin nhắn",
+        "imperial_bullets": "• <strong>Không giới hạn tin nhắn</strong> & <strong>300 hình ảnh AI</strong> / tháng<br>• Chế độ <strong>Imperial Executive</strong>: lập lộ trình, ma trận rủi ro & phản biện sâu<br>• Ưu tiên cao nhất <strong>Deep Research</strong> + nhớ mạch dài 32 lượt<br>• Quyền trải nghiệm sớm tính năng mới & hỗ trợ ưu tiên",
+        "imperial_btn": "Nâng cấp Imperial", "imperial_active_btn": "Đang dùng Imperial (Gia hạn)",
+        "tx_title": "Thanh toán kích hoạt gói", "tx_name_label": "Tên hiển thị / Tài khoản",
         "tx_name_ph": "Ví dụ: Nguyễn Văn A", "tx_pay_label": "Phương thức thanh toán",
         "tx_pay_opts": ["Chuyển khoản QR Ngân hàng", "Thẻ Visa / Mastercard", "Ví điện tử (MoMo / ZaloPay)"],
         "tx_confirm": "Xác nhận thanh toán & Kích hoạt", "tx_cancel": "Hủy",
@@ -155,11 +165,14 @@ UI_TEXT = {
         "status_research": "*Crown đang nghiên cứu chuyên sâu (Deep Research)...*",
         "status_reply": "*Crown đang phản hồi...*", "img_done": "Đã tạo hình ảnh theo yêu cầu:",
         "length_notice": '\n\n*(Đã đạt giới hạn độ dài tối đa của lượt trả lời — gõ "tiếp tục" để xem phần còn lại)*',
+        "quota_msg_reached": "Bạn đã dùng hết **15/15 tin nhắn miễn phí** hôm nay của gói **Standard**. Hãy nâng cấp lên **Crown Royal** hoặc **Crown Imperial** ở thanh phía trên để tiếp tục trò chuyện.",
+        "quota_img_reached": "Bạn đã dùng hết hạn mức tạo hình ảnh của gói **{plan}** ({used}/{limit} ảnh). Nâng cấp gói cao hơn để tiếp tục tạo ảnh.",
+        "research_locked": "Tính năng **Deep Research** dành riêng cho gói **Crown Royal** và **Crown Imperial**. Hãy tắt Deep Research trong menu `...` hoặc nâng cấp gói ở thanh phía trên.",
         "suggestions": [
             ("Tóm tắt kiến thức trọng tâm", "Tóm tắt ngắn gọn các xu hướng ứng dụng AI nổi bật hiện nay."),
             ("Phân tích ý tưởng dự án", "Phân tích ưu nhược điểm và lộ trình triển khai một ứng dụng web trợ lý AI."),
             ("Viết & tối ưu code Python", "Viết một đoạn code Python sạch để xử lý và lọc dữ liệu từ file CSV."),
-            ("So sánh Glean & Bright", "Giải thích sự khác biệt giữa chế độ phân tích nhanh Glean và phân tích sâu Bright."),
+            ("So sánh Royal & Imperial", "So sánh quyền lợi giữa hai gói nâng cấp Crown Royal và Crown Imperial."),
         ],
     },
     "English": {
@@ -167,15 +180,18 @@ UI_TEXT = {
         "chat_placeholder": "Send a message to Crown...",
         "attach_badge": "Attached file:", "remove_file": "Remove",
         "del_help": "Delete chat", "tools_help": "Crown Tools",
-        "mode_panel_title": "Select Subscription Plan & Analysis Mode",
+        "mode_panel_title": "Select Subscription Plan & Crown Intelligence Tier",
         "close_panel": "Close", "standard_btn": "Switch to Standard (Free)",
-        "glean_price": "$5.99", "per_month": "/ month",
-        "glean_sub": "Fast & straight-to-the-point analysis",
-        "glean_bullets": "• Immediate, sharp core conclusions first<br>• Concise bullet points without filler<br>• High-speed responses powered by Cloudflare AI",
-        "glean_btn": "Select Glean & Checkout", "glean_active_btn": "Active: Glean (Open Checkout)",
-        "bright_price": "$11.99", "bright_sub": "Deep analysis & detailed clarifying questions",
-        "bright_bullets": "• Multi-layered breakdown of root causes & trade-offs<br>• Proactive follow-up questions to refine your goals<br>• Priority Deep Research & document synthesis",
-        "bright_btn": "Select Bright & Checkout", "bright_active_btn": "Active: Bright (Open Checkout)",
+        "per_month": "/ month",
+        "royal_price": "$8.99",
+        "royal_sub": "Full-featured upgrade with all tools unlocked",
+        "royal_bullets": "• <strong>1,000 messages</strong> & <strong>100 AI images</strong> / month<br>• Unlocks <strong>Deep Research</strong> & multi-angle synthesis<br>• Extended 24-turn conversation context window<br>• Priority response speed on Cloudflare AI",
+        "royal_btn": "Select Royal & Checkout", "royal_active_btn": "Active: Royal (Renew / Manage)",
+        "imperial_badge": "FLAGSHIP TIER",
+        "imperial_price": "$17.99",
+        "imperial_sub": "Executive-grade reasoning & unlimited messaging",
+        "imperial_bullets": "• <strong>Unlimited messages</strong> & <strong>300 AI images</strong> / month<br>• <strong>Imperial Executive AI</strong>: strategic blueprints, risk matrices & deep critique<br>• Top-priority <strong>Deep Research</strong> + 32-turn deep memory<br>• Early access to new capabilities & priority support",
+        "imperial_btn": "Upgrade to Imperial", "imperial_active_btn": "Active: Imperial (Renew)",
         "tx_title": "Subscription Checkout", "tx_name_label": "Display Name / Account",
         "tx_name_ph": "e.g. Alex Morgan", "tx_pay_label": "Payment Method",
         "tx_pay_opts": ["Bank QR Transfer", "Visa / Mastercard", "E-Wallet (MoMo / PayPal)"],
@@ -185,11 +201,14 @@ UI_TEXT = {
         "status_research": "*Crown is conducting Deep Research...*",
         "status_reply": "*Crown is thinking...*", "img_done": "Generated image for:",
         "length_notice": '\n\n*(Reached maximum response length — type "continue" to see the rest)*',
+        "quota_msg_reached": "You have reached today's **15/15 free messages** on **Crown Standard**. Upgrade to **Crown Royal** or **Crown Imperial** above to keep chatting.",
+        "quota_img_reached": "You have reached your AI image limit on **Crown {plan}** ({used}/{limit} images). Upgrade your plan to generate more.",
+        "research_locked": "**Deep Research** is exclusive to **Crown Royal** and **Crown Imperial**. Toggle off Deep Research in the `...` menu or upgrade your plan above.",
         "suggestions": [
             ("Key AI Trends Summary", "Summarize the most impactful practical AI trends right now."),
             ("Project Roadmap Analysis", "Analyze pros, cons, and a launch roadmap for an AI web assistant."),
             ("Clean Python Data Script", "Write a clean Python script to parse and filter records from a CSV file."),
-            ("Compare Glean & Bright", "Explain the difference between fast Glean mode and deep Bright mode."),
+            ("Compare Royal & Imperial", "Compare the benefits of Crown Royal and Crown Imperial."),
         ],
     },
 }
@@ -373,11 +392,13 @@ div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor) div[data-testid
   border-radius:10px !important;
 }
 [data-testid="stChatInputSubmitButton"] svg { fill:#111111 !important; color:#111111 !important; }
-.sub-card { background-color:#FCF9F0; border:1px solid #E4CD88; border-radius:14px; padding:1rem 1.15rem; margin-bottom:0.65rem; }
-.sub-card-bright { background-color:#FBF4DC; border:1.5px solid #D4A72C; border-radius:14px; padding:1rem 1.15rem; margin-bottom:0.65rem; }
+.sub-card { background-color:#FCF9F0; border:1.2px solid #E4CD88; border-radius:14px; padding:1rem 1.15rem; margin-bottom:0.65rem; min-height:225px; }
+.sub-card-imperial { background:linear-gradient(155deg, #FFFDF6 0%, #F9E9B8 100%); border:2px solid #B58917; border-radius:14px; padding:1rem 1.15rem; margin-bottom:0.65rem; min-height:225px; box-shadow:0 6px 18px rgba(212,167,44,0.2); }
+.imperial-tag { display:inline-block; font-size:0.68rem; font-weight:700; letter-spacing:0.6px; color:#111111; background:linear-gradient(135deg, #F3D574 0%, #D4A72C 100%); border:1px solid #9E740D; border-radius:999px; padding:2px 9px; margin-left:6px; vertical-align:middle; }
 .sub-title { font-size:1.12rem; font-weight:700; color:#111111; margin-bottom:0.15rem; }
 .sub-price { font-size:1.3rem; font-weight:700; color:#9A740E; margin-bottom:0.45rem; }
-.sub-desc { font-size:0.88rem; color:#222222; line-height:1.55; }
+.sub-desc { font-size:0.87rem; color:#222222; line-height:1.55; }
+.quota-strip { font-size:0.8rem; color:#4A4228; background:#FCF9F0; border:1px solid #EAD8A4; border-radius:10px; padding:6px 12px; margin-bottom:0.75rem; }
 .attach-badge { display:inline-block; background:linear-gradient(135deg, #F5E2A1 0%, #E6C35A 100%); border:1px solid #C4961E; color:#111111; border-radius:8px; padding:4px 10px; font-size:0.82rem; font-weight:600; margin-bottom:6px; }
 iframe[height="0"] { display:block; height:0 !important; width:0 !important; border:0 !important; }
 </style>
@@ -407,9 +428,23 @@ def _read_config_value(key: str) -> str:
     return ""
 
 MODE_INSTRUCTIONS = {
-    "Standard": "You are Crown, a refined, helpful, and accurate AI assistant. Respond clearly in the same language the user uses (defaulting to {pref_lang} if unclear).",
-    "Glean": "You are Crown in GLEAN mode (Fast & Straight-to-the-Point Analysis). Get straight to the core conclusion first, use concise bullet points, and eliminate filler words. Respond in the same language the user uses (defaulting to {pref_lang} if unclear).",
-    "Bright": "You are Crown in BRIGHT mode (Deep Analysis & Detailed Clarifying Questions). Provide thorough, multi-layered analysis covering root causes and nuances, and end with 3 to 4 detailed follow-up questions. Respond in the same language the user uses (defaulting to {pref_lang} if unclear).",
+    "Standard": (
+        "You are Crown (Standard tier), a refined, helpful, and accurate AI assistant. "
+        "Respond clearly and concisely in the same language the user uses (defaulting to {pref_lang} if unclear)."
+    ),
+    "Royal": (
+        "You are Crown in ROYAL mode (Full-Featured Comprehensive Intelligence). "
+        "Deliver a crisp executive takeaway first, followed by a thorough, multi-angle structured breakdown "
+        "with practical examples and 2–3 insightful follow-up questions to deepen the outcome. "
+        "Respond in the same language the user uses (defaulting to {pref_lang} if unclear)."
+    ),
+    "Imperial": (
+        "You are Crown in IMPERIAL mode (Flagship Executive-Tier Intelligence). "
+        "Provide an authoritative, strategic-grade response: begin with a sharp executive verdict, "
+        "then dissect root causes, trade-offs, edge cases, and a concrete step-by-step execution blueprint. "
+        "Anticipate unstated risks proactively and conclude with high-leverage strategic next steps. "
+        "Respond in the same language the user uses (defaulting to {pref_lang} if unclear)."
+    ),
 }
 
 def generate_cloudflare_image(token: str, account_id: str, prompt: str):
@@ -437,12 +472,16 @@ def stream_cloudflare_response(token, account_id, chat_messages, uploaded_file, 
     pref_lang = "Vietnamese" if ui_lang == "Việt" else "English"
     sys_prompt = MODE_INSTRUCTIONS.get(active_plan, MODE_INSTRUCTIONS["Standard"]).format(pref_lang=pref_lang)
     if deep_research:
-        sys_prompt += "\n\n[DEEP RESEARCH MODE ENABLED]: Provide an exhaustive, multi-perspective research report with structured headings."
+        if active_plan == "Imperial":
+            sys_prompt += "\n\n[IMPERIAL DEEP RESEARCH ENABLED]: Produce an exhaustive, multi-perspective strategic research dossier with clear sections, comparative analysis, and risk assessment."
+        else:
+            sys_prompt += "\n\n[DEEP RESEARCH MODE ENABLED]: Provide an exhaustive, multi-perspective research report with structured headings."
     elif use_search:
         sys_prompt += "\n\n[FACTUAL SYNTHESIS]: Prioritize accurate, structured, up-to-date reasoning."
 
+    window_size = PLAN_LIMITS.get(active_plan, PLAN_LIMITS["Standard"])["history_window"]
     api_messages, model_name = [{"role": "system", "content": str(sys_prompt)}], "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
-    recent_messages = chat_messages[-16:]
+    recent_messages = chat_messages[-window_size:]
     for idx, msg in enumerate(recent_messages):
         role = "user" if msg["role"] == "user" else "assistant"
         content_text = str(msg.get("content", ""))
@@ -469,7 +508,7 @@ def stream_cloudflare_response(token, account_id, chat_messages, uploaded_file, 
         "model": model_name,
         "messages": api_messages,
         "max_tokens": 4096,
-        "temperature": 0.4 if active_plan == "Glean" else 0.7,
+        "temperature": 0.65 if active_plan == "Imperial" else 0.7,
         "stream": True,
     }
     with requests.post(url, headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"}, json=payload, stream=True, timeout=120) as resp:
@@ -567,6 +606,7 @@ if "chats" not in st.session_state:
     st.session_state.chats = {init_id: {"title": "New Chat", "messages": []}}
     st.session_state.current_chat_id = init_id
 
+today_str = str(date.today())
 defaults = {
     "pending_prompt": None,
     "uploader_key": 0,
@@ -579,9 +619,20 @@ defaults = {
     "selected_checkout_plan": None,
     "tx_receipt": None,
     "ui_language": "Việt",
+    "usage_date": today_str,
+    "msg_used": 0,
+    "img_used": 0,
 }
 for k, v in defaults.items():
     st.session_state.setdefault(k, v)
+
+if st.session_state.active_plan not in PLAN_LIMITS:
+    st.session_state.active_plan = "Standard"
+
+if st.session_state.usage_date != today_str:
+    st.session_state.usage_date = today_str
+    st.session_state.msg_used = 0
+    st.session_state.img_used = 0
 
 if st.session_state.current_chat_id not in st.session_state.chats:
     st.session_state.current_chat_id = list(st.session_state.chats.keys())[-1]
@@ -620,7 +671,7 @@ with st.sidebar:
                 st.rerun()
 
 # ==========================================
-# 7. TOP BAR & MODE SUBSCRIPTION PANEL
+# 7. TOP BAR & MODE SUBSCRIPTION PANEL (STANDARD / ROYAL / IMPERIAL)
 # ==========================================
 cf_token = _read_config_value("CLOUDFLARE_API_TOKEN")
 cf_account_id = _read_config_value("CLOUDFLARE_ACCOUNT_ID")
@@ -633,7 +684,7 @@ elif st.session_state.use_search:
 
 with st.container():
     render_html('<span class="crown-topbar-anchor"></span>')
-    c1, c2, c3 = st.columns([1.45, 2.35, 6.2], vertical_alignment="center")
+    c1, c2, c3 = st.columns([1.45, 2.55, 6.0], vertical_alignment="center")
     with c1:
         render_html(f'<div style="display:flex;align-items:center;gap:9px;">{crown_img_tag(24)}<span style="font-weight:700;font-size:1.08rem;color:#111;">Crown</span></div>')
     with c2:
@@ -644,7 +695,7 @@ with st.container():
                 st.session_state.selected_checkout_plan = None
             st.rerun()
     with c3:
-        pill_label = " · ".join(tools) if tools else "Standard"
+        pill_label = " · ".join(tools) if tools else st.session_state.active_plan
         render_html(f'<div style="text-align:right;"><span class="crown-pill">{pill_label}</span></div>')
 render_html('<div class="crown-topbar-divider"></div>')
 
@@ -657,35 +708,49 @@ if st.session_state.show_mode_panel:
             st.session_state.show_mode_panel = False
             st.session_state.selected_checkout_plan = None
             st.rerun()
-        cg, cb = st.columns(2, gap="medium")
-        with cg:
+
+        cur_limits = PLAN_LIMITS[st.session_state.active_plan]
+        msg_cap_txt = "∞" if st.session_state.active_plan == "Imperial" else str(cur_limits["msg"])
+        quota_label = (
+            f"Gói hiện tại: <strong>Crown {st.session_state.active_plan}</strong> &nbsp;|&nbsp; "
+            f"Đã dùng: <strong>{st.session_state.msg_used}/{msg_cap_txt}</strong> tin nhắn · "
+            f"<strong>{st.session_state.img_used}/{cur_limits['img']}</strong> ảnh AI"
+            if active_lang == "Việt"
+            else f"Current Plan: <strong>Crown {st.session_state.active_plan}</strong> &nbsp;|&nbsp; "
+            f"Used: <strong>{st.session_state.msg_used}/{msg_cap_txt}</strong> messages · "
+            f"<strong>{st.session_state.img_used}/{cur_limits['img']}</strong> AI images"
+        )
+        render_html(f'<div class="quota-strip">{quota_label}</div>')
+
+        cr, ci = st.columns(2, gap="medium")
+        with cr:
             render_html(
-                f'<div class="sub-card"><div class="sub-title">Crown Glean</div>'
-                f'<div class="sub-price">{T["glean_price"]} <span style="font-size:0.84rem;font-weight:400;color:#444;">{T["per_month"]}</span></div>'
-                f'<div class="sub-desc"><strong>{T["glean_sub"]}</strong><br><br>{T["glean_bullets"]}</div></div>'
+                f'<div class="sub-card"><div class="sub-title">Crown Royal</div>'
+                f'<div class="sub-price">{T["royal_price"]} <span style="font-size:0.84rem;font-weight:400;color:#444;">{T["per_month"]}</span></div>'
+                f'<div class="sub-desc"><strong>{T["royal_sub"]}</strong><br><br>{T["royal_bullets"]}</div></div>'
             )
-            glean_label = T["glean_active_btn"] if st.session_state.active_plan == "Glean" else T["glean_btn"]
-            glean_type = "primary" if (st.session_state.active_plan == "Glean" or st.session_state.selected_checkout_plan == "Glean") else "secondary"
-            if st.button(glean_label, key="select_glean_mode_btn", use_container_width=True, type=glean_type):
-                st.session_state.selected_checkout_plan = "Glean"
+            royal_label = T["royal_active_btn"] if st.session_state.active_plan == "Royal" else T["royal_btn"]
+            royal_type = "primary" if (st.session_state.active_plan == "Royal" or st.session_state.selected_checkout_plan == "Royal") else "secondary"
+            if st.button(royal_label, key="select_royal_mode_btn", use_container_width=True, type=royal_type):
+                st.session_state.selected_checkout_plan = "Royal"
                 st.rerun()
-        with cb:
+        with ci:
             render_html(
-                f'<div class="sub-card-bright"><div class="sub-title">Crown Bright</div>'
-                f'<div class="sub-price">{T["bright_price"]} <span style="font-size:0.84rem;font-weight:400;color:#444;">{T["per_month"]}</span></div>'
-                f'<div class="sub-desc"><strong>{T["bright_sub"]}</strong><br><br>{T["bright_bullets"]}</div></div>'
+                f'<div class="sub-card-imperial"><div class="sub-title">Crown Imperial <span class="imperial-tag">{T["imperial_badge"]}</span></div>'
+                f'<div class="sub-price">{T["imperial_price"]} <span style="font-size:0.84rem;font-weight:400;color:#444;">{T["per_month"]}</span></div>'
+                f'<div class="sub-desc"><strong>{T["imperial_sub"]}</strong><br><br>{T["imperial_bullets"]}</div></div>'
             )
-            bright_label = T["bright_active_btn"] if st.session_state.active_plan == "Bright" else T["bright_btn"]
-            bright_type = "primary" if (st.session_state.active_plan == "Bright" or st.session_state.selected_checkout_plan == "Bright") else "secondary"
-            if st.button(bright_label, key="select_bright_mode_btn", use_container_width=True, type=bright_type):
-                st.session_state.selected_checkout_plan = "Bright"
+            imp_label = T["imperial_active_btn"] if st.session_state.active_plan == "Imperial" else T["imperial_btn"]
+            imp_type = "primary" if (st.session_state.active_plan == "Imperial" or st.session_state.selected_checkout_plan == "Imperial") else "secondary"
+            if st.button(imp_label, key="select_imperial_mode_btn", use_container_width=True, type=imp_type):
+                st.session_state.selected_checkout_plan = "Imperial"
                 st.rerun()
 
         tp = st.session_state.selected_checkout_plan
-        if tp in ("Glean", "Bright"):
+        if tp in ("Royal", "Imperial"):
             with st.container():
                 render_html('<span class="crown-tx-anchor"></span>')
-                plan_price = T["glean_price"] if tp == "Glean" else T["bright_price"]
+                plan_price = T["royal_price"] if tp == "Royal" else T["imperial_price"]
                 st.markdown(f"#### {T['tx_title']}: **Crown {tp}** ({plan_price} {T['per_month']})")
                 cn, cp = st.columns(2)
                 cn.text_input(T["tx_name_label"], placeholder=T["tx_name_ph"], key="inline_sub_name")
@@ -759,19 +824,29 @@ with st.container():
                 st.image(uf, use_container_width=True)
             st.divider()
             st.toggle("Create Image", key="create_image_mode")
-            st.toggle("Deep Research", key="deep_research")
+            dr_label = "Deep Research (Royal+)" if st.session_state.active_plan == "Standard" else "Deep Research"
+            st.toggle(dr_label, key="deep_research")
             st.toggle("Google Search", key="use_search")
     typed_prompt = cc.chat_input(T["chat_placeholder"])
     cl.selectbox("Language", options=["Việt", "English"], key="ui_language", label_visibility="collapsed")
 
 # ==========================================
-# 9. MESSAGE EXECUTION & SMART TOPIC NAMING
+# 9. MESSAGE EXECUTION, QUOTA CHECK & SMART TOPIC NAMING
 # ==========================================
 prompt = st.session_state.pending_prompt or typed_prompt
 st.session_state.pending_prompt = None
 if prompt:
+    active_plan = st.session_state.active_plan
+    limits = PLAN_LIMITS[active_plan]
+
     if not cf_token or not cf_account_id:
         chat_container.error("Thiếu `CLOUDFLARE_API_TOKEN` hoặc `CLOUDFLARE_ACCOUNT_ID` trong Secrets.")
+    elif st.session_state.deep_research and not limits["deep_research"]:
+        chat_container.warning(T["research_locked"])
+    elif st.session_state.create_image_mode and st.session_state.img_used >= limits["img"]:
+        chat_container.warning(T["quota_img_reached"].format(plan=active_plan, used=st.session_state.img_used, limit=limits["img"]))
+    elif not st.session_state.create_image_mode and st.session_state.msg_used >= limits["msg"]:
+        chat_container.warning(T["quota_msg_reached"])
     else:
         p_str = str(prompt)
         if not current_chat["messages"]:
@@ -790,6 +865,7 @@ if prompt:
                         ph.markdown(T["status_img"])
                         img_out, err = generate_cloudflare_image(cf_token, cf_account_id, p_str)
                         if img_out:
+                            st.session_state.img_used += 1
                             final_reply = f"{T['img_done']} *{p_str}*"
                             ph.markdown(final_reply)
                             st.image(img_out, use_container_width=True)
@@ -803,7 +879,7 @@ if prompt:
                             cf_account_id,
                             current_chat["messages"],
                             af,
-                            st.session_state.active_plan,
+                            active_plan,
                             st.session_state.use_search,
                             st.session_state.deep_research,
                             active_lang,
@@ -812,6 +888,7 @@ if prompt:
                             ph.markdown(final_reply + " ▌")
                         final_reply = final_reply or "No response."
                         ph.markdown(final_reply)
+                        st.session_state.msg_used += 1
                 except Exception as e:
                     final_reply = f"**Cloudflare API Error:** {str(e)}"
                     ph.error(final_reply)
