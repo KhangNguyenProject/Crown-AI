@@ -458,4 +458,241 @@ div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor) div[data-testid
 .sub-title { font-size:1.12rem; font-weight:700; color:#111111; margin-bottom:0.15rem; }
 .sub-price { font-size:1.3rem; font-weight:700; color:#9A740E; margin-bottom:0.45rem; }
 .sub-desc { font-size:0.87rem; color:#222222; line-height:1.55; }
-.quota-strip { font-size:0.8rem; color:#4A4228; background:#FCF9F0; border:1px solid #EAD8A4; border-radius:10px; padding
+.quota-strip { font-size:0.8rem; color:#4A4228; background:#FCF9F0; border:1px solid #EAD8A4; border-radius:10px; padding:6px 12px; margin-bottom:0.75rem; }
+.attach-badge { display:inline-block; background:linear-gradient(135deg, #F5E2A1 0%, #E6C35A 100%); border:1px solid #C4961E; color:#111111; border-radius:8px; padding:4px 10px; font-size:0.82rem; font-weight:600; margin-bottom:6px; }
+.holo-stage {
+  position:relative; overflow:hidden; border-radius:22px; padding:1.6rem 1.5rem 1.5rem 1.5rem; margin:0.25rem 0 1.1rem 0;
+  transition:transform 0.35s ease, box-shadow 0.35s ease;
+}
+.holo-stage:hover { transform:translateY(-2px); }
+.holo-stage::before {
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:0.35;
+  background-image:linear-gradient(rgba(212,167,44,0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(212,167,44,0.16) 1px, transparent 1px);
+  background-size:28px 28px;
+}
+.holo-stage::after {
+  content:""; position:absolute; left:-20%; right:-20%; height:90px; top:-110px; pointer-events:none;
+  background:linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(160,240,255,0.22) 45%, rgba(255,235,165,0.34) 52%, rgba(255,255,255,0) 100%);
+  animation:holoScanSweep 4.6s linear infinite;
+}
+@keyframes holoScanSweep {
+  0% { transform:translateY(0); opacity:0; }
+  12% { opacity:1; }
+  88% { opacity:1; }
+  100% { transform:translateY(760px); opacity:0; }
+}
+.holo-tier-standard {
+  background:linear-gradient(135deg, #FDFCF8 0%, #EEF7FF 45%, #FBF3DA 100%);
+  border:1.8px solid #D4A72C;
+  color:#141414;
+  box-shadow:0 12px 34px rgba(130,198,255,0.22), 0 4px 18px rgba(212,167,44,0.16);
+}
+.holo-tier-royal {
+  background:linear-gradient(135deg, #16182F 0%, #24214C 48%, #3B2C17 100%);
+  border:1.8px solid #E4BE53;
+  color:#F9F6EC;
+  box-shadow:0 16px 40px rgba(45,40,110,0.34), 0 0 24px rgba(212,167,44,0.26);
+}
+.holo-tier-imperial {
+  background:linear-gradient(140deg, #09090D 0%, #17141E 44%, #2B2108 100%);
+  border:2px solid #F3D574;
+  color:#FFFDF5;
+  box-shadow:0 18px 46px rgba(10,10,16,0.48), 0 0 32px rgba(212,167,44,0.38);
+}
+.holo-top-row { position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:1.15rem; }
+.holo-eyebrow { font-size:0.74rem; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; opacity:0.86; }
+.holo-engine-pill { font-size:0.72rem; font-weight:700; letter-spacing:0.7px; padding:4px 11px; border-radius:999px; border:1px solid rgba(212,167,44,0.65); background:rgba(212,167,44,0.16); }
+.holo-hero { position:relative; z-index:2; text-align:center; padding:0.4rem 0 1.2rem 0; }
+.holo-core-wrap { position:relative; width:136px; height:136px; margin:0 auto 0.9rem auto; display:flex; align-items:center; justify-content:center; }
+.holo-ring-1 {
+  position:absolute; inset:0; border-radius:50%;
+  border:1.5px dashed rgba(212,167,44,0.75);
+  box-shadow:0 0 18px rgba(120,230,255,0.32), inset 0 0 18px rgba(212,167,44,0.22);
+  animation:holoSpinCW 14s linear infinite;
+}
+.holo-ring-2 {
+  position:absolute; inset:13px; border-radius:50%;
+  border:2px solid transparent;
+  border-top-color:#7CE8FF; border-right-color:#F4D46E; border-bottom-color:#D79EFF;
+  animation:holoSpinCCW 7.5s linear infinite;
+}
+@keyframes holoSpinCW { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+@keyframes holoSpinCCW { from { transform:rotate(360deg); } to { transform:rotate(0deg); } }
+.holo-crown-float {
+  position:relative; z-index:3;
+  filter:drop-shadow(0 0 12px rgba(244,212,110,0.75)) drop-shadow(0 0 22px rgba(124,232,255,0.45));
+  animation:holoFloat 3.4s ease-in-out infinite;
+}
+@keyframes holoFloat {
+  0%, 100% { transform:translateY(0px) scale(1); }
+  50% { transform:translateY(-6px) scale(1.04); }
+}
+.holo-tier-title {
+  font-size:1.65rem; font-weight:700; letter-spacing:-0.4px; margin:0.15rem 0 0.35rem 0;
+  background:linear-gradient(95deg, #D4A72C 0%, #6DD9FF 35%, #F6DC84 68%, #DF9DFF 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.holo-tier-standard .holo-tier-title {
+  background:linear-gradient(95deg, #9C720A 0%, #0D7FA8 42%, #B8860B 76%, #7B3FC9 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.holo-tier-sub { font-size:0.9rem; max-width:600px; margin:0 auto; opacity:0.86; line-height:1.5; }
+.holo-metrics-grid { position:relative; z-index:2; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; margin:1.1rem 0 1.25rem 0; }
+.holo-metric-card { border-radius:14px; padding:0.9rem 1rem; backdrop-filter:blur(8px); }
+.holo-tier-standard .holo-metric-card { background:rgba(255,255,255,0.78); border:1px solid rgba(212,167,44,0.42); }
+.holo-tier-royal .holo-metric-card, .holo-tier-imperial .holo-metric-card { background:rgba(255,255,255,0.07); border:1px solid rgba(243,213,116,0.3); }
+.holo-metric-label { font-size:0.75rem; font-weight:600; text-transform:uppercase; letter-spacing:0.6px; opacity:0.78; margin-bottom:4px; }
+.holo-metric-val { font-size:1.2rem; font-weight:700; margin-bottom:8px; }
+.holo-bar-track { height:6px; border-radius:999px; background:rgba(150,150,150,0.24); overflow:hidden; }
+.holo-bar-fill { height:100%; border-radius:999px; background:linear-gradient(90deg, #D4A72C 0%, #7AE8FF 55%, #F6DC84 100%); }
+.holo-section-hd { position:relative; z-index:2; font-size:0.82rem; font-weight:700; text-transform:uppercase; letter-spacing:0.9px; opacity:0.84; margin:0.2rem 0 0.7rem 0; }
+.holo-features-grid { position:relative; z-index:2; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
+.holo-feat-item { border-radius:13px; padding:0.78rem 0.95rem; display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+.holo-tier-standard .holo-feat-item { background:rgba(255,255,255,0.72); border:1px solid rgba(212,167,44,0.34); }
+.holo-tier-royal .holo-feat-item, .holo-tier-imperial .holo-feat-item { background:rgba(255,255,255,0.06); border:1px solid rgba(243,213,116,0.24); }
+.holo-feat-name { font-size:0.88rem; font-weight:700; margin-bottom:2px; }
+.holo-feat-desc { font-size:0.78rem; opacity:0.78; line-height:1.4; }
+.holo-badge-on { flex-shrink:0; font-size:0.68rem; font-weight:700; padding:3px 9px; border-radius:999px; background:linear-gradient(135deg, #F3D574 0%, #D4A72C 100%); color:#111111; }
+.holo-badge-ready { flex-shrink:0; font-size:0.68rem; font-weight:700; padding:3px 9px; border-radius:999px; background:rgba(124,232,255,0.22); border:1px solid rgba(124,232,255,0.6); }
+.holo-badge-locked { flex-shrink:0; font-size:0.68rem; font-weight:700; padding:3px 9px; border-radius:999px; background:rgba(160,160,160,0.22); border:1px solid rgba(160,160,160,0.45); opacity:0.8; }
+@media (max-width: 720px) {
+  .holo-metrics-grid, .holo-features-grid { grid-template-columns:1fr; }
+}
+iframe[height="0"] { display:block; height:0 !important; width:0 !important; border:0 !important; }
+</style>
+""".replace("__NEW_CHAT_ICON_URI__", NEW_CHAT_ICON_URI).replace("__CROWN_ICON_URI__", CROWN_ICON_URI)
+
+render_html(CUSTOM_CSS)
+
+# ==========================================
+# 4. CREDENTIALS & CLOUDFLARE AI HELPERS
+# ==========================================
+def _read_config_value(key: str) -> str:
+    if os.environ.get(key, "").strip():
+        return os.environ[key].strip()
+    try:
+        if key in st.secrets and str(st.secrets[key]).strip():
+            return str(st.secrets[key]).strip()
+    except Exception:
+        pass
+    if os.path.exists(".env"):
+        try:
+            with open(".env", "r", encoding="utf-8") as f:
+                for line in f:
+                    if line.strip().startswith(f"{key}="):
+                        return line.split("=", 1)[1].strip().strip('"').strip("'")
+        except Exception:
+            pass
+    return ""
+
+MODE_INSTRUCTIONS = {
+    "Standard": (
+        "You are Crown (Standard tier), a refined, helpful, and accurate AI assistant. "
+        "Respond clearly and concisely in the same language the user uses (defaulting to {pref_lang} if unclear)."
+    ),
+    "Royal": (
+        "You are Crown in ROYAL mode (Full-Featured Comprehensive Intelligence). "
+        "Deliver a crisp executive takeaway first, followed by a thorough, multi-angle structured breakdown "
+        "with practical examples and 2–3 insightful follow-up questions to deepen the outcome. "
+        "Respond in the same language the user uses (defaulting to {pref_lang} if unclear)."
+    ),
+    "Imperial": (
+        "You are Crown in IMPERIAL mode (Flagship Executive-Tier Intelligence). "
+        "Provide an authoritative, strategic-grade response: begin with a sharp executive verdict, "
+        "then dissect root causes, trade-offs, edge cases, and a concrete step-by-step execution blueprint. "
+        "Anticipate unstated risks proactively and conclude with high-leverage strategic next steps. "
+        "Respond in the same language the user uses (defaulting to {pref_lang} if unclear)."
+    ),
+}
+
+def generate_cloudflare_image(token: str, account_id: str, prompt: str):
+    headers = {"Authorization": f"Bearer {token}"}
+    flux_url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/black-forest-labs/flux-1-schnell"
+    try:
+        res = requests.post(flux_url, headers=headers, json={"prompt": str(prompt), "steps": 4}, timeout=60)
+        res.encoding = "utf-8"
+        if res.status_code == 200:
+            if str(res.headers.get("content-type", "")).lower().startswith("image/"):
+                return res.content, None
+            b64 = res.json().get("result", {}).get("image")
+            if b64:
+                return base64.b64decode(str(b64)), None
+    except Exception:
+        pass
+    sdxl_url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/stabilityai/stable-diffusion-xl-base-1.0"
+    res2 = requests.post(sdxl_url, headers=headers, json={"prompt": str(prompt)}, timeout=60)
+    res2.encoding = "utf-8"
+    if res2.status_code == 200 and str(res2.headers.get("content-type", "")).lower().startswith("image/"):
+        return res2.content, None
+    return None, f"Cloudflare trả về mã lỗi {res2.status_code}: {res2.text[:250]}"
+
+def stream_cloudflare_response(token, account_id, chat_messages, uploaded_file, active_plan, use_search, deep_research, ui_lang):
+    pref_lang = "Vietnamese" if ui_lang == "Việt" else "English"
+    sys_prompt = MODE_INSTRUCTIONS.get(active_plan, MODE_INSTRUCTIONS["Standard"]).format(pref_lang=pref_lang)
+    if deep_research:
+        if active_plan == "Imperial":
+            sys_prompt += "\n\n[IMPERIAL DEEP RESEARCH ENABLED]: Produce an exhaustive, multi-perspective strategic research dossier with clear sections, comparative analysis, and risk assessment."
+        else:
+            sys_prompt += "\n\n[DEEP RESEARCH MODE ENABLED]: Provide an exhaustive, multi-perspective research report with structured headings."
+    elif use_search:
+        sys_prompt += "\n\n[FACTUAL SYNTHESIS]: Prioritize accurate, structured, up-to-date reasoning."
+
+    window_size = PLAN_LIMITS.get(active_plan, PLAN_LIMITS["Standard"])["history_window"]
+    api_messages, model_name = [{"role": "system", "content": str(sys_prompt)}], "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+    recent_messages = chat_messages[-window_size:]
+    for idx, msg in enumerate(recent_messages):
+        role = "user" if msg["role"] == "user" else "assistant"
+        content_text = str(msg.get("content", ""))
+        if idx == len(recent_messages) - 1 and role == "user" and uploaded_file is not None:
+            fb = uploaded_file.getvalue()
+            mime = uploaded_file.type or "application/octet-stream"
+            if mime.startswith("image/"):
+                model_name = "@cf/meta/llama-3.2-11b-vision-instruct"
+                b64_img = base64.b64encode(fb).decode("ascii")
+                api_messages.append({
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": content_text},
+                        {"type": "image_url", "image_url": {"url": f"data:{mime};base64,{b64_img}"}},
+                    ],
+                })
+                continue
+            decoded_file = fb.decode("utf-8", errors="ignore")[:18000]
+            content_text += f"\n\n[Attached File: {uploaded_file.name}]\n```\n{decoded_file}\n```"
+        api_messages.append({"role": role, "content": content_text})
+
+    url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1/chat/completions"
+    payload = {
+        "model": model_name,
+        "messages": api_messages,
+        "max_tokens": 4096,
+        "temperature": 0.65 if active_plan == "Imperial" else 0.7,
+        "stream": True,
+    }
+    with requests.post(url, headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"}, json=payload, stream=True, timeout=120) as resp:
+        resp.encoding = "utf-8"
+        if resp.status_code != 200:
+            raise RuntimeError(f"Cloudflare API ({resp.status_code}): {resp.text[:350]}")
+        full_text = ""
+        finish_reason = None
+        for raw_line in resp.iter_lines(decode_unicode=False):
+            if not raw_line:
+                continue
+            line = raw_line.decode("utf-8", errors="replace").strip()
+            if not line.startswith("data:"):
+                continue
+            data_str = line[5:].strip()
+            if data_str == "[DONE]":
+                break
+            try:
+                obj = json.loads(data_str)
+                if not isinstance(obj, dict):
+                    continue
+                choices = obj.get("choices", [])
+                if choices:
+                    if choices[0].get("finish_reason"):
+                        finish_reason = choices[0]["finish_reason"]
+                    delta = (choices[0].get("delta") or {}).get("content")
+                    if delta is not None and delta != "":
+                        full_text += str(delta)
+                        yield full_text
