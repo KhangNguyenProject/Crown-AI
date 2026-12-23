@@ -103,6 +103,15 @@ def safe_columns(spec, **kwargs):
         return st.columns(spec, **kwargs)
 
 
+def safe_container(key=None):
+    if key:
+        try:
+            return st.container(key=key)
+        except TypeError:
+            return st.container()
+    return st.container()
+
+
 def safe_st_image(img_data):
     try:
         st.image(img_data, use_container_width=True)
@@ -688,13 +697,20 @@ render_html(CUSTOM_CSS)
 if is_hologram_view:
     HOLO_FULLSCREEN_CSS = r"""
     <style>
-    html, body, #root, .stApp,
+    html, body {
+      background-color:#030812 !important;
+      overflow:hidden !important;
+      margin:0 !important;
+      padding:0 !important;
+      width:100vw !important;
+      height:100vh !important;
+    }
+    #root, .stApp,
     [data-testid="stApp"],
     [data-testid="stAppViewContainer"],
     [data-testid="stMain"],
     section.main {
       background-color:#030812 !important;
-      overflow:hidden !important;
       margin:0 !important;
       padding:0 !important;
       left:0 !important;
@@ -736,8 +752,10 @@ if is_hologram_view:
       contain:none !important;
     }
 
-    /* Dead-Center Full-Viewport Hologram Iframe */
-    div[data-testid="stVerticalBlock"]:has(span.crown-holo-stage-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-holo-stage-anchor)) iframe,
+    /* Guaranteed Full-Viewport 3D Hologram Iframe */
+    [data-testid="stCustomComponentV1"] iframe:not([height="0"]),
+    [data-testid="stIFrame"] iframe:not([height="0"]),
+    iframe[title="st.iframe"]:not([height="0"]),
     iframe[height="800"] {
       position:fixed !important;
       inset:0 !important;
@@ -757,10 +775,17 @@ if is_hologram_view:
       transform:none !important;
       z-index:10 !important;
       display:block !important;
+      opacity:1 !important;
+      visibility:visible !important;
     }
 
-    /* Offscreen Hidden Action Bridge for Interactive Hologram Feature Nodes */
-    div[data-testid="stVerticalBlock"]:has(span.crown-holo-actions-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-holo-actions-anchor)) {
+    /* Surgically Hide ONLY the 6 Feature Action Bridge Buttons (Never Parent Blocks) */
+    .st-key-holo_act_img_btn,
+    .st-key-holo_act_dr_btn,
+    .st-key-holo_act_search_btn,
+    .st-key-holo_act_upgrade_btn,
+    .st-key-holo_act_lang_btn,
+    .st-key-holo_act_newchat_btn {
       position:fixed !important;
       left:-9999px !important;
       top:-9999px !important;
@@ -771,11 +796,12 @@ if is_hologram_view:
       pointer-events:none !important;
     }
 
-    /* Floating Glass Top Bar Centered Over Hologram (INNERMOST CONTAINER ONLY) */
+    /* Floating Glass Top HUD Bar Centered Over Hologram */
     @keyframes holoHudDropIn {
-      from { opacity:0; transform:translate3d(-50%, -26px, 0); }
+      from { opacity:0; transform:translate3d(-50%, -24px, 0); }
       to { opacity:1; transform:translate3d(-50%, 0, 0); }
     }
+    .st-key-crown_holo_hud_wrap,
     div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar):not(:has(div[data-testid="stVerticalBlock"] span.crown-holo-hud-bar)) {
       position:fixed !important;
       top:14px !important;
@@ -785,15 +811,16 @@ if is_hologram_view:
       margin:0 !important;
       z-index:500 !important;
       width:min(92vw, 620px) !important;
-      background:rgba(8, 14, 28, 0.76) !important;
+      background:rgba(8, 14, 28, 0.78) !important;
       backdrop-filter:blur(14px) !important;
       -webkit-backdrop-filter:blur(14px) !important;
       border:1px solid rgba(244, 212, 110, 0.5) !important;
       border-radius:999px !important;
       padding:6px 12px !important;
       box-shadow:0 8px 30px rgba(0, 0, 0, 0.45), 0 0 18px rgba(116, 224, 255, 0.16) !important;
-      animation:holoHudDropIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both !important;
+      animation:holoHudDropIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both !important;
     }
+    .st-key-crown_holo_hud_wrap div.stButton > button,
     div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar):not(:has(div[data-testid="stVerticalBlock"] span.crown-holo-hud-bar)) div.stButton > button {
       border-radius:999px !important;
       min-height:36px !important;
@@ -801,19 +828,22 @@ if is_hologram_view:
       font-size:0.82rem !important;
       font-weight:700 !important;
     }
+    .st-key-crown_holo_hud_wrap div.stButton > button[kind="secondary"],
     div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar):not(:has(div[data-testid="stVerticalBlock"] span.crown-holo-hud-bar)) div.stButton > button[kind="secondary"] {
       background:rgba(16, 26, 48, 0.78) !important;
       color:#EAF6FF !important;
       border:1px solid rgba(132, 232, 255, 0.45) !important;
       box-shadow:none !important;
     }
+    .st-key-crown_holo_hud_wrap div.stButton > button[kind="secondary"]:hover,
     div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar):not(:has(div[data-testid="stVerticalBlock"] span.crown-holo-hud-bar)) div.stButton > button[kind="secondary"]:hover {
       background:rgba(212, 167, 44, 0.28) !important;
       border-color:#FFE082 !important;
       color:#FFFFFF !important;
     }
 
-    /* Floating Upgrade Modal Over Fullscreen Hologram (INNERMOST CONTAINER ONLY) */
+    /* Floating Upgrade Modal Over Fullscreen Hologram */
+    .st-key-crown_mode_panel_wrap,
     div[data-testid="stVerticalBlock"]:has(span.crown-mode-dropdown-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-mode-dropdown-anchor)) {
       position:fixed !important;
       top:76px !important;
@@ -846,6 +876,10 @@ HOLOGRAM_3D_TEMPLATE = r"""
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     background: #030812;
   }
+  @keyframes holoStageReveal {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
   #holo-root {
     position: fixed;
     inset: 0;
@@ -854,23 +888,21 @@ HOLOGRAM_3D_TEMPLATE = r"""
     overflow: hidden;
     cursor: grab;
     touch-action: none;
-    opacity: 0;
-    transform: scale(0.94);
-    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), filter 0.55s ease;
-  }
-  #holo-root.holo-instant {
-    transition: none !important;
-  }
-  #holo-root.holo-ready {
     opacity: 1;
     transform: scale(1);
-    filter: blur(0px);
+    animation: holoStageReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  #holo-root.holo-instant {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: scale(1) !important;
   }
   #holo-root.holo-exiting {
+    animation: none !important;
     opacity: 0 !important;
     transform: scale(0.84) !important;
     filter: blur(5px) !important;
-    transition: opacity 0.52s cubic-bezier(0.4, 0, 0.2, 1), transform 0.56s cubic-bezier(0.4, 0, 0.2, 1), filter 0.5s ease !important;
+    transition: opacity 0.48s cubic-bezier(0.4, 0, 0.2, 1), transform 0.52s cubic-bezier(0.4, 0, 0.2, 1), filter 0.48s ease !important;
   }
   #holo-root:active { cursor: grabbing; }
 
@@ -926,7 +958,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
     gap: 8px;
     padding: 7px 13px 7px 10px;
     border-radius: 999px;
-    background: rgba(10, 18, 34, 0.74);
+    background: rgba(10, 18, 34, 0.76);
     border: 1.2px solid rgba(128, 232, 255, 0.58);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
@@ -937,18 +969,18 @@ HOLOGRAM_3D_TEMPLATE = r"""
     will-change: transform, opacity;
   }
   .holo-node.feature-node {
-    background: rgba(16, 22, 42, 0.82);
-    border-width: 1.4px;
+    background: rgba(16, 24, 46, 0.84);
+    border-width: 1.45px;
     padding: 8px 15px 8px 11px;
   }
   .holo-node:hover, .holo-node.selected {
     border-color: #FFE082;
     box-shadow: 0 0 26px rgba(255, 218, 102, 0.65), inset 0 0 14px rgba(255, 224, 130, 0.22);
   }
-  .holo-node.state-on { border-color: rgba(246, 212, 104, 0.88); }
-  .holo-node.state-ready { border-color: rgba(114, 230, 255, 0.78); }
-  .holo-node.state-off { border-color: rgba(148, 163, 184, 0.55); background: rgba(14, 18, 30, 0.7); }
-  .holo-node.state-locked { border-color: rgba(175, 184, 200, 0.48); background: rgba(16, 18, 26, 0.68); }
+  .holo-node.state-on { border-color: rgba(246, 212, 104, 0.9); }
+  .holo-node.state-ready { border-color: rgba(114, 230, 255, 0.8); }
+  .holo-node.state-off { border-color: rgba(148, 163, 184, 0.55); background: rgba(14, 18, 30, 0.72); }
+  .holo-node.state-locked { border-color: rgba(175, 184, 200, 0.48); background: rgba(16, 18, 26, 0.7); }
 
   .node-orb { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
   .state-on .node-orb { background: #FFD86B; box-shadow: 0 0 10px #FFD86B, 0 0 16px #FFAE00; }
@@ -981,15 +1013,15 @@ HOLOGRAM_3D_TEMPLATE = r"""
   .hud-pill {
     font-size: 11px; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase;
     padding: 5px 12px; border-radius: 999px;
-    color: #FFF7DC; background: rgba(8, 12, 22, 0.64);
+    color: #FFF7DC; background: rgba(8, 12, 22, 0.66);
     border: 1px solid rgba(244, 212, 110, 0.55);
     backdrop-filter: blur(8px);
     display: inline-flex; align-items: center; gap: 6px;
   }
   .hud-pill.mode-features {
-    border-color: rgba(114, 234, 255, 0.85);
+    border-color: rgba(114, 234, 255, 0.88);
     color: #C7F8FF;
-    box-shadow: 0 0 14px rgba(114, 234, 255, 0.28);
+    box-shadow: 0 0 14px rgba(114, 234, 255, 0.3);
   }
   .live-dot {
     width: 7px; height: 7px; border-radius: 50%; background: #42F5A4;
@@ -1002,26 +1034,26 @@ HOLOGRAM_3D_TEMPLATE = r"""
     display: flex; gap: 7px; flex-wrap: wrap; justify-content: flex-end;
   }
   .hud-btn {
-    cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 700;
-    padding: 6px 12px; border-radius: 999px;
-    color: #FFF8E1; background: rgba(12, 18, 32, 0.74);
-    border: 1px solid rgba(132, 232, 255, 0.52);
+    cursor: pointer; font-family: inherit; font-size: 11.5px; font-weight: 700;
+    padding: 6px 13px; border-radius: 999px;
+    color: #FFF8E1; background: rgba(12, 18, 32, 0.78);
+    border: 1px solid rgba(132, 232, 255, 0.54);
     backdrop-filter: blur(8px);
     transition: all 0.2s ease;
   }
   .hud-btn:hover { border-color: #FFE082; background: rgba(212, 167, 44, 0.28); }
   .hud-btn.btn-features-active {
-    background: linear-gradient(125deg, rgba(246, 212, 104, 0.92) 0%, rgba(122, 234, 255, 0.88) 100%);
+    background: linear-gradient(125deg, rgba(246, 212, 104, 0.94) 0%, rgba(122, 234, 255, 0.9) 100%);
     border-color: #FFF3B0;
     color: #0B1120;
-    box-shadow: 0 0 18px rgba(122, 234, 255, 0.52), 0 0 12px rgba(246, 212, 104, 0.45);
+    box-shadow: 0 0 18px rgba(122, 234, 255, 0.55), 0 0 12px rgba(246, 212, 104, 0.45);
   }
 
   .hud-bottom-left {
     position: absolute; bottom: 18px; left: 20px; z-index: 30; pointer-events: none;
-    font-size: 11.5px; color: rgba(226, 242, 255, 0.82);
-    background: rgba(8, 12, 22, 0.6);
-    border: 1px solid rgba(130, 225, 255, 0.32);
+    font-size: 11.5px; color: rgba(226, 242, 255, 0.84);
+    background: rgba(8, 12, 22, 0.62);
+    border: 1px solid rgba(130, 225, 255, 0.34);
     padding: 6px 14px; border-radius: 999px; backdrop-filter: blur(6px);
   }
 
@@ -1103,12 +1135,16 @@ HOLOGRAM_3D_TEMPLATE = r"""
     }
   } catch (e) {}
 
+  if (persisted) {
+    root.classList.add('holo-instant');
+  }
+
   let orbitMode = (persisted && persisted.orbitMode === 'features') ? 'features' : 'status';
-  let camYaw = persisted ? persisted.camYaw : -0.35;
+  let camYaw = persisted ? persisted.camYaw : -0.32;
   let camPitch = persisted ? persisted.camPitch : -0.22;
   let velYaw = persisted ? 0 : 0.022;
   let velPitch = 0;
-  let camDist = persisted ? persisted.targetDist : 800;
+  let camDist = persisted ? persisted.targetDist : 760;
   let targetDist = persisted ? persisted.targetDist : 560;
   let paused = persisted ? !!persisted.paused : false;
   let selectedId = persisted ? persisted.selectedId : null;
@@ -1131,6 +1167,28 @@ HOLOGRAM_3D_TEMPLATE = r"""
     } catch (e) {}
   }
   saveState();
+
+  // Safely hide ONLY the 6 hidden action bridge buttons in parent DOM (fallback for older Streamlit)
+  function hideBridgeButtons() {
+    try {
+      if (!pDoc) return;
+      const btns = pDoc.querySelectorAll('button');
+      for (let i = 0; i < btns.length; i++) {
+        const txt = (btns[i].innerText || btns[i].textContent || '').trim();
+        if (txt.startsWith('__HOLO_ACT_')) {
+          const wrap = btns[i].closest('[data-testid="stElementContainer"], .stButton') || btns[i];
+          wrap.style.setProperty('position', 'fixed', 'important');
+          wrap.style.setProperty('left', '-9999px', 'important');
+          wrap.style.setProperty('top', '-9999px', 'important');
+          wrap.style.setProperty('width', '1px', 'important');
+          wrap.style.setProperty('height', '1px', 'important');
+          wrap.style.setProperty('opacity', '0', 'important');
+          wrap.style.setProperty('overflow', 'hidden', 'important');
+          wrap.style.setProperty('pointer-events', 'none', 'important');
+        }
+      }
+    } catch (e) {}
+  }
 
   function pinIframeToViewport() {
     try {
@@ -1165,14 +1223,9 @@ HOLOGRAM_3D_TEMPLATE = r"""
       fe.style.setProperty('border', '0px', 'important');
       fe.style.setProperty('transform', 'none', 'important');
       fe.style.setProperty('z-index', '10', 'important');
-
-      const rect = fe.getBoundingClientRect();
-      if (Math.abs(rect.left) > 1) {
-        fe.style.setProperty('left', (-rect.left) + 'px', 'important');
-      }
-      if (Math.abs(rect.top) > 1) {
-        fe.style.setProperty('top', (-rect.top) + 'px', 'important');
-      }
+      fe.style.setProperty('display', 'block', 'important');
+      fe.style.setProperty('opacity', '1', 'important');
+      fe.style.setProperty('visibility', 'visible', 'important');
     } catch (e) {}
   }
 
@@ -1192,22 +1245,12 @@ HOLOGRAM_3D_TEMPLATE = r"""
           curtain.classList.add('fade-out');
           setTimeout(function() {
             if (curtain.parentNode) curtain.parentNode.removeChild(curtain);
-          }, 720);
+          }, 680);
         }
       }
     } catch (e) {}
-    if (persisted) {
-      root.classList.add('holo-instant');
-      root.classList.add('holo-ready');
-      requestAnimationFrame(function() {
-        requestAnimationFrame(function() { root.classList.remove('holo-instant'); });
-      });
-    } else {
-      root.classList.add('holo-ready');
-    }
   }
 
-  // Smooth Exit Hologram -> Chat Transition Controller
   function findParentButtonByText(marker) {
     if (!pDoc) return null;
     const allBtns = pDoc.querySelectorAll('button');
@@ -1218,8 +1261,10 @@ HOLOGRAM_3D_TEMPLATE = r"""
     return null;
   }
 
+  // Smooth Exit Hologram -> Chat Transition
   function runExitTransition(triggerBtnOrMarker) {
-    if (!pWin || !pDoc || pWin.__crownExitRunning) return;
+    if (!pWin || !pDoc) return;
+    if (pWin.__crownExitRunning) return;
     pWin.__crownExitRunning = true;
     exitingAnim = true;
 
@@ -1231,101 +1276,86 @@ HOLOGRAM_3D_TEMPLATE = r"""
       }
     } catch (e) {}
 
-    // Inject exit curtain CSS into parent document
-    let exitStyle = pDoc.getElementById('crown-exit-transition-css');
-    if (!exitStyle) {
-      exitStyle = pDoc.createElement('style');
-      exitStyle.id = 'crown-exit-transition-css';
-      pDoc.head.appendChild(exitStyle);
-    }
-    exitStyle.textContent = `
-      #crown-holo-exit-curtain {
-        position: fixed !important;
-        inset: 0 !important;
-        top: 0 !important;
-        left: 0 !important;
-        width: 100vw !important;
-        height: 100vh !important;
-        z-index: 9999992 !important;
-        pointer-events: all !important;
-        background: radial-gradient(circle at 50% 48%, #FFFDF6 0%, #FFFFFF 65%, #FAF5E4 100%) !important;
-        opacity: 0;
-        transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1) !important;
-      }
-      #crown-holo-exit-curtain.light-on {
-        opacity: 1 !important;
-      }
-      #crown-holo-exit-curtain.fade-out {
-        opacity: 0 !important;
-        pointer-events: none !important;
-        transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1) !important;
-      }
-    `;
-
-    // Step 1: Collapse Hologram + slide floating glass HUD bar upward
-    root.classList.add('holo-exiting');
     try {
-      const hudAnchor = pDoc.querySelector('span.crown-holo-hud-bar');
-      const hudBar = hudAnchor ? hudAnchor.closest('div[data-testid="stVerticalBlock"]') : null;
+      let exitStyle = pDoc.getElementById('crown-exit-transition-css');
+      if (!exitStyle) {
+        exitStyle = pDoc.createElement('style');
+        exitStyle.id = 'crown-exit-transition-css';
+        pDoc.head.appendChild(exitStyle);
+      }
+      exitStyle.textContent =
+        '#crown-holo-exit-curtain {' +
+          'position:fixed !important; inset:0 !important; top:0 !important; left:0 !important;' +
+          'width:100vw !important; height:100vh !important; z-index:9999992 !important;' +
+          'pointer-events:all !important;' +
+          'background:radial-gradient(circle at 50% 48%, #FFFDF6 0%, #FFFFFF 65%, #FAF5E4 100%) !important;' +
+          'opacity:0; transition:opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;' +
+        '}' +
+        '#crown-holo-exit-curtain.light-on { opacity:1 !important; }' +
+        '#crown-holo-exit-curtain.fade-out { opacity:0 !important; pointer-events:none !important; transition:opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important; }';
+
+      root.classList.add('holo-exiting');
+
+      const hudBar =
+        pDoc.querySelector('.st-key-crown_holo_hud_wrap') ||
+        (pDoc.querySelector('span.crown-holo-hud-bar') ? pDoc.querySelector('span.crown-holo-hud-bar').closest('div[data-testid="stVerticalBlock"]') : null);
       if (hudBar && typeof hudBar.animate === 'function') {
         hudBar.animate(
           [
             { transform: 'translate3d(-50%, 0, 0)', opacity: 1 },
             { transform: 'translate3d(-50%, -86px, 0)', opacity: 0 }
           ],
-          { duration: 420, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
+          { duration: 400, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
         );
       }
-      const modalAnchor = pDoc.querySelector('span.crown-mode-dropdown-anchor');
-      const modalBox = modalAnchor ? modalAnchor.closest('div[data-testid="stVerticalBlock"]') : null;
+      const modalBox =
+        pDoc.querySelector('.st-key-crown_mode_panel_wrap') ||
+        (pDoc.querySelector('span.crown-mode-dropdown-anchor') ? pDoc.querySelector('span.crown-mode-dropdown-anchor').closest('div[data-testid="stVerticalBlock"]') : null);
       if (modalBox && typeof modalBox.animate === 'function') {
         modalBox.animate(
           [
             { transform: 'translate3d(-50%, 0, 0)', opacity: 1 },
             { transform: 'translate3d(-50%, -40px, 0)', opacity: 0 }
           ],
-          { duration: 360, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
+          { duration: 350, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
         );
       }
-    } catch (e) {}
 
-    // Step 2: Luminous white-gold veil rises smoothly
-    let curtain = pDoc.getElementById('crown-holo-exit-curtain');
-    if (!curtain) {
-      curtain = pDoc.createElement('div');
-      curtain.id = 'crown-holo-exit-curtain';
-      pDoc.body.appendChild(curtain);
-    }
-    setTimeout(function() {
-      curtain.classList.add('light-on');
-    }, 150);
-
-    // Step 3: Trigger Streamlit exit button behind the veil
-    setTimeout(function() {
-      pWin.__crownExitBypass = true;
-      let btn = null;
-      if (typeof triggerBtnOrMarker === 'string') {
-        btn = findParentButtonByText(triggerBtnOrMarker);
-      } else if (triggerBtnOrMarker && triggerBtnOrMarker.isConnected) {
-        btn = triggerBtnOrMarker;
-      } else {
-        btn = findParentButtonByText('← Chat');
+      let curtain = pDoc.getElementById('crown-holo-exit-curtain');
+      if (!curtain) {
+        curtain = pDoc.createElement('div');
+        curtain.id = 'crown-holo-exit-curtain';
+        pDoc.body.appendChild(curtain);
       }
-      if (btn) btn.click();
-    }, 600);
+      setTimeout(function() { curtain.classList.add('light-on'); }, 140);
 
-    // Safety cleanup if rerun stalls
-    setTimeout(function() {
+      setTimeout(function() {
+        pWin.__crownExitBypass = true;
+        let btn = null;
+        if (typeof triggerBtnOrMarker === 'string') {
+          btn = findParentButtonByText(triggerBtnOrMarker);
+        } else if (triggerBtnOrMarker && triggerBtnOrMarker.isConnected) {
+          btn = triggerBtnOrMarker;
+        } else {
+          btn = findParentButtonByText('← Chat');
+        }
+        if (btn) btn.click();
+      }, 560);
+
+      setTimeout(function() {
+        if (pWin) pWin.__crownExitRunning = false;
+        const c = pDoc ? pDoc.getElementById('crown-holo-exit-curtain') : null;
+        if (c) {
+          c.classList.add('fade-out');
+          setTimeout(function() { if (c.parentNode) c.parentNode.removeChild(c); }, 600);
+        }
+      }, 4500);
+    } catch (e) {
       if (pWin) pWin.__crownExitRunning = false;
-      const c = pDoc ? pDoc.getElementById('crown-holo-exit-curtain') : null;
-      if (c) {
-        c.classList.add('fade-out');
-        setTimeout(function() { if (c.parentNode) c.parentNode.removeChild(c); }, 620);
-      }
-    }, 4500);
+    }
   }
 
-  // Register parent capture listener for "← Chat" exit button
+  // Intercept "← Chat" click for smooth exit choreography
   try {
     if (pWin && pDoc) {
       if (pWin.__crownExitClickHandler) {
@@ -1350,7 +1380,9 @@ HOLOGRAM_3D_TEMPLATE = r"""
     }
   } catch (e) {}
 
+  hideBridgeButtons();
   pinIframeToViewport();
+  completeEnterTransition();
 
   const hudEngine = document.getElementById('hud-engine');
   const hudDot = document.getElementById('hud-dot');
@@ -1381,10 +1413,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
   const ctxBack = cvBack.getContext('2d');
   const ctxCrown = cvCrown.getContext('2d');
   const ctxFront = cvFront.getContext('2d');
-  if (!ctxBack || !ctxCrown || !ctxFront) {
-    completeEnterTransition();
-    return;
-  }
+  if (!ctxBack || !ctxCrown || !ctxFront) return;
 
   const nodesLayer = document.getElementById('nodes-layer');
   const inspector = document.getElementById('hud-inspector');
@@ -1442,9 +1471,10 @@ HOLOGRAM_3D_TEMPLATE = r"""
 
   function resize() {
     pinIframeToViewport();
+    hideBridgeButtons();
     const r = root.getBoundingClientRect();
-    W = Math.max(300, Math.round(r.width || window.innerWidth));
-    H = Math.max(320, Math.round(r.height || window.innerHeight));
+    W = Math.max(320, Math.round(r.width || window.innerWidth || 1200));
+    H = Math.max(320, Math.round(r.height || window.innerHeight || 800));
     [cvBack, cvCrown, cvFront].forEach(function(c) {
       c.width = Math.round(W * DPR);
       c.height = Math.round(H * DPR);
@@ -1454,10 +1484,10 @@ HOLOGRAM_3D_TEMPLATE = r"""
   }
   resize();
   requestAnimationFrame(resize);
-  setTimeout(resize, 150);
-  setTimeout(resize, 420);
+  setTimeout(resize, 160);
+  setTimeout(resize, 450);
   window.addEventListener('resize', resize);
-  try { window.parent.addEventListener('resize', resize); } catch (e) {}
+  try { if (pWin) pWin.addEventListener('resize', resize); } catch (e) {}
   if (typeof ResizeObserver !== 'undefined') {
     new ResizeObserver(resize).observe(root);
   }
@@ -1593,7 +1623,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
     };
   }
 
-  // True 3D Volumetric Crown Logo (Centered at 0,0,0 — No Text)
+  // True 3D Volumetric Crown Logo at Origin (0, 0, 0)
   const S = 1.32;
   function mapPt(x, y) { return [(x - 60) * S, (y - 54) * S]; }
 
@@ -1669,7 +1699,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
   let nodeEls = [];
   let nodeStates = [];
   let morphScale = 1;
-  let morphPhase = 'idle'; // 'idle' | 'shrinking' | 'expanding'
+  let morphPhase = 'idle';
   let pendingOrbitMode = null;
 
   function showInspector(n) {
@@ -1793,7 +1823,6 @@ HOLOGRAM_3D_TEMPLATE = r"""
     morphPhase = 'shrinking';
     selectedId = null;
     inspector.classList.remove('show');
-    // Subtle burst of spin momentum during node morph
     velYaw += (nextMode === 'features' ? 0.036 : -0.036);
   });
 
@@ -1820,316 +1849,312 @@ HOLOGRAM_3D_TEMPLATE = r"""
   }
 
   let tick = 0;
-  let revealed = false;
 
   function render() {
-    tick += 0.016;
-    introReveal = Math.min(1, introReveal + 0.024);
-    const easeIntro = 1 - Math.pow(1 - introReveal, 3);
+    try {
+      tick += 0.016;
+      introReveal = Math.min(1, introReveal + 0.028);
+      const easeIntro = 1 - Math.pow(1 - introReveal, 3);
 
-    // Handle smooth Status <-> Features orbit morph transition
-    if (morphPhase === 'shrinking') {
-      morphScale = Math.max(0.02, morphScale - 0.095);
-      if (morphScale <= 0.03) {
-        orbitMode = pendingOrbitMode || 'status';
-        pendingOrbitMode = null;
-        mountOrbitNodes(orbitMode);
-        saveState();
-        morphPhase = 'expanding';
+      if (morphPhase === 'shrinking') {
+        morphScale = Math.max(0.02, morphScale - 0.095);
+        if (morphScale <= 0.03) {
+          orbitMode = pendingOrbitMode || 'status';
+          pendingOrbitMode = null;
+          mountOrbitNodes(orbitMode);
+          saveState();
+          morphPhase = 'expanding';
+        }
+      } else if (morphPhase === 'expanding') {
+        morphScale = Math.min(1, morphScale + 0.085);
+        if (morphScale >= 0.995) {
+          morphScale = 1;
+          morphPhase = 'idle';
+        }
       }
-    } else if (morphPhase === 'expanding') {
-      morphScale = Math.min(1, morphScale + 0.085);
-      if (morphScale >= 0.995) {
-        morphScale = 1;
-        morphPhase = 'idle';
+
+      if (exitingAnim) {
+        exitScale = Math.max(0.08, exitScale - 0.045);
       }
-    }
 
-    if (exitingAnim) {
-      exitScale = Math.max(0.08, exitScale - 0.045);
-    }
+      const totalSpread = Math.max(0.05, easeIntro * exitScale);
+      const nodeSpread = totalSpread * (0.2 + 0.8 * morphScale);
+      camDist += (targetDist - camDist) * 0.085;
 
-    const totalSpread = easeIntro * exitScale;
-    const nodeSpread = totalSpread * (0.2 + 0.8 * morphScale);
-    camDist += (targetDist - camDist) * 0.085;
+      if (!isDragging) {
+        camYaw += velYaw;
+        camPitch = Math.max(-1.42, Math.min(1.42, camPitch + velPitch));
+        velYaw *= 0.94;
+        velPitch *= 0.93;
+        if (!paused) camYaw += 0.0024;
+      }
 
-    if (!isDragging) {
-      camYaw += velYaw;
-      camPitch = Math.max(-1.42, Math.min(1.42, camPitch + velPitch));
-      velYaw *= 0.94;
-      velPitch *= 0.93;
-      if (!paused) camYaw += 0.0024;
-    }
+      if (!paused) {
+        nodeStates.forEach(function(ns) {
+          ns.angle += ORBITS[ns.orbitIdx].speed;
+        });
+      }
 
-    if (!paused) {
-      nodeStates.forEach(function(ns) {
-        ns.angle += ORBITS[ns.orbitIdx].speed;
+      [ctxBack, ctxCrown, ctxFront].forEach(function(ctx) {
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        ctx.clearRect(0, 0, W, H);
       });
-    }
 
-    [ctxBack, ctxCrown, ctxFront].forEach(function(ctx) {
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      ctx.clearRect(0, 0, W, H);
-    });
+      const cx = W * 0.5;
+      const cy = H * 0.52;
 
-    const cx = W * 0.5;
-    const cy = H * 0.52;
+      // 1. Background Core Aura & Holographic Floor Rings
+      const auraR = Math.max(24, Math.min(W, H) * 0.48 * totalSpread);
+      const aura = ctxBack.createRadialGradient(cx, cy, 8, cx, cy, auraR);
+      aura.addColorStop(0, PAL.glowA);
+      aura.addColorStop(0.45, PAL.glowB);
+      aura.addColorStop(1, 'rgba(0,0,0,0)');
+      ctxBack.fillStyle = aura;
+      ctxBack.fillRect(0, 0, W, H);
 
-    // 1. Background Core Aura & Holographic Floor Rings
-    const aura = ctxBack.createRadialGradient(cx, cy, 14, cx, cy, Math.min(W, H) * 0.48 * totalSpread + 1);
-    aura.addColorStop(0, PAL.glowA);
-    aura.addColorStop(0.45, PAL.glowB);
-    aura.addColorStop(1, 'rgba(0,0,0,0)');
-    ctxBack.fillStyle = aura;
-    ctxBack.fillRect(0, 0, W, H);
-
-    ctxBack.save();
-    ctxBack.strokeStyle = PAL.orbit;
-    ctxBack.lineWidth = 1;
-    for (let r = 110; r <= 260; r += 75) {
-      ctxBack.beginPath();
-      let started = false;
-      for (let a = 0; a <= 64; a++) {
-        const ang = (a / 64) * Math.PI * 2;
-        const pr = project(toCamera({ x: Math.cos(ang) * r * totalSpread, y: 138, z: Math.sin(ang) * r * totalSpread }));
-        if (!pr) continue;
-        if (!started) { ctxBack.moveTo(pr.x, pr.y); started = true; }
-        else ctxBack.lineTo(pr.x, pr.y);
+      ctxBack.save();
+      ctxBack.strokeStyle = PAL.orbit;
+      ctxBack.lineWidth = 1;
+      for (let r = 110; r <= 260; r += 75) {
+        ctxBack.beginPath();
+        let started = false;
+        for (let a = 0; a <= 64; a++) {
+          const ang = (a / 64) * Math.PI * 2;
+          const pr = project(toCamera({ x: Math.cos(ang) * r * totalSpread, y: 138, z: Math.sin(ang) * r * totalSpread }));
+          if (!pr) continue;
+          if (!started) { ctxBack.moveTo(pr.x, pr.y); started = true; }
+          else ctxBack.lineTo(pr.x, pr.y);
+        }
+        ctxBack.globalAlpha = 0.24 * totalSpread;
+        ctxBack.stroke();
       }
-      ctxBack.globalAlpha = 0.24 * totalSpread;
-      ctxBack.stroke();
-    }
-    ctxBack.restore();
+      ctxBack.restore();
 
-    // 2. Compute Node Positions
-    nodeStates.forEach(function(ns) {
-      const wpt = orbitPoint(ORBITS[ns.orbitIdx], ns.angle);
-      ns.world = { x: wpt.x * nodeSpread, y: wpt.y * nodeSpread, z: wpt.z * nodeSpread };
-      ns.cam = toCamera(ns.world);
-      ns.proj = project(ns.cam);
-    });
+      // 2. Compute Node Positions
+      nodeStates.forEach(function(ns) {
+        const wpt = orbitPoint(ORBITS[ns.orbitIdx], ns.angle);
+        ns.world = { x: wpt.x * nodeSpread, y: wpt.y * nodeSpread, z: wpt.z * nodeSpread };
+        ns.cam = toCamera(ns.world);
+        ns.proj = project(ns.cam);
+      });
 
-    // 3. Draw Multi-Directional Atomic Orbits
-    const SEGMENTS = 72;
-    ORBITS.forEach(function(orb, oi) {
-      for (let i = 0; i < SEGMENTS; i++) {
-        const a0 = (i / SEGMENTS) * Math.PI * 2;
-        const a1 = ((i + 1) / SEGMENTS) * Math.PI * 2;
-        const wp0 = orbitPoint(orb, a0);
-        const wp1 = orbitPoint(orb, a1);
-        const c0 = toCamera({ x: wp0.x * totalSpread, y: wp0.y * totalSpread, z: wp0.z * totalSpread });
-        const c1 = toCamera({ x: wp1.x * totalSpread, y: wp1.y * totalSpread, z: wp1.z * totalSpread });
-        const p0 = project(c0);
-        const p1 = project(c1);
-        if (!p0 || !p1) continue;
-        const midZ = (c0.z + c1.z) * 0.5;
-        const tCtx = midZ > 0 ? ctxBack : ctxFront;
-        tCtx.beginPath();
-        tCtx.moveTo(p0.x, p0.y);
-        tCtx.lineTo(p1.x, p1.y);
-        tCtx.strokeStyle = midZ > 0 ? PAL.orbit : PAL.orbitFront;
-        tCtx.lineWidth = midZ > 0 ? 1.15 : 1.75;
-        tCtx.stroke();
+      // 3. Draw Multi-Directional Atomic Orbits
+      const SEGMENTS = 72;
+      ORBITS.forEach(function(orb, oi) {
+        for (let i = 0; i < SEGMENTS; i++) {
+          const a0 = (i / SEGMENTS) * Math.PI * 2;
+          const a1 = ((i + 1) / SEGMENTS) * Math.PI * 2;
+          const wp0 = orbitPoint(orb, a0);
+          const wp1 = orbitPoint(orb, a1);
+          const c0 = toCamera({ x: wp0.x * totalSpread, y: wp0.y * totalSpread, z: wp0.z * totalSpread });
+          const c1 = toCamera({ x: wp1.x * totalSpread, y: wp1.y * totalSpread, z: wp1.z * totalSpread });
+          const p0 = project(c0);
+          const p1 = project(c1);
+          if (!p0 || !p1) continue;
+          const midZ = (c0.z + c1.z) * 0.5;
+          const tCtx = midZ > 0 ? ctxBack : ctxFront;
+          tCtx.beginPath();
+          tCtx.moveTo(p0.x, p0.y);
+          tCtx.lineTo(p1.x, p1.y);
+          tCtx.strokeStyle = midZ > 0 ? PAL.orbit : PAL.orbitFront;
+          tCtx.lineWidth = midZ > 0 ? 1.15 : 1.75;
+          tCtx.stroke();
+        }
+
+        const photonAng = tick * (orb.speed * 130) + oi * 1.7;
+        const wp = orbitPoint(orb, photonAng);
+        const pc = toCamera({ x: wp.x * totalSpread, y: wp.y * totalSpread, z: wp.z * totalSpread });
+        const pp = project(pc);
+        if (pp) {
+          const tCtx = pc.z > 0 ? ctxBack : ctxFront;
+          tCtx.beginPath();
+          tCtx.arc(pp.x, pp.y, Math.max(2, 3.2 * pp.scale), 0, Math.PI * 2);
+          tCtx.fillStyle = '#FFFFFF';
+          tCtx.shadowColor = PAL.wire;
+          tCtx.shadowBlur = 12;
+          tCtx.fill();
+          tCtx.shadowBlur = 0;
+        }
+      });
+
+      // 4. Draw Inter-Node Atomic Links & Core Tethers
+      const centerProj = project(toCamera({ x: 0, y: 0, z: 0 }));
+      for (let i = 0; i < nodeStates.length; i++) {
+        const a = nodeStates[i];
+        if (!a.proj) continue;
+
+        if (centerProj) {
+          const midZ = a.cam.z * 0.5;
+          const tCtx = midZ > 0 ? ctxBack : ctxFront;
+          tCtx.save();
+          tCtx.globalAlpha = morphScale * exitScale;
+          tCtx.beginPath();
+          tCtx.moveTo(centerProj.x, centerProj.y);
+          tCtx.lineTo(a.proj.x, a.proj.y);
+          tCtx.strokeStyle = PAL.beam;
+          tCtx.lineWidth = (selectedId === a.data.id) ? 2.1 : 0.95;
+          tCtx.setLineDash([4, 6]);
+          tCtx.lineDashOffset = -tick * 24;
+          tCtx.stroke();
+          tCtx.restore();
+        }
+
+        const maxSteps = Math.min(2, Math.max(1, nodeStates.length - 1));
+        for (let step = 1; step <= maxSteps; step++) {
+          const b = nodeStates[(i + step) % nodeStates.length];
+          if (!b.proj) continue;
+          const midZ = (a.cam.z + b.cam.z) * 0.5;
+          const tCtx = midZ > 0 ? ctxBack : ctxFront;
+          tCtx.save();
+          tCtx.globalAlpha = morphScale * exitScale;
+          tCtx.beginPath();
+          tCtx.moveTo(a.proj.x, a.proj.y);
+          tCtx.lineTo(b.proj.x, b.proj.y);
+          tCtx.strokeStyle = PAL.bond;
+          tCtx.lineWidth = 1.05;
+          tCtx.stroke();
+
+          const u = (tick * 0.35 + i * 0.27 + step * 0.4) % 1;
+          const sx = a.proj.x + (b.proj.x - a.proj.x) * u;
+          const sy = a.proj.y + (b.proj.y - a.proj.y) * u;
+          tCtx.beginPath();
+          tCtx.arc(sx, sy, 2.0, 0, Math.PI * 2);
+          tCtx.fillStyle = PAL.wire;
+          tCtx.fill();
+          tCtx.restore();
+        }
       }
 
-      const photonAng = tick * (orb.speed * 130) + oi * 1.7;
-      const wp = orbitPoint(orb, photonAng);
-      const pc = toCamera({ x: wp.x * totalSpread, y: wp.y * totalSpread, z: wp.z * totalSpread });
-      const pp = project(pc);
-      if (pp) {
-        const tCtx = pc.z > 0 ? ctxBack : ctxFront;
+      // 5. Ambient 3D Particles
+      PARTICLES.forEach(function(pt) {
+        const cp = toCamera(pt);
+        const pr = project(cp);
+        if (!pr) return;
+        const tCtx = cp.z > 0 ? ctxBack : ctxFront;
+        const pulse = 0.45 + 0.55 * Math.sin(tick * 2.2 + pt.phase);
         tCtx.beginPath();
-        tCtx.arc(pp.x, pp.y, Math.max(2, 3.2 * pp.scale), 0, Math.PI * 2);
-        tCtx.fillStyle = '#FFFFFF';
-        tCtx.shadowColor = PAL.wire;
-        tCtx.shadowBlur = 12;
+        tCtx.arc(pr.x, pr.y, Math.max(0.8, pt.size * pr.scale), 0, Math.PI * 2);
+        tCtx.fillStyle = PAL.particle;
+        tCtx.globalAlpha = pulse * (cp.z > 0 ? 0.55 : 0.9) * totalSpread;
         tCtx.fill();
-        tCtx.shadowBlur = 0;
-      }
-    });
+        tCtx.globalAlpha = 1;
+      });
 
-    // 4. Draw Inter-Node Atomic Links & Core Tethers
-    const centerProj = project(toCamera({ x: 0, y: 0, z: 0 }));
-    for (let i = 0; i < nodeStates.length; i++) {
-      const a = nodeStates[i];
-      if (!a.proj) continue;
+      // 6. Volumetric 3D Crown Logo at Center (0, 0, 0)
+      const floatY = Math.sin(tick * 2.1) * 5.5;
+      const crownItems = [];
+
+      CROWN_FACES.forEach(function(face) {
+        const camVerts = face.verts.map(function(v) {
+          return toCamera({ x: v.x, y: v.y + floatY, z: v.z });
+        });
+        const projVerts = camVerts.map(project);
+        if (projVerts.some(function(v) { return !v; })) return;
+        let zSum = 0;
+        for (let k = 0; k < camVerts.length; k++) zSum += camVerts[k].z;
+        const avgZ = zSum / camVerts.length;
+
+        const v0 = camVerts[0];
+        const v1 = camVerts[1];
+        const v2 = camVerts[2];
+        const ax = v1.x - v0.x, ay = v1.y - v0.y, az = v1.z - v0.z;
+        const bx = v2.x - v0.x, by = v2.y - v0.y, bz = v2.z - v0.z;
+        let nx = ay * bz - az * by;
+        let ny = az * bx - ax * bz;
+        let nz = ax * by - ay * bx;
+        const nLen = Math.hypot(nx, ny, nz) || 1;
+        nx /= nLen; ny /= nLen; nz /= nLen;
+
+        const light = Math.abs(nx * -0.35 + ny * -0.45 + nz * -0.82);
+        crownItems.push({ type: 'face', z: avgZ, projVerts: projVerts, kind: face.kind, light: light });
+      });
+
+      CROWN_ORBS.forEach(function(orb) {
+        const cp = toCamera({ x: orb.x, y: orb.y + floatY, z: orb.z });
+        const pr = project(cp);
+        if (pr) crownItems.push({ type: 'orb', z: cp.z, pr: pr, r: orb.r * pr.scale });
+      });
+
+      crownItems.sort(function(a, b) { return b.z - a.z; });
 
       if (centerProj) {
-        const midZ = a.cam.z * 0.5;
-        const tCtx = midZ > 0 ? ctxBack : ctxFront;
-        tCtx.save();
-        tCtx.globalAlpha = morphScale * exitScale;
-        tCtx.beginPath();
-        tCtx.moveTo(centerProj.x, centerProj.y);
-        tCtx.lineTo(a.proj.x, a.proj.y);
-        tCtx.strokeStyle = PAL.beam;
-        tCtx.lineWidth = (selectedId === a.data.id) ? 2.1 : 0.95;
-        tCtx.setLineDash([4, 6]);
-        tCtx.lineDashOffset = -tick * 24;
-        tCtx.stroke();
-        tCtx.restore();
-      }
-
-      const maxSteps = Math.min(2, Math.max(1, nodeStates.length - 1));
-      for (let step = 1; step <= maxSteps; step++) {
-        const b = nodeStates[(i + step) % nodeStates.length];
-        if (!b.proj) continue;
-        const midZ = (a.cam.z + b.cam.z) * 0.5;
-        const tCtx = midZ > 0 ? ctxBack : ctxFront;
-        tCtx.save();
-        tCtx.globalAlpha = morphScale * exitScale;
-        tCtx.beginPath();
-        tCtx.moveTo(a.proj.x, a.proj.y);
-        tCtx.lineTo(b.proj.x, b.proj.y);
-        tCtx.strokeStyle = PAL.bond;
-        tCtx.lineWidth = 1.05;
-        tCtx.stroke();
-
-        const u = (tick * 0.35 + i * 0.27 + step * 0.4) % 1;
-        const sx = a.proj.x + (b.proj.x - a.proj.x) * u;
-        const sy = a.proj.y + (b.proj.y - a.proj.y) * u;
-        tCtx.beginPath();
-        tCtx.arc(sx, sy, 2.0, 0, Math.PI * 2);
-        tCtx.fillStyle = PAL.wire;
-        tCtx.fill();
-        tCtx.restore();
-      }
-    }
-
-    // 5. Ambient 3D Particles
-    PARTICLES.forEach(function(pt) {
-      const cp = toCamera(pt);
-      const pr = project(cp);
-      if (!pr) return;
-      const tCtx = cp.z > 0 ? ctxBack : ctxFront;
-      const pulse = 0.45 + 0.55 * Math.sin(tick * 2.2 + pt.phase);
-      tCtx.beginPath();
-      tCtx.arc(pr.x, pr.y, Math.max(0.8, pt.size * pr.scale), 0, Math.PI * 2);
-      tCtx.fillStyle = PAL.particle;
-      tCtx.globalAlpha = pulse * (cp.z > 0 ? 0.55 : 0.9) * totalSpread;
-      tCtx.fill();
-      tCtx.globalAlpha = 1;
-    });
-
-    // 6. Volumetric 3D Crown Logo at Center (0, 0, 0)
-    const floatY = Math.sin(tick * 2.1) * 5.5;
-    const crownItems = [];
-
-    CROWN_FACES.forEach(function(face) {
-      const camVerts = face.verts.map(function(v) {
-        return toCamera({ x: v.x, y: v.y + floatY, z: v.z });
-      });
-      const projVerts = camVerts.map(project);
-      if (projVerts.some(function(v) { return !v; })) return;
-      let zSum = 0;
-      for (let k = 0; k < camVerts.length; k++) zSum += camVerts[k].z;
-      const avgZ = zSum / camVerts.length;
-
-      const v0 = camVerts[0];
-      const v1 = camVerts[1];
-      const v2 = camVerts[2];
-      const ax = v1.x - v0.x, ay = v1.y - v0.y, az = v1.z - v0.z;
-      const bx = v2.x - v0.x, by = v2.y - v0.y, bz = v2.z - v0.z;
-      let nx = ay * bz - az * by;
-      let ny = az * bx - ax * bz;
-      let nz = ax * by - ay * bx;
-      const nLen = Math.hypot(nx, ny, nz) || 1;
-      nx /= nLen; ny /= nLen; nz /= nLen;
-
-      const light = Math.abs(nx * -0.35 + ny * -0.45 + nz * -0.82);
-      crownItems.push({ type: 'face', z: avgZ, projVerts: projVerts, kind: face.kind, light: light });
-    });
-
-    CROWN_ORBS.forEach(function(orb) {
-      const cp = toCamera({ x: orb.x, y: orb.y + floatY, z: orb.z });
-      const pr = project(cp);
-      if (pr) crownItems.push({ type: 'orb', z: cp.z, pr: pr, r: orb.r * pr.scale });
-    });
-
-    crownItems.sort(function(a, b) { return b.z - a.z; });
-
-    if (centerProj) {
-      const haloR = (96 + (1 - morphScale) * 42) * centerProj.scale;
-      const hy = centerProj.y + floatY * centerProj.scale;
-      const gHalo = ctxCrown.createRadialGradient(centerProj.x, hy, 8, centerProj.x, hy, haloR);
-      gHalo.addColorStop(0, PAL.glowA);
-      gHalo.addColorStop(0.55, PAL.glowB);
-      gHalo.addColorStop(1, 'rgba(0,0,0,0)');
-      ctxCrown.fillStyle = gHalo;
-      ctxCrown.beginPath();
-      ctxCrown.arc(centerProj.x, hy, haloR, 0, Math.PI * 2);
-      ctxCrown.fill();
-    }
-
-    crownItems.forEach(function(item) {
-      if (item.type === 'face') {
+        const haloR = Math.max(20, (96 + (1 - morphScale) * 42) * centerProj.scale);
+        const hy = centerProj.y + floatY * centerProj.scale;
+        const gHalo = ctxCrown.createRadialGradient(centerProj.x, hy, 6, centerProj.x, hy, haloR);
+        gHalo.addColorStop(0, PAL.glowA);
+        gHalo.addColorStop(0.55, PAL.glowB);
+        gHalo.addColorStop(1, 'rgba(0,0,0,0)');
+        ctxCrown.fillStyle = gHalo;
         ctxCrown.beginPath();
-        item.projVerts.forEach(function(p, idx) {
-          if (idx === 0) ctxCrown.moveTo(p.x, p.y);
-          else ctxCrown.lineTo(p.x, p.y);
-        });
-        ctxCrown.closePath();
-
-        if (item.kind === 'gem') {
-          ctxCrown.fillStyle = PAL.gem;
-          ctxCrown.globalAlpha = 0.92;
-          ctxCrown.fill();
-          ctxCrown.strokeStyle = '#FFFFFF';
-          ctxCrown.lineWidth = 1.0;
-          ctxCrown.stroke();
-        } else {
-          const base = item.kind === 'side' ? PAL.goldSide : PAL.goldFront;
-          const shade = 0.58 + item.light * 0.52;
-          const r = Math.min(255, Math.round(base[0] * shade));
-          const g = Math.min(255, Math.round(base[1] * shade));
-          const b = Math.min(255, Math.round(base[2] * shade));
-          ctxCrown.fillStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + (item.kind === 'side' ? 0.74 : 0.86) + ')';
-          ctxCrown.fill();
-          ctxCrown.strokeStyle = PAL.wire;
-          ctxCrown.lineWidth = item.kind === 'side' ? 0.75 : 1.25;
-          ctxCrown.stroke();
-        }
-        ctxCrown.globalAlpha = 1;
-      } else if (item.type === 'orb') {
-        const x = item.pr.x;
-        const y = item.pr.y;
-        const rad = Math.max(3, item.r);
-        const og = ctxCrown.createRadialGradient(x - rad * 0.32, y - rad * 0.32, rad * 0.1, x, y, rad);
-        og.addColorStop(0, '#FFFFFF');
-        og.addColorStop(0.45, '#FFE07D');
-        og.addColorStop(1, '#B38212');
-        ctxCrown.beginPath();
-        ctxCrown.arc(x, y, rad, 0, Math.PI * 2);
-        ctxCrown.fillStyle = og;
-        ctxCrown.shadowColor = PAL.wire;
-        ctxCrown.shadowBlur = 10;
+        ctxCrown.arc(centerProj.x, hy, haloR, 0, Math.PI * 2);
         ctxCrown.fill();
-        ctxCrown.shadowBlur = 0;
       }
-    });
 
-    // 7. Position Orbiting Nodes with True Depth Occlusion & Morph Scale
-    nodeStates.forEach(function(ns) {
-      if (!ns.proj) {
-        ns.el.style.opacity = '0';
-        return;
-      }
-      const depthScale = Math.max(0.68, Math.min(1.18, ns.proj.scale * 0.86)) * (0.35 + 0.65 * morphScale) * (0.7 + 0.3 * totalSpread);
-      const isBehind = ns.cam.z > 0;
-      const alpha = (isBehind ? Math.max(0.42, 0.84 - (ns.cam.z / 420)) : 1.0) * morphScale * totalSpread;
+      crownItems.forEach(function(item) {
+        if (item.type === 'face') {
+          ctxCrown.beginPath();
+          item.projVerts.forEach(function(p, idx) {
+            if (idx === 0) ctxCrown.moveTo(p.x, p.y);
+            else ctxCrown.lineTo(p.x, p.y);
+          });
+          ctxCrown.closePath();
 
-      ns.el.style.transform =
-        'translate3d(' + ns.proj.x.toFixed(1) + 'px,' + ns.proj.y.toFixed(1) + 'px,0) translate(-50%,-50%) scale(' + depthScale.toFixed(3) + ')';
-      ns.el.style.opacity = alpha.toFixed(2);
-      ns.el.style.zIndex = isBehind
-        ? String(Math.max(7, Math.min(11, Math.round(11 - ns.cam.z / 90))))
-        : String(Math.max(18, Math.min(26, Math.round(22 - ns.cam.z / 70))));
-    });
+          if (item.kind === 'gem') {
+            ctxCrown.fillStyle = PAL.gem;
+            ctxCrown.globalAlpha = 0.92;
+            ctxCrown.fill();
+            ctxCrown.strokeStyle = '#FFFFFF';
+            ctxCrown.lineWidth = 1.0;
+            ctxCrown.stroke();
+          } else {
+            const base = item.kind === 'side' ? PAL.goldSide : PAL.goldFront;
+            const shade = 0.58 + item.light * 0.52;
+            const r = Math.min(255, Math.round(base[0] * shade));
+            const g = Math.min(255, Math.round(base[1] * shade));
+            const b = Math.min(255, Math.round(base[2] * shade));
+            ctxCrown.fillStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + (item.kind === 'side' ? 0.74 : 0.86) + ')';
+            ctxCrown.fill();
+            ctxCrown.strokeStyle = PAL.wire;
+            ctxCrown.lineWidth = item.kind === 'side' ? 0.75 : 1.25;
+            ctxCrown.stroke();
+          }
+          ctxCrown.globalAlpha = 1;
+        } else if (item.type === 'orb') {
+          const x = item.pr.x;
+          const y = item.pr.y;
+          const rad = Math.max(3, item.r);
+          const og = ctxCrown.createRadialGradient(x - rad * 0.32, y - rad * 0.32, rad * 0.1, x, y, rad);
+          og.addColorStop(0, '#FFFFFF');
+          og.addColorStop(0.45, '#FFE07D');
+          og.addColorStop(1, '#B38212');
+          ctxCrown.beginPath();
+          ctxCrown.arc(x, y, rad, 0, Math.PI * 2);
+          ctxCrown.fillStyle = og;
+          ctxCrown.shadowColor = PAL.wire;
+          ctxCrown.shadowBlur = 10;
+          ctxCrown.fill();
+          ctxCrown.shadowBlur = 0;
+        }
+      });
 
-    if (!revealed) {
-      revealed = true;
-      requestAnimationFrame(completeEnterTransition);
-    }
+      // 7. Position Orbiting Nodes with True Depth Occlusion & Morph Scale
+      nodeStates.forEach(function(ns) {
+        if (!ns.proj) {
+          ns.el.style.opacity = '0';
+          return;
+        }
+        const depthScale = Math.max(0.68, Math.min(1.18, ns.proj.scale * 0.86)) * (0.35 + 0.65 * morphScale) * (0.7 + 0.3 * totalSpread);
+        const isBehind = ns.cam.z > 0;
+        const alpha = (isBehind ? Math.max(0.42, 0.84 - (ns.cam.z / 420)) : 1.0) * morphScale * totalSpread;
+
+        ns.el.style.transform =
+          'translate3d(' + ns.proj.x.toFixed(1) + 'px,' + ns.proj.y.toFixed(1) + 'px,0) translate(-50%,-50%) scale(' + depthScale.toFixed(3) + ')';
+        ns.el.style.opacity = alpha.toFixed(2);
+        ns.el.style.zIndex = isBehind
+          ? String(Math.max(7, Math.min(11, Math.round(11 - ns.cam.z / 90))))
+          : String(Math.max(18, Math.min(26, Math.round(22 - ns.cam.z / 70))));
+      });
+    } catch (err) {}
 
     requestAnimationFrame(render);
   }
@@ -2290,7 +2315,6 @@ STATUS_TRANSITION_SCRIPT = r"""
   } catch (e) { return; }
   if (!pDoc || !pDoc.body) return;
 
-  // Clean up Hologram exit click listener when back in Chat mode
   if (pWin.__crownExitClickHandler) {
     pDoc.removeEventListener('click', pWin.__crownExitClickHandler, true);
     pWin.__crownExitClickHandler = null;
@@ -2340,7 +2364,7 @@ STATUS_TRANSITION_SCRIPT = r"""
     } catch (err) {}
   }
 
-  // If we just exited Hologram -> play smooth Chat entrance & fade white-gold veil out
+  // Smooth Chat Entrance After Exiting Hologram
   const exitCurtain = pDoc.getElementById('crown-holo-exit-curtain');
   if (pWin.__crownJustExitedHolo || exitCurtain) {
     pWin.__crownJustExitedHolo = false;
@@ -2368,35 +2392,23 @@ STATUS_TRANSITION_SCRIPT = r"""
     }
   }
 
-  // Inject entering-hologram dark curtain CSS once
   let stEl = pDoc.getElementById('crown-status-transition-css');
   if (!stEl) {
     stEl = pDoc.createElement('style');
     stEl.id = 'crown-status-transition-css';
     pDoc.head.appendChild(stEl);
   }
-  stEl.textContent = `
-    body.crown-entering-holo { overflow: hidden !important; }
-    #crown-holo-transition-curtain {
-      position: fixed !important;
-      inset: 0 !important;
-      top: 0 !important;
-      left: 0 !important;
-      width: 100vw !important;
-      height: 100vh !important;
-      z-index: 9999990 !important;
-      pointer-events: all !important;
-      background: radial-gradient(circle at 50% 50%, #09172B 0%, #030812 68%, #010308 100%) !important;
-      opacity: 0;
-      transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1) !important;
-    }
-    #crown-holo-transition-curtain.dark-on { opacity: 1 !important; }
-    #crown-holo-transition-curtain.fade-out {
-      opacity: 0 !important;
-      pointer-events: none !important;
-      transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) !important;
-    }
-  `;
+  stEl.textContent =
+    'body.crown-entering-holo { overflow: hidden !important; }' +
+    '#crown-holo-transition-curtain {' +
+      'position:fixed !important; inset:0 !important; top:0 !important; left:0 !important;' +
+      'width:100vw !important; height:100vh !important; z-index:9999990 !important;' +
+      'pointer-events:all !important;' +
+      'background:radial-gradient(circle at 50% 50%, #09172B 0%, #030812 68%, #010308 100%) !important;' +
+      'opacity:0; transition:opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1) !important;' +
+    '}' +
+    '#crown-holo-transition-curtain.dark-on { opacity:1 !important; }' +
+    '#crown-holo-transition-curtain.fade-out { opacity:0 !important; pointer-events:none !important; transition:opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) !important; }';
 
   if (pWin.__crownStatusClickHandler) {
     pDoc.removeEventListener('click', pWin.__crownStatusClickHandler, true);
@@ -2469,9 +2481,7 @@ STATUS_TRANSITION_SCRIPT = r"""
       pDoc.body.appendChild(curtain);
     }
 
-    setTimeout(function() {
-      curtain.classList.add('dark-on');
-    }, 220);
+    setTimeout(function() { curtain.classList.add('dark-on'); }, 220);
 
     setTimeout(function() {
       pWin.__crownStatusBypass = true;
@@ -2734,7 +2744,7 @@ def generate_chat_title(token: str, account_id: str, messages: list, ui_lang: st
 # 8. SUBSCRIPTION PANEL HELPER
 # ==========================================
 def render_subscription_panel():
-    with st.container():
+    with safe_container(key="crown_mode_panel_wrap"):
         render_html('<span class="crown-mode-dropdown-anchor"></span>')
         h1, h2 = safe_columns([8.5, 1.5], vertical_alignment="center")
         h1.markdown(f"**{T['mode_panel_title']}**")
@@ -2837,8 +2847,8 @@ if is_hologram_view:
     if view_plan not in PLAN_LIMITS:
         view_plan = real_plan
 
-    # Floating Glass Top HUD Bar (Tools moved to interactive 3D Features orbit nodes)
-    with st.container():
+    # Floating Glass Top HUD Bar (No Tools button — Features live on 3D orbit)
+    with safe_container(key="crown_holo_hud_wrap"):
         render_html('<span class="crown-holo-hud-bar"></span>')
         hb_back, hb_s, hb_r, hb_i = safe_columns([2.2, 2.5, 2.5, 2.8], vertical_alignment="center")
         if hb_back.button(T["back_chat_top"], key="holo_exit_chat_btn", use_container_width=True, type="primary"):
@@ -2854,45 +2864,41 @@ if is_hologram_view:
                 st.session_state.holo_preview_tier = tier_name
                 st.rerun()
 
-    # Hidden Action Bridge for Interactive Hologram Feature Orbit Nodes
-    with st.container():
-        render_html('<span class="crown-holo-actions-anchor"></span>')
-        if st.button("__HOLO_ACT_IMG__", key="holo_act_img_btn"):
-            st.session_state.create_image_mode = not st.session_state.create_image_mode
-            st.rerun()
-        if st.button("__HOLO_ACT_DR__", key="holo_act_dr_btn"):
-            if PLAN_LIMITS[real_plan]["deep_research"]:
-                st.session_state.deep_research = not st.session_state.deep_research
-            else:
-                st.session_state.deep_research = False
-                st.session_state.show_mode_panel = True
-            st.rerun()
-        if st.button("__HOLO_ACT_SEARCH__", key="holo_act_search_btn"):
-            st.session_state.use_search = not st.session_state.use_search
-            st.rerun()
-        if st.button("__HOLO_ACT_UPGRADE__", key="holo_act_upgrade_btn"):
-            st.session_state.show_mode_panel = not st.session_state.show_mode_panel
-            st.rerun()
-        if st.button("__HOLO_ACT_LANG__", key="holo_act_lang_btn"):
-            st.session_state.ui_language = "Việt" if st.session_state.ui_language == "English" else "English"
-            st.rerun()
-        if st.button("__HOLO_ACT_NEWCHAT__", key="holo_act_newchat_btn"):
-            nid = str(uuid.uuid4())
-            st.session_state.chats[nid] = {"title": "New Chat", "messages": []}
-            st.session_state.current_chat_id = nid
-            st.session_state.active_view = "chat"
-            st.session_state.holo_preview_tier = None
-            st.session_state.show_mode_panel = False
-            st.rerun()
+    # Surgical Hidden Action Bridge Buttons (Individually hidden by .st-key-* — never hides parent)
+    if st.button("__HOLO_ACT_IMG__", key="holo_act_img_btn"):
+        st.session_state.create_image_mode = not st.session_state.create_image_mode
+        st.rerun()
+    if st.button("__HOLO_ACT_DR__", key="holo_act_dr_btn"):
+        if PLAN_LIMITS[real_plan]["deep_research"]:
+            st.session_state.deep_research = not st.session_state.deep_research
+        else:
+            st.session_state.deep_research = False
+            st.session_state.show_mode_panel = True
+        st.rerun()
+    if st.button("__HOLO_ACT_SEARCH__", key="holo_act_search_btn"):
+        st.session_state.use_search = not st.session_state.use_search
+        st.rerun()
+    if st.button("__HOLO_ACT_UPGRADE__", key="holo_act_upgrade_btn"):
+        st.session_state.show_mode_panel = not st.session_state.show_mode_panel
+        st.rerun()
+    if st.button("__HOLO_ACT_LANG__", key="holo_act_lang_btn"):
+        st.session_state.ui_language = "Việt" if st.session_state.ui_language == "English" else "English"
+        st.rerun()
+    if st.button("__HOLO_ACT_NEWCHAT__", key="holo_act_newchat_btn"):
+        nid = str(uuid.uuid4())
+        st.session_state.chats[nid] = {"title": "New Chat", "messages": []}
+        st.session_state.current_chat_id = nid
+        st.session_state.active_view = "chat"
+        st.session_state.holo_preview_tier = None
+        st.session_state.show_mode_panel = False
+        st.rerun()
 
     if st.session_state.show_mode_panel:
         render_subscription_panel()
 
     # Centered Full-Viewport 3D Atomic Hologram Stage
-    with st.container():
-        render_html('<span class="crown-holo-stage-anchor"></span>')
-        holo_html = build_hologram_3d_html(view_plan, real_plan, T, bool(cf_token and cf_account_id))
-        components.html(holo_html, height=800, scrolling=False)
+    holo_html = build_hologram_3d_html(view_plan, real_plan, T, bool(cf_token and cf_account_id))
+    components.html(holo_html, height=800, scrolling=False)
 else:
     # ==========================================
     # 10. NORMAL CHAT MODE (UNCHANGED)
