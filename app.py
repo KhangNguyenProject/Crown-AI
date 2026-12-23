@@ -164,7 +164,8 @@ UI_TEXT = {
         "tools_help": "Công cụ Crown",
         "status_btn": "✦ Status",
         "back_chat_top": "← Chat",
-        "holo_upgrade_short": "Nâng cấp",
+        "back_chat_btn": "← Quay lại khung Chat",
+        "open_upgrade_btn": "Nâng cấp / Đổi gói Crown",
         "mode_panel_title": "Chọn gói Subscription & Cấp độ trí tuệ Crown",
         "close_panel": "Đóng",
         "standard_btn": "Quay về Standard (Miễn phí)",
@@ -196,41 +197,30 @@ UI_TEXT = {
         "quota_msg_reached": "Bạn đã dùng hết **15/15 tin nhắn miễn phí** hôm nay của gói **Standard**. Hãy nâng cấp lên **Crown Royal** hoặc **Crown Imperial** ở thanh phía trên.",
         "quota_img_reached": "Bạn đã dùng hết hạn mức tạo ảnh của gói **{plan}** ({used}/{limit} ảnh). Nâng cấp gói cao hơn để tiếp tục.",
         "research_locked": "Tính năng **Deep Research** dành riêng cho gói **Crown Royal** và **Crown Imperial**. Hãy tắt Deep Research hoặc nâng cấp gói ở thanh phía trên.",
-        "holo_engine_ok": "ONLINE",
-        "holo_engine_warn": "NO API",
+        "holo_preview_label": "Hologram theo gói:",
+        "holo_preview_note": "Đang xem trước Hologram 3D gói **{plan}** (gói thực tế: **Crown {real}**).",
+        "holo_engine_ok": "CLOUDFLARE AI · ONLINE",
+        "holo_engine_warn": "CHƯA CÓ API SECRETS",
         "holo_hint": "Kéo chuột xoay 360° • Cuộn thu phóng • Bấm nút quỹ đạo để xem chi tiết",
-        "holo_pause": "Tạm dừng",
-        "holo_resume": "Tiếp tục",
+        "holo_pause": "Tạm dừng quay",
+        "holo_resume": "Tiếp tục quay",
         "holo_reset": "Đặt lại góc",
         "holo_unlimited": "Không giới hạn",
         "holo_ctx_unit": "lượt",
-        "holo_stat_msg": "Tin nhắn",
-        "holo_stat_img": "Ảnh AI",
-        "holo_stat_ctx": "Bộ nhớ",
-        "holo_stat_orb": "Tính năng",
-        "holo_stat_node_unit": "nút",
+        "holo_controls_title": "Bật / tắt nhanh mô-đun AI (đồng bộ trực tiếp vào Hologram)",
         "st_on": "ĐANG BẬT",
         "st_ready": "SẴN SÀNG",
-        "st_royal": "ROYAL+",
-        "st_imp": "IMPERIAL",
+        "st_locked": "ROYAL+",
         "holo_nodes": {
-            "msg": ("Tin nhắn", "Hạn mức hội thoại thay đổi mượt theo từng gói"),
+            "msg": ("Tin nhắn", "Hạn mức hội thoại theo gói đang chọn"),
             "img": ("Ảnh AI", "Tạo ảnh độ phân giải cao bằng Flux / SDXL"),
             "ctx": ("Bộ nhớ", "Số lượt hội thoại liên tục được AI ghi nhớ"),
             "core": ("Llama 3.3 70B", "Lõi hội thoại streaming 4.096 tokens chống ngắt câu"),
+            "research": ("Deep Research", "Phân tích đa tầng, bóc tách rủi ro & lập báo cáo"),
             "search": ("Google Search", "Tổng hợp thông tin có cấu trúc & cập nhật"),
             "vision": ("Vision & Files", "Đọc ảnh (Llama 3.2 Vision), code & tệp dữ liệu"),
             "title": ("Auto Topic", "Llama 3.1 8B tự động đặt tên cuộc trò chuyện"),
-            "research": ("Deep Research", "Nghiên cứu chuyên sâu, phân tích đa tầng & lập báo cáo"),
-            "multiangle": ("Phân tích đa chiều", "Bóc tách góc nhìn phản biện kèm ví dụ thực tiễn"),
-            "speed": ("Ưu tiên tốc độ", "Độ trễ thấp trên hạ tầng Cloudflare AI"),
-            "executive": ("Imperial Executive", "Tư duy điều hành: chiến lược, phán quyết & lộ trình"),
-            "riskmatrix": ("Ma trận rủi ro", "Tự dự báo rủi ro ẩn & phản biện phương án sâu"),
-            "earlyaccess": ("Early Access AI", "Truy cập sớm tính năng mới & hỗ trợ ưu tiên"),
         },
-        "holo_speed_val": {"Royal": "Ưu tiên cao", "Imperial": "Tối đa"},
-        "holo_research_val": {"Royal": "Mở khóa", "Imperial": "Ưu tiên #1"},
-        "holo_active_plan_tip": "Gói hiện tại",
         "suggestions": [
             ("Tóm tắt kiến thức trọng tâm", "Tóm tắt ngắn gọn các xu hướng ứng dụng AI nổi bật hiện nay."),
             ("Phân tích ý tưởng dự án", "Phân tích ưu nhược điểm và lộ trình triển khai một ứng dụng web trợ lý AI."),
@@ -247,7 +237,8 @@ UI_TEXT = {
         "tools_help": "Crown Tools",
         "status_btn": "✦ Status",
         "back_chat_top": "← Chat",
-        "holo_upgrade_short": "Upgrade",
+        "back_chat_btn": "← Return to Chat",
+        "open_upgrade_btn": "Upgrade / Change Crown Plan",
         "mode_panel_title": "Select Subscription Plan & Crown Intelligence Tier",
         "close_panel": "Close",
         "standard_btn": "Switch to Standard (Free)",
@@ -279,41 +270,30 @@ UI_TEXT = {
         "quota_msg_reached": "You have reached today's **15/15 free messages** on **Crown Standard**. Upgrade to **Crown Royal** or **Crown Imperial** above.",
         "quota_img_reached": "You have reached your AI image limit on **Crown {plan}** ({used}/{limit} images). Upgrade to generate more.",
         "research_locked": "**Deep Research** is exclusive to **Crown Royal** and **Crown Imperial**. Toggle off Deep Research or upgrade above.",
-        "holo_engine_ok": "ONLINE",
-        "holo_engine_warn": "NO API",
+        "holo_preview_label": "Hologram Tier:",
+        "holo_preview_note": "Previewing **Crown {plan}** 3D hologram (your active plan: **Crown {real}**).",
+        "holo_engine_ok": "CLOUDFLARE AI · ONLINE",
+        "holo_engine_warn": "API SECRETS MISSING",
         "holo_hint": "Drag to orbit 360° • Scroll to zoom • Click any orbiting node to inspect",
-        "holo_pause": "Pause",
-        "holo_resume": "Resume",
+        "holo_pause": "Pause Orbit",
+        "holo_resume": "Resume Orbit",
         "holo_reset": "Reset View",
         "holo_unlimited": "Unlimited",
         "holo_ctx_unit": "turns",
-        "holo_stat_msg": "Messages",
-        "holo_stat_img": "AI Images",
-        "holo_stat_ctx": "Memory",
-        "holo_stat_orb": "Features",
-        "holo_stat_node_unit": "nodes",
+        "holo_controls_title": "Quick AI Module Controls (syncs live with 3D Hologram)",
         "st_on": "ACTIVE",
         "st_ready": "READY",
-        "st_royal": "ROYAL+",
-        "st_imp": "IMPERIAL",
+        "st_locked": "ROYAL+",
         "holo_nodes": {
-            "msg": ("Messages", "Message quota morphs smoothly per tier"),
+            "msg": ("Messages", "Conversation message quota for the selected tier"),
             "img": ("AI Images", "High-speed image synthesis via Flux / SDXL"),
             "ctx": ("Memory", "Continuous conversation turns retained in context"),
             "core": ("Llama 3.3 70B", "4,096-token streaming engine with cutoff protection"),
+            "research": ("Deep Research", "Multi-layered analysis, risk matrix & deep synthesis"),
             "search": ("Google Search", "Structured, up-to-date factual synthesis mode"),
             "vision": ("Vision & Files", "Reads images (Llama 3.2 Vision), code & text files"),
             "title": ("Auto Topic", "Llama 3.1 8B automatic conversation title generator"),
-            "research": ("Deep Research", "Multi-layered analysis, synthesis & full reports"),
-            "multiangle": ("Multi-Angle AI", "Structured critique with practical breakdowns"),
-            "speed": ("Priority Speed", "Low-latency priority routing on Cloudflare AI"),
-            "executive": ("Imperial Executive", "Strategic verdict, execution blueprints & leadership grade"),
-            "riskmatrix": ("Risk Matrix", "Proactively anticipates unstated risks & edge cases"),
-            "earlyaccess": ("Early Access AI", "First access to new releases & priority support"),
         },
-        "holo_speed_val": {"Royal": "Priority", "Imperial": "Maximum"},
-        "holo_research_val": {"Royal": "Unlocked", "Imperial": "Priority #1"},
-        "holo_active_plan_tip": "Active plan",
         "suggestions": [
             ("Key AI Trends Summary", "Summarize the most impactful practical AI trends right now."),
             ("Project Roadmap Analysis", "Analyze pros, cons, and a launch roadmap for an AI web assistant."),
@@ -399,7 +379,7 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
 
 /* TOP BAR & HOLOGRAPHIC STATUS BUTTON */
 .crown-topbar-divider { border-bottom:1px solid #F2EAD3; margin:0.45rem 0 0.75rem 0; }
-div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor):not(:has(div[data-testid="stChatInput"])) div.stButton > button {
+div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor) div.stButton > button {
   background:linear-gradient(135deg, #EDD074 0%, #D4A72C 60%, #C2941D 100%) !important;
   border:1px solid #A87D12 !important;
   border-radius:999px !important;
@@ -411,8 +391,8 @@ div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor):not(:has(div[da
   line-height:1.35 !important;
   box-shadow:0 2px 6px rgba(212,167,44,0.24) !important;
 }
-div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor):not(:has(div[data-testid="stChatInput"])) div[data-testid="column"]:last-of-type div.stButton > button,
-div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor):not(:has(div[data-testid="stChatInput"])) div[data-testid="stColumn"]:last-of-type div.stButton > button {
+div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor) div[data-testid="column"]:last-of-type div.stButton > button,
+div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor) div[data-testid="stColumn"]:last-of-type div.stButton > button {
   background:linear-gradient(125deg, #FFF5C8 0%, #E7C254 32%, #8BE8FF 68%, #DFB6FF 100%) !important;
   background-size:230% 230% !important;
   animation:holoBtnFlow 4s ease infinite !important;
@@ -427,12 +407,12 @@ div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor):not(:has(div[da
 }
 
 /* SUBSCRIPTION DROPDOWN */
-div[data-testid="stVerticalBlock"]:has(span.crown-mode-dropdown-anchor):not(:has(div[data-testid="stChatInput"])) {
+div[data-testid="stVerticalBlock"]:has(span.crown-mode-dropdown-anchor) {
   background-color:#FFFFFF !important; border:1.5px solid #D4A72C !important; border-radius:16px !important;
   padding:1.1rem 1.25rem 1.2rem 1.25rem !important; margin-bottom:1rem !important;
   box-shadow:0 10px 28px rgba(212,167,44,0.16) !important;
 }
-div[data-testid="stVerticalBlock"]:has(span.crown-tx-anchor):not(:has(span.crown-mode-dropdown-anchor)) {
+div[data-testid="stVerticalBlock"]:has(span.crown-tx-anchor) {
   background-color:#FCF9F0 !important; border:1.5px solid #D4A72C !important; border-radius:14px !important;
   padding:1rem 1.15rem !important; margin-top:0.75rem !important;
 }
@@ -478,7 +458,7 @@ div[data-testid="stVerticalBlock"]:has(span.crown-tx-anchor):not(:has(span.crown
 [data-testid="stChatMessageAvatarAssistant"] img, [data-testid="stChatMessageAvatarUser"] img { object-fit:contain !important; border-radius:50% !important; }
 
 /* BOTTOM COMPOSER */
-div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor):not(:has(span.crown-topbar-anchor)) {
+div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor) {
   position:sticky !important; bottom:0 !important; background-color:#FFFFFF !important;
   border-top:1px solid #F3ECD8 !important; padding:0.85rem 0 !important; margin-top:auto !important; z-index:99 !important;
 }
@@ -489,13 +469,13 @@ div[data-testid="stPopover"] > button {
   padding:0 !important; display:flex !important; align-items:center !important; justify-content:center !important;
 }
 div[data-testid="stPopover"] > button svg { display:none !important; }
-div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor):not(:has(span.crown-topbar-anchor)) div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor) div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
   background:linear-gradient(135deg, #EDD074 0%, #D4A72C 60%, #C1921B 100%) !important;
   border:1px solid #A87D12 !important; border-radius:12px !important; min-height:46px !important;
   color:#111111 !important; font-weight:700 !important;
 }
-div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor):not(:has(span.crown-topbar-anchor)) div[data-testid="stSelectbox"] span,
-div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor):not(:has(span.crown-topbar-anchor)) div[data-testid="stSelectbox"] svg { color:#111111 !important; fill:#111111 !important; }
+div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor) div[data-testid="stSelectbox"] span,
+div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor) div[data-testid="stSelectbox"] svg { color:#111111 !important; fill:#111111 !important; }
 [data-testid="stPopoverBody"] { background-color:#FFFFFF !important; border:1px solid #D4A72C !important; border-radius:14px !important; color:#111111 !important; }
 [data-testid="stChatInput"] { background-color:#FFFFFF !important; border:1.5px solid #D4A72C !important; border-radius:14px !important; }
 [data-testid="stChatInput"] textarea { color:#111111 !important; background-color:#FFFFFF !important; }
@@ -536,104 +516,10 @@ iframe[height="0"] { display:block; height:0 !important; width:0 !important; bor
 </style>
 """.replace("__NEW_CHAT_ICON_URI__", NEW_CHAT_ICON_URI).replace("__CROWN_ICON_URI__", CROWN_ICON_URI)
 
-FULLSCREEN_HOLO_CSS = """
-<style>
-[data-testid="stSidebar"],
-[data-testid="stSidebarCollapsedControl"],
-[data-testid="collapsedControl"],
-[data-testid="stHeader"],
-[data-testid="stToolbar"],
-[data-testid="stDecoration"],
-footer {
-  display:none !important;
-}
-html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"], .stMainBlockContainer {
-  overflow:hidden !important;
-  padding:0 !important;
-  margin:0 !important;
-  max-width:100vw !important;
-  width:100vw !important;
-  height:100vh !important;
-  min-height:100vh !important;
-  background:#030812 !important;
-}
-iframe[height="789"] {
-  position:fixed !important;
-  inset:0 !important;
-  width:100vw !important;
-  height:100vh !important;
-  border:none !important;
-  margin:0 !important;
-  padding:0 !important;
-  z-index:100 !important;
-  display:block !important;
-}
-div[data-testid="stElementContainer"]:has(span.holo-floating-controls-anchor) {
-  height:0 !important;
-  min-height:0 !important;
-  margin:0 !important;
-  padding:0 !important;
-  overflow:hidden !important;
-  opacity:0 !important;
-  pointer-events:none !important;
-}
-div[data-testid="stVerticalBlock"]:has(span.holo-floating-controls-anchor):not(:has(iframe[height="789"])) {
-  position:fixed !important;
-  top:14px !important;
-  left:16px !important;
-  z-index:99999 !important;
-  width:214px !important;
-  min-width:214px !important;
-  max-width:214px !important;
-  background:transparent !important;
-  padding:0 !important;
-  margin:0 !important;
-  gap:0 !important;
-}
-div[data-testid="stVerticalBlock"]:has(span.holo-floating-controls-anchor):not(:has(iframe[height="789"])) [data-testid="stHorizontalBlock"] {
-  gap:8px !important;
-  flex-wrap:nowrap !important;
-}
-div[data-testid="stVerticalBlock"]:has(span.holo-floating-controls-anchor):not(:has(iframe[height="789"])) div.stButton > button {
-  background:rgba(10,16,30,0.74) !important;
-  border:1.2px solid rgba(244,212,110,0.68) !important;
-  border-radius:999px !important;
-  color:#FFF8E1 !important;
-  min-height:36px !important;
-  height:36px !important;
-  padding:0 12px !important;
-  box-shadow:0 4px 16px rgba(0,0,0,0.38) !important;
-  backdrop-filter:blur(10px) !important;
-  -webkit-backdrop-filter:blur(10px) !important;
-}
-div[data-testid="stVerticalBlock"]:has(span.holo-floating-controls-anchor):not(:has(iframe[height="789"])) div.stButton > button p {
-  color:#FFF8E1 !important;
-  font-size:0.78rem !important;
-  font-weight:700 !important;
-  white-space:nowrap !important;
-  margin:0 !important;
-}
-div[data-testid="stVerticalBlock"]:has(span.holo-floating-controls-anchor):not(:has(iframe[height="789"])) div.stButton > button:hover {
-  border-color:#FFE082 !important;
-  background:rgba(212,167,44,0.36) !important;
-}
-div[data-testid="stVerticalBlock"]:has(span.holo-floating-controls-anchor):not(:has(iframe[height="789"])) div[data-testid="stColumn"]:last-of-type div.stButton > button,
-div[data-testid="stVerticalBlock"]:has(span.holo-floating-controls-anchor):not(:has(iframe[height="789"])) div[data-testid="column"]:last-of-type div.stButton > button {
-  background:linear-gradient(125deg, #FFF3BF 0%, #E7C254 42%, #8BE8FF 100%) !important;
-  border:1.2px solid rgba(255,238,168,0.92) !important;
-}
-div[data-testid="stVerticalBlock"]:has(span.holo-floating-controls-anchor):not(:has(iframe[height="789"])) div[data-testid="stColumn"]:last-of-type div.stButton > button p,
-div[data-testid="stVerticalBlock"]:has(span.holo-floating-controls-anchor):not(:has(iframe[height="789"])) div[data-testid="column"]:last-of-type div.stButton > button p {
-  color:#111111 !important;
-}
-</style>
-"""
-
 render_html(CUSTOM_CSS)
 
 # ==========================================
-# 4. FULLSCREEN 3D ATOMIC HOLOGRAM ENGINE
-#    (100% client-side smooth morphing, zero reload!)
+# 4. INTERACTIVE 3D ATOMIC HOLOGRAM ENGINE
 # ==========================================
 HOLOGRAM_3D_TEMPLATE = """
 <!DOCTYPE html>
@@ -647,187 +533,166 @@ HOLOGRAM_3D_TEMPLATE = """
   html, body {
     width: 100%; height: 100%; overflow: hidden;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background: #030812;
+    background: transparent;
   }
   #holo-root {
-    position: fixed; inset: 0; width: 100vw; height: 100vh;
-    overflow: hidden; cursor: grab; touch-action: none;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 24px;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: none;
   }
   #holo-root:active { cursor: grabbing; }
 
+  /* Tier Backgrounds */
+  .tier-standard {
+    background: radial-gradient(circle at 50% 48%, #0E233A 0%, #071324 52%, #030812 100%);
+    border: 2px solid rgba(116, 224, 255, 0.55);
+    box-shadow: inset 0 0 80px rgba(96, 218, 255, 0.16), 0 14px 36px rgba(10, 30, 58, 0.32);
+  }
+  .tier-royal {
+    background: radial-gradient(circle at 50% 48%, #1F1948 0%, #100D2A 54%, #060512 100%);
+    border: 2px solid rgba(232, 195, 88, 0.72);
+    box-shadow: inset 0 0 90px rgba(154, 114, 255, 0.2), 0 16px 40px rgba(24, 16, 68, 0.42);
+  }
+  .tier-imperial {
+    background: radial-gradient(circle at 50% 48%, #261B06 0%, #0E0B06 50%, #040406 100%);
+    border: 2px solid rgba(248, 217, 118, 0.88);
+    box-shadow: inset 0 0 100px rgba(244, 200, 74, 0.22), 0 18px 46px rgba(0, 0, 0, 0.56);
+  }
+
+  /* Scanlines overlay */
   .holo-scanlines {
     position: absolute; inset: 0; z-index: 2; pointer-events: none;
     background: repeating-linear-gradient(
       180deg,
-      rgba(255,255,255,0.022) 0px,
-      rgba(255,255,255,0.022) 1px,
+      rgba(255,255,255,0.025) 0px,
+      rgba(255,255,255,0.025) 1px,
       transparent 2px,
       transparent 4px
     );
   }
   .holo-laser {
-    position: absolute; left: 0; right: 0; height: 110px; top: -120px; z-index: 3; pointer-events: none;
-    background: linear-gradient(180deg, transparent 0%, var(--laser-a, rgba(124,232,255,0.12)) 48%, var(--laser-b, rgba(255,224,130,0.22)) 52%, transparent 100%);
-    animation: laserSweep 5.4s linear infinite;
-    transition: background 0.55s ease;
+    position: absolute; left: 0; right: 0; height: 90px; top: -100px; z-index: 3; pointer-events: none;
+    background: linear-gradient(180deg, transparent 0%, rgba(124,232,255,0.12) 48%, rgba(255,224,130,0.22) 52%, transparent 100%);
+    animation: laserSweep 5.2s linear infinite;
   }
   @keyframes laserSweep {
     0% { transform: translateY(0); opacity: 0; }
     10% { opacity: 1; }
     90% { opacity: 1; }
-    100% { transform: translateY(115vh); opacity: 0; }
+    100% { transform: translateY(720px); opacity: 0; }
   }
 
-  /* Depth-layered canvases for true 3D occlusion around central Crown logo */
-  canvas.layer-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  /* Layered 3D Canvases for true front/back depth occlusion */
+  canvas.layer-canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  }
   #cv-back { z-index: 5; }
-  #cv-crown { z-index: 14; }
-  #cv-front { z-index: 18; }
-  #nodes-layer { position: absolute; inset: 0; pointer-events: none; }
+  #cv-crown { z-index: 12; }
+  #cv-front { z-index: 16; }
 
-  /* Orbiting Status Nodes */
+  /* Orbiting Status Nodes Layer */
+  #nodes-layer {
+    position: absolute; inset: 0; pointer-events: none;
+  }
   .holo-node {
-    position: absolute; left: 0; top: 0;
-    pointer-events: auto; cursor: pointer;
-    display: flex; align-items: center; gap: 8px;
-    padding: 6px 12px 6px 9px;
+    position: absolute;
+    left: 0; top: 0;
+    pointer-events: auto;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px 7px 9px;
     border-radius: 999px;
-    background: rgba(8, 15, 29, 0.72);
+    background: rgba(10, 18, 34, 0.72);
     border: 1.2px solid rgba(128, 232, 255, 0.58);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    color: #F6FAFF; white-space: nowrap;
-    box-shadow: 0 0 18px rgba(96, 220, 255, 0.25), inset 0 0 12px rgba(255,255,255,0.06);
-    transition: border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+    color: #F6FAFF;
+    white-space: nowrap;
+    box-shadow: 0 0 18px rgba(96, 220, 255, 0.25), inset 0 0 12px rgba(255, 255, 255, 0.06);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
     will-change: transform, opacity;
   }
   .holo-node:hover, .holo-node.selected {
-    border-color: #FFE082 !important;
-    box-shadow: 0 0 28px rgba(255, 218, 102, 0.72), inset 0 0 16px rgba(255, 224, 130, 0.24) !important;
+    border-color: #FFE082;
+    box-shadow: 0 0 26px rgba(255, 218, 102, 0.65), inset 0 0 14px rgba(255, 224, 130, 0.22);
   }
   .holo-node.state-on { border-color: rgba(246, 212, 104, 0.85); }
-  .holo-node.state-ready { border-color: rgba(114, 230, 255, 0.72); }
-  .holo-node.state-royal { border-color: rgba(186, 152, 255, 0.88); background: rgba(24, 14, 52, 0.78); }
-  .holo-node.state-imperial { border-color: rgba(255, 222, 114, 0.94); background: rgba(34, 24, 6, 0.82); box-shadow: 0 0 22px rgba(255, 208, 72, 0.38); }
-  .holo-node.node-pulse { animation: nodeFlash 0.65s ease; }
-  @keyframes nodeFlash {
-    0% { filter: brightness(1); }
-    35% { filter: brightness(1.65); }
-    100% { filter: brightness(1); }
-  }
+  .holo-node.state-ready { border-color: rgba(114, 230, 255, 0.75); }
+  .holo-node.state-locked { border-color: rgba(175, 184, 200, 0.45); background: rgba(16, 18, 26, 0.68); }
 
-  .node-orb { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; transition: background 0.35s ease, box-shadow 0.35s ease; }
+  .node-orb {
+    width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+  }
   .state-on .node-orb { background: #FFD86B; box-shadow: 0 0 10px #FFD86B, 0 0 16px #FFAE00; }
   .state-ready .node-orb { background: #6EEBFF; box-shadow: 0 0 10px #6EEBFF; }
-  .state-royal .node-orb { background: #D2AEFF; box-shadow: 0 0 10px #C294FF, 0 0 18px #9A6CFF; }
-  .state-imperial .node-orb { background: #FFF2A6; box-shadow: 0 0 12px #FFD75E, 0 0 20px #FFA800; }
+  .state-locked .node-orb { background: #94A3B8; box-shadow: 0 0 6px #94A3B8; }
 
   .node-text { display: flex; flex-direction: column; line-height: 1.15; }
-  .node-title { font-size: 11.2px; font-weight: 700; letter-spacing: 0.2px; color: #FFFFFF; }
-  .node-val { font-size: 10.2px; font-weight: 600; color: #9DEFFF; margin-top: 1px; }
+  .node-title { font-size: 11.5px; font-weight: 700; letter-spacing: 0.2px; color: #FFFFFF; }
+  .node-val { font-size: 10.5px; font-weight: 600; color: #9DEFFF; margin-top: 1px; }
   .state-on .node-val { color: #FFE184; }
-  .state-royal .node-val { color: #E2CEFF; }
-  .state-imperial .node-val { color: #FFF0AE; }
+  .state-locked .node-val { color: #CBD5E1; }
 
-  /* TOP CENTER TIER SWITCHER (Sliding active pill!) */
-  .top-center-dock {
-    position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
-    z-index: 45; display: flex; flex-direction: column; align-items: center; gap: 8px;
-    pointer-events: none;
-  }
-  .tier-switcher {
-    position: relative; pointer-events: auto;
-    display: inline-flex; align-items: center;
-    padding: 4px; border-radius: 999px;
-    background: rgba(8, 13, 25, 0.72);
-    border: 1.2px solid rgba(255, 255, 255, 0.22);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
-  }
-  #tier-indicator {
-    position: absolute; top: 4px; bottom: 4px; left: 4px;
-    border-radius: 999px; z-index: 0; pointer-events: none;
-    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-                width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-                background 0.45s ease, box-shadow 0.45s ease;
-  }
-  .tier-tab {
-    position: relative; z-index: 1; cursor: pointer;
-    font-family: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.25px;
-    color: rgba(235, 243, 255, 0.78);
-    background: transparent; border: none; padding: 7px 18px;
-    border-radius: 999px; white-space: nowrap;
-    transition: color 0.3s ease;
-  }
-  .tier-tab:hover { color: #FFFFFF; }
-  .tier-tab.active { color: #0B0F1A; }
-  .tier-star { color: #FFD75E; margin-left: 3px; font-size: 11px; }
-  .tier-tab.active .tier-star { color: #6E4A00; }
-
-  /* Compact Live Animated Stats Strip right beneath tier switcher */
-  .stats-strip {
+  /* Minimal Corner HUD (never touches the center 3D Crown logo) */
+  .hud-top-left {
+    position: absolute; top: 14px; left: 16px; z-index: 30; pointer-events: none;
     display: flex; align-items: center; gap: 8px;
-    padding: 5px 10px; border-radius: 999px;
-    background: rgba(8, 13, 25, 0.56);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    pointer-events: auto;
-  }
-  .stat-chip {
-    display: flex; align-items: center; gap: 6px;
-    padding: 2px 8px; border-radius: 999px;
-    font-size: 10.6px; color: rgba(230, 240, 255, 0.85); white-space: nowrap;
-  }
-  .stat-chip + .stat-chip { border-left: 1px solid rgba(255, 255, 255, 0.14); }
-  .stat-k { opacity: 0.7; font-weight: 600; }
-  .stat-v { font-weight: 800; color: #FFFFFF; font-variant-numeric: tabular-nums; transition: color 0.35s ease; }
-  .stat-bar-wrap { width: 34px; height: 4px; border-radius: 99px; background: rgba(255,255,255,0.16); overflow: hidden; }
-  .stat-bar-fill { height: 100%; border-radius: 99px; width: 10%; transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), background 0.45s ease; }
-
-  /* TOP RIGHT HUD (stays clear of top-left Streamlit Exit/Upgrade buttons) */
-  .hud-top-right {
-    position: absolute; top: 14px; right: 16px; z-index: 45;
-    display: flex; align-items: center; gap: 7px;
   }
   .hud-pill {
-    font-size: 10.8px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase;
-    padding: 7px 11px; border-radius: 999px;
-    color: #FFF7DC; background: rgba(8, 12, 22, 0.65);
-    border: 1px solid rgba(244, 212, 110, 0.48);
-    backdrop-filter: blur(10px); display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase;
+    padding: 5px 11px; border-radius: 999px;
+    color: #FFF7DC; background: rgba(8, 12, 22, 0.62);
+    border: 1px solid rgba(244, 212, 110, 0.55);
+    backdrop-filter: blur(8px);
+    display: inline-flex; align-items: center; gap: 6px;
   }
-  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #42F5A4; box-shadow: 0 0 10px #42F5A4; }
+  .live-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: #42F5A4;
+    box-shadow: 0 0 10px #42F5A4;
+  }
   .live-dot.warn { background: #FF8A65; box-shadow: 0 0 10px #FF8A65; }
+
+  .hud-top-right {
+    position: absolute; top: 14px; right: 16px; z-index: 30;
+    display: flex; gap: 7px;
+  }
   .hud-btn {
     cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 700;
-    padding: 7px 12px; border-radius: 999px;
-    color: #FFF8E1; background: rgba(10, 16, 30, 0.72);
-    border: 1px solid rgba(132, 232, 255, 0.5);
-    backdrop-filter: blur(10px); transition: all 0.22s ease;
+    padding: 5px 11px; border-radius: 999px;
+    color: #FFF8E1; background: rgba(12, 18, 32, 0.72);
+    border: 1px solid rgba(132, 232, 255, 0.52);
+    backdrop-filter: blur(8px);
+    transition: all 0.2s ease;
   }
-  .hud-btn:hover { border-color: #FFE082; background: rgba(212, 167, 44, 0.28); }
+  .hud-btn:hover {
+    border-color: #FFE082; background: rgba(212, 167, 44, 0.28);
+  }
 
-  /* BOTTOM HUD */
   .hud-bottom-left {
-    position: absolute; bottom: 16px; left: 16px; z-index: 40; pointer-events: none;
-    font-size: 11px; color: rgba(226, 242, 255, 0.78);
-    background: rgba(8, 12, 22, 0.56);
+    position: absolute; bottom: 14px; left: 16px; z-index: 30; pointer-events: none;
+    font-size: 11px; color: rgba(226, 242, 255, 0.76);
+    background: rgba(8, 12, 22, 0.52);
     border: 1px solid rgba(130, 225, 255, 0.28);
-    padding: 6px 13px; border-radius: 999px; backdrop-filter: blur(8px);
+    padding: 5px 12px; border-radius: 999px; backdrop-filter: blur(6px);
   }
+
   .hud-inspector {
-    position: absolute; bottom: 16px; right: 16px; z-index: 42;
-    max-width: 300px; padding: 11px 15px; border-radius: 14px;
-    background: rgba(8, 13, 25, 0.86);
-    border: 1.3px solid rgba(244, 212, 110, 0.76);
-    backdrop-filter: blur(12px); color: #FFFFFF;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.48);
-    opacity: 0; transform: translateY(10px); pointer-events: none;
-    transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease;
+    position: absolute; bottom: 14px; right: 16px; z-index: 32;
+    max-width: 290px; padding: 10px 14px; border-radius: 14px;
+    background: rgba(8, 13, 25, 0.84);
+    border: 1.3px solid rgba(244, 212, 110, 0.75);
+    backdrop-filter: blur(12px);
+    color: #FFFFFF;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+    display: none;
   }
-  .hud-inspector.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .hud-inspector.show { display: block; }
   .insp-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 4px; }
   .insp-title { font-size: 13px; font-weight: 800; color: #FFE184; }
   .insp-badge {
@@ -835,62 +700,27 @@ HOLOGRAM_3D_TEMPLATE = """
     background: rgba(124, 232, 255, 0.2); border: 1px solid rgba(124, 232, 255, 0.65); color: #C9F7FF;
   }
   .insp-val { font-size: 12px; font-weight: 700; color: #FFFFFF; margin-bottom: 3px; }
-  .insp-desc { font-size: 11px; color: rgba(232, 240, 255, 0.84); line-height: 1.42; }
-
-  @media (max-width: 1020px) {
-    .top-center-dock { top: 62px; }
-    .hud-top-right .hud-pill { display: none; }
-    .stats-strip { flex-wrap: wrap; justify-content: center; border-radius: 16px; max-width: 92vw; }
-    .stat-chip + .stat-chip { border-left: none; }
-    .hud-bottom-left { display: none; }
-  }
+  .insp-desc { font-size: 11px; color: rgba(232, 240, 255, 0.82); line-height: 1.4; }
 </style>
 </head>
 <body>
 <div id="holo-root">
   <div class="holo-scanlines"></div>
-  <div class="holo-laser" id="holo-laser"></div>
+  <div class="holo-laser"></div>
 
   <canvas id="cv-back" class="layer-canvas"></canvas>
   <canvas id="cv-crown" class="layer-canvas"></canvas>
   <canvas id="cv-front" class="layer-canvas"></canvas>
   <div id="nodes-layer"></div>
 
-  <div class="top-center-dock">
-    <div class="tier-switcher" id="tier-switcher">
-      <div id="tier-indicator"></div>
-      <button class="tier-tab" data-tier="Standard">Standard</button>
-      <button class="tier-tab" data-tier="Royal">Royal</button>
-      <button class="tier-tab" data-tier="Imperial">Imperial</button>
-    </div>
-    <div class="stats-strip" id="stats-strip">
-      <div class="stat-chip">
-        <span class="stat-k" id="sk-msg"></span>
-        <span class="stat-v" id="sv-msg"></span>
-        <span class="stat-bar-wrap"><span class="stat-bar-fill" id="sb-msg"></span></span>
-      </div>
-      <div class="stat-chip">
-        <span class="stat-k" id="sk-img"></span>
-        <span class="stat-v" id="sv-img"></span>
-        <span class="stat-bar-wrap"><span class="stat-bar-fill" id="sb-img"></span></span>
-      </div>
-      <div class="stat-chip">
-        <span class="stat-k" id="sk-ctx"></span>
-        <span class="stat-v" id="sv-ctx"></span>
-      </div>
-      <div class="stat-chip">
-        <span class="stat-k" id="sk-orb"></span>
-        <span class="stat-v" id="sv-orb"></span>
-      </div>
-    </div>
-  </div>
-
-  <div class="hud-top-right">
+  <div class="hud-top-left">
     <div class="hud-pill"><span id="hud-dot" class="live-dot"></span><span id="hud-engine"></span></div>
+    <div class="hud-pill" id="hud-tier"></div>
+  </div>
+  <div class="hud-top-right">
     <button class="hud-btn" id="btn-pause"></button>
     <button class="hud-btn" id="btn-reset"></button>
   </div>
-
   <div class="hud-bottom-left" id="hud-hint"></div>
 
   <div class="hud-inspector" id="hud-inspector">
@@ -906,43 +736,18 @@ HOLOGRAM_3D_TEMPLATE = """
 <script>
 (function() {
   const DATA = __HOLO_DATA__;
-  const TIER_RANK = { Standard: 0, Royal: 1, Imperial: 2 };
-
   const root = document.getElementById('holo-root');
-  const laserEl = document.getElementById('holo-laser');
+  root.classList.add('tier-' + DATA.tier.toLowerCase());
+
   document.getElementById('hud-engine').textContent = DATA.engineLabel;
   if (!DATA.engineOk) document.getElementById('hud-dot').classList.add('warn');
+  document.getElementById('hud-tier').textContent = 'TIER · ' + DATA.tier.toUpperCase();
   document.getElementById('hud-hint').textContent = DATA.hint;
-
-  document.getElementById('sk-msg').textContent = DATA.statLabels.msg + ':';
-  document.getElementById('sk-img').textContent = DATA.statLabels.img + ':';
-  document.getElementById('sk-ctx').textContent = DATA.statLabels.ctx + ':';
-  document.getElementById('sk-orb').textContent = DATA.statLabels.orb + ':';
-
-  const svMsg = document.getElementById('sv-msg');
-  const sbMsg = document.getElementById('sb-msg');
-  const svImg = document.getElementById('sv-img');
-  const sbImg = document.getElementById('sb-img');
-  const svCtx = document.getElementById('sv-ctx');
-  const svOrb = document.getElementById('sv-orb');
 
   const btnPause = document.getElementById('btn-pause');
   const btnReset = document.getElementById('btn-reset');
   btnPause.textContent = DATA.pauseLabel;
   btnReset.textContent = DATA.resetLabel;
-
-  const indicator = document.getElementById('tier-indicator');
-  const tierTabs = Array.from(document.querySelectorAll('.tier-tab'));
-  tierTabs.forEach(tab => {
-    const tName = tab.dataset.tier;
-    if (tName === DATA.activeTier) {
-      tab.innerHTML = tName + '<span class="tier-star" title="' + DATA.activePlanTip + '">★</span>';
-    }
-    tab.addEventListener('click', (e) => {
-      e.stopPropagation();
-      setTier(tName, true);
-    });
-  });
 
   const cvBack = document.getElementById('cv-back');
   const cvCrown = document.getElementById('cv-crown');
@@ -958,176 +763,77 @@ HOLOGRAM_3D_TEMPLATE = """
   const inspVal = document.getElementById('insp-val');
   const inspDesc = document.getElementById('insp-desc');
 
-  // Numeric RGB palettes for buttery-smooth frame-by-frame color morphing!
+  // Tier Hologram Palettes
   const PALETTES = {
-    Standard: {
-      bgCenter: [14, 38, 66],
-      bgMid: [7, 20, 38],
-      bgEdge: [3, 8, 18],
-      orbit: [110, 224, 255],
-      orbitFront: [140, 240, 255],
-      bond: [124, 232, 255],
-      beam: [236, 204, 108],
-      wire: [148, 242, 255],
-      glowA: [98, 222, 255],
-      glowB: [244, 204, 92],
-      goldFront: [228, 194, 94],
-      goldSide: [130, 178, 210],
-      gem: [148, 244, 255],
-      particle: [146, 236, 255],
-      orbTop: [255, 255, 255],
-      orbMid: [222, 246, 255],
-      orbDark: [68, 146, 186],
-      accentCss: 'linear-gradient(125deg, #9CEBFF 0%, #E7D282 100%)',
-      accentShadow: '0 0 18px rgba(130, 232, 255, 0.58)',
-      barCss: 'linear-gradient(90deg, #6CE4FF, #EED47B)',
-      laserA: 'rgba(116, 228, 255, 0.14)',
-      laserB: 'rgba(255, 228, 146, 0.2)',
-      coreScale: 0.96,
-      distOffset: -55,
-      speedMult: 0.95,
-      baseRings: 3
+    standard: {
+      orbit: 'rgba(116, 228, 255, 0.34)',
+      orbitFront: 'rgba(130, 236, 255, 0.62)',
+      bond: 'rgba(124, 232, 255, 0.36)',
+      beam: 'rgba(244, 212, 110, 0.28)',
+      wire: 'rgba(142, 240, 255, 0.85)',
+      glowA: 'rgba(110, 228, 255, 0.38)',
+      glowB: 'rgba(244, 206, 92, 0.24)',
+      goldFront: [232, 194, 84],
+      goldSide: [148, 178, 205],
+      gem: '#9CF4FF',
+      particle: 'rgba(154, 236, 255, 0.68)'
     },
-    Royal: {
-      bgCenter: [40, 24, 88],
-      bgMid: [18, 12, 46],
-      bgEdge: [6, 5, 18],
-      orbit: [176, 142, 255],
-      orbitFront: [242, 210, 110],
-      bond: [192, 152, 255],
-      beam: [246, 212, 108],
-      wire: [242, 214, 124],
-      glowA: [164, 118, 255],
-      glowB: [246, 206, 94],
+    royal: {
+      orbit: 'rgba(164, 134, 255, 0.36)',
+      orbitFront: 'rgba(244, 212, 110, 0.68)',
+      bond: 'rgba(176, 146, 255, 0.42)',
+      beam: 'rgba(246, 212, 108, 0.32)',
+      wire: 'rgba(246, 216, 120, 0.9)',
+      glowA: 'rgba(156, 112, 255, 0.42)',
+      glowB: 'rgba(246, 208, 92, 0.32)',
       goldFront: [242, 204, 88],
-      goldSide: [164, 120, 232],
-      gem: [218, 182, 255],
-      particle: [218, 188, 255],
-      orbTop: [255, 255, 255],
-      orbMid: [236, 208, 255],
-      orbDark: [130, 88, 206],
-      accentCss: 'linear-gradient(125deg, #D3B2FF 0%, #F4CE62 100%)',
-      accentShadow: '0 0 20px rgba(196, 150, 255, 0.65)',
-      barCss: 'linear-gradient(90deg, #C79CFF, #F5CE5E)',
-      laserA: 'rgba(176, 134, 255, 0.16)',
-      laserB: 'rgba(248, 214, 112, 0.25)',
-      coreScale: 1.04,
-      distOffset: -12,
-      speedMult: 1.18,
-      baseRings: 4
+      goldSide: [168, 126, 224],
+      gem: '#D7B4FF',
+      particle: 'rgba(220, 194, 255, 0.72)'
     },
-    Imperial: {
-      bgCenter: [52, 36, 8],
-      bgMid: [20, 14, 6],
-      bgEdge: [4, 4, 6],
-      orbit: [246, 202, 78],
-      orbitFront: [255, 232, 142],
-      bond: [252, 214, 98],
-      beam: [132, 236, 255],
-      wire: [255, 240, 178],
-      glowA: [255, 210, 78],
-      glowB: [116, 230, 255],
-      goldFront: [255, 218, 98],
-      goldSide: [192, 138, 28],
-      gem: [255, 246, 186],
-      particle: [255, 226, 128],
-      orbTop: [255, 255, 255],
-      orbMid: [255, 226, 120],
-      orbDark: [182, 124, 12],
-      accentCss: 'linear-gradient(125deg, #FFF3B0 0%, #F3B92A 55%, #FFE47A 100%)',
-      accentShadow: '0 0 24px rgba(255, 208, 72, 0.78)',
-      barCss: 'linear-gradient(90deg, #FFE47A, #FFAE19)',
-      laserA: 'rgba(255, 210, 84, 0.17)',
-      laserB: 'rgba(148, 238, 255, 0.24)',
-      coreScale: 1.12,
-      distOffset: 30,
-      speedMult: 1.42,
-      baseRings: 5
+    imperial: {
+      orbit: 'rgba(244, 204, 86, 0.36)',
+      orbitFront: 'rgba(255, 224, 124, 0.76)',
+      bond: 'rgba(248, 212, 102, 0.44)',
+      beam: 'rgba(128, 234, 255, 0.32)',
+      wire: 'rgba(255, 238, 172, 0.95)',
+      glowA: 'rgba(252, 210, 84, 0.44)',
+      glowB: 'rgba(116, 232, 255, 0.26)',
+      goldFront: [255, 216, 98],
+      goldSide: [188, 136, 28],
+      gem: '#FFF3B0',
+      particle: 'rgba(255, 226, 132, 0.78)'
     }
   };
+  const PAL = PALETTES[DATA.tier.toLowerCase()] || PALETTES.standard;
 
-  function clonePal(p) {
-    const out = {};
-    for (const k in p) {
-      out[k] = Array.isArray(p[k]) ? p[k].slice() : p[k];
-    }
-    return out;
-  }
-  function rgb(arr, a) {
-    const r = Math.round(arr[0]), g = Math.round(arr[1]), b = Math.round(arr[2]);
-    return a === undefined ? ('rgb(' + r + ',' + g + ',' + b + ')') : ('rgba(' + r + ',' + g + ',' + b + ',' + a.toFixed(3) + ')');
-  }
-  function lerp(a, b, t) { return a + (b - a) * t; }
-  function lerpArr(dst, src, t) {
-    dst[0] = lerp(dst[0], src[0], t);
-    dst[1] = lerp(dst[1], src[1], t);
-    dst[2] = lerp(dst[2], src[2], t);
-  }
-  function easeOutCubic(u) { const x = Math.max(0, Math.min(1, u)); return 1 - Math.pow(1 - x, 3); }
-  function easeOutBack(u) {
-    const x = Math.max(0, Math.min(1, u));
-    const c1 = 1.65, c3 = c1 + 1;
-    return Math.max(0, 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2));
-  }
-  function fmtNum(n) { return Math.round(n).toLocaleString('en-US'); }
-
-  let currentTier = DATA.initialTier in PALETTES ? DATA.initialTier : 'Standard';
-  let curPal = clonePal(PALETTES[currentTier]);
-  let targetPal = PALETTES[currentTier];
-
-  // Smooth tweened stats
-  const curStats = {
-    msgMax: DATA.tiers[currentTier].msgLimit,
-    imgMax: DATA.tiers[currentTier].imgLimit,
-    ctx: DATA.tiers[currentTier].ctx,
-    orbCount: DATA.tiers[currentTier].orbCount,
-    infBlend: currentTier === 'Imperial' ? 1 : 0
-  };
-  let targetStats = { ...curStats };
-
-  // Expanding 3D shockwaves triggered on tier change
-  let waves = [];
-
-  // Canvas Sizing
-  let W = window.innerWidth, H = window.innerHeight, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  let W = 800, H = 600, DPR = Math.min(window.devicePixelRatio || 1, 2);
   function resize() {
-    W = Math.max(320, window.innerWidth);
-    H = Math.max(380, window.innerHeight);
+    const r = root.getBoundingClientRect();
+    W = Math.max(300, r.width);
+    H = Math.max(320, r.height);
     [cvBack, cvCrown, cvFront].forEach(c => {
       c.width = Math.round(W * DPR);
       c.height = Math.round(H * DPR);
     });
-    updateIndicator(false);
   }
+  resize();
+  window.addEventListener('resize', resize);
 
-  function updateIndicator(animate) {
-    const activeTab = tierTabs.find(t => t.dataset.tier === currentTier);
-    if (!activeTab) return;
-    if (!animate) indicator.style.transition = 'none';
-    indicator.style.width = activeTab.offsetWidth + 'px';
-    indicator.style.transform = 'translateX(' + (activeTab.offsetLeft - 4) + 'px)';
-    indicator.style.background = targetPal.accentCss;
-    indicator.style.boxShadow = targetPal.accentShadow;
-    if (!animate) {
-      void indicator.offsetWidth;
-      indicator.style.transition = '';
-    }
-  }
-
-  // Camera & Drag Controls (never reset when switching tiers!)
-  let camYaw = 0.34;
+  // Camera & Interaction State
+  let camYaw = 0.28;
   let camPitch = -0.22;
   let velYaw = 0;
   let velPitch = 0;
-  let userDist = 665;
-  let camDist = userDist + curPal.distOffset;
+  let camDist = 540;
+  let targetDist = 540;
   let isDragging = false;
   let lastX = 0, lastY = 0;
   let paused = false;
   let selectedId = null;
 
   root.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('.hud-btn') || e.target.closest('.tier-switcher') || e.target.closest('.hud-inspector') || e.target.closest('.stats-strip')) return;
+    if (e.target.closest('.hud-btn') || e.target.closest('.hud-inspector')) return;
     isDragging = true;
     lastX = e.clientX;
     lastY = e.clientY;
@@ -1140,8 +846,8 @@ HOLOGRAM_3D_TEMPLATE = """
     const dy = e.clientY - lastY;
     lastX = e.clientX;
     lastY = e.clientY;
-    velYaw = dx * 0.008;
-    velPitch = dy * 0.008;
+    velYaw = dx * 0.0085;
+    velPitch = dy * 0.0085;
     camYaw += velYaw;
     camPitch = Math.max(-1.42, Math.min(1.42, camPitch + velPitch));
   });
@@ -1149,7 +855,7 @@ HOLOGRAM_3D_TEMPLATE = """
 
   root.addEventListener('wheel', (e) => {
     e.preventDefault();
-    userDist = Math.max(410, Math.min(960, userDist + e.deltaY * 0.42));
+    targetDist = Math.max(340, Math.min(800, targetDist + e.deltaY * 0.35));
   }, { passive: false });
 
   btnPause.addEventListener('click', (e) => {
@@ -1159,27 +865,34 @@ HOLOGRAM_3D_TEMPLATE = """
   });
   btnReset.addEventListener('click', (e) => {
     e.stopPropagation();
-    camYaw = 0.34;
+    camYaw = 0.28;
     camPitch = -0.22;
     velYaw = 0;
     velPitch = 0;
-    userDist = 665;
+    targetDist = 540;
     selectedId = null;
     inspector.classList.remove('show');
-    nodeStates.forEach(ns => ns.el.classList.remove('selected'));
+    nodeEls.forEach(el => el.classList.remove('selected'));
   });
 
-  // 3D Projection Math
+  // 3D Math Helpers
   function rotateEuler(x, y, z, rx, ry, rz) {
-    const y1 = y * Math.cos(rx) - z * Math.sin(rx);
-    const z1 = y * Math.sin(rx) + z * Math.cos(rx);
-    const x2 = x * Math.cos(ry) + z1 * Math.sin(ry);
-    const z2 = -x * Math.sin(ry) + z1 * Math.cos(ry);
-    const x3 = x2 * Math.cos(rz) - y1 * Math.sin(rz);
-    const y3 = x2 * Math.sin(rz) + y1 * Math.cos(rz);
+    // Rotate X
+    let y1 = y * Math.cos(rx) - z * Math.sin(rx);
+    let z1 = y * Math.sin(rx) + z * Math.cos(rx);
+    let x1 = x;
+    // Rotate Y
+    let x2 = x1 * Math.cos(ry) + z1 * Math.sin(ry);
+    let z2 = -x1 * Math.sin(ry) + z1 * Math.cos(ry);
+    let y2 = y1;
+    // Rotate Z
+    let x3 = x2 * Math.cos(rz) - y2 * Math.sin(rz);
+    let y3 = x2 * Math.sin(rz) + y2 * Math.cos(rz);
     return { x: x3, y: y3, z: z2 };
   }
+
   function toCamera(p) {
+    // Yaw around Y, then Pitch around X
     const cy = Math.cos(camYaw), sy = Math.sin(camYaw);
     const x1 = p.x * cy + p.z * sy;
     const z1 = -p.x * sy + p.z * cy;
@@ -1188,95 +901,1246 @@ HOLOGRAM_3D_TEMPLATE = """
     const z2 = p.y * sx + z1 * cx;
     return { x: x1, y: y2, z: z2 };
   }
+
   function project(cp) {
-    const fov = Math.min(W * 0.96, H * 1.02);
+    const fov = Math.min(W, H) * 1.12;
     const depth = camDist + cp.z;
-    if (depth < 50) return null;
+    if (depth < 40) return null;
     const scale = fov / depth;
-    return { x: W * 0.5 + cp.x * scale, y: H * 0.535 + cp.y * scale, z: cp.z, scale };
+    return {
+      x: W * 0.5 + cp.x * scale,
+      y: H * 0.5 + cp.y * scale,
+      z: cp.z,
+      scale: scale
+    };
   }
 
   // ==========================================
-  // TRUE 3D EXTRUDED CROWN LOGO (NO TEXT IN CENTER)
+  // TRUE 3D EXTRUDED CROWN GEOMETRY (CENTER ONLY, NO TEXT)
   // ==========================================
-  const S = 1.38;
+  const S = 1.28;
   function mapPt(x, y) { return [(x - 60) * S, (y - 54) * S]; }
-  const CROWN_BODY_2D = [[22,72],[10,35],[33,53],[36,22],[53,49],[60,15],[67,49],[84,22],[87,53],[110,35],[98,72],[60,65]].map(p => mapPt(p[0], p[1]));
-  const CROWN_BAND1_2D = [[23.5,75.5],[60,68.5],[96.5,75.5],[94.5,85.5],[60,78.5],[25.5,85.5]].map(p => mapPt(p[0], p[1]));
-  const CROWN_BAND2_2D = [[26.5,88.5],[60,81.8],[93.5,88.5],[92.2,92.8],[60,86.2],[27.8,92.8]].map(p => mapPt(p[0], p[1]));
+
+  const CROWN_BODY_2D = [
+    [22,72],[10,35],[33,53],[36,22],[53,49],[60,15],
+    [67,49],[84,22],[87,53],[110,35],[98,72],[60,65]
+  ].map(p => mapPt(p[0], p[1]));
+
+  const CROWN_BAND1_2D = [
+    [23.5,75.5],[60,68.5],[96.5,75.5],[94.5,85.5],[60,78.5],[25.5,85.5]
+  ].map(p => mapPt(p[0], p[1]));
+
+  const CROWN_BAND2_2D = [
+    [26.5,88.5],[60,81.8],[93.5,88.5],[92.2,92.8],[60,86.2],[27.8,92.8]
+  ].map(p => mapPt(p[0], p[1]));
+
   const CROWN_GEMS_2D = [
     [[60,72.8],[68.5,76.8],[60,80.8],[51.5,76.8]],
     [[41.5,74.8],[48.5,78.2],[41.5,81.6],[34.5,78.2]],
     [[78.5,74.8],[85.5,78.2],[78.5,81.6],[71.5,78.2]]
   ].map(poly => poly.map(p => mapPt(p[0], p[1])));
-  const CROWN_ORBS = [[9.5,33,5.5],[35.5,20,5.8],[60,12.5,6.3],[84.5,20,5.8],[110.5,33,5.5]].map(o => ({
-    x: (o[0] - 60) * S, y: (o[1] - 54) * S, z: 0, r: o[2] * S
-  }));
+
+  const CROWN_ORBS = [
+    [9.5,33,5.5], [35.5,20,5.8], [60,12.5,6.3], [84.5,20,5.8], [110.5,33,5.5]
+  ].map(o => ({ x: (o[0] - 60) * S, y: (o[1] - 54) * S, z: 0, r: o[2] * S }));
 
   function buildExtrudedFaces(poly2d, halfDepth, kind) {
     const faces = [];
-    faces.push({ verts: poly2d.map(p => ({ x: p[0], y: p[1], z: -halfDepth })), kind });
-    faces.push({ verts: poly2d.slice().reverse().map(p => ({ x: p[0], y: p[1], z: halfDepth })), kind });
-    for (let i = 0; i < poly2d.length; i++) {
-      const a = poly2d[i], b = poly2d[(i + 1) % poly2d.length];
+    const front = poly2d.map(p => ({ x: p[0], y: p[1], z: -halfDepth }));
+    const back = poly2d.slice().reverse().map(p => ({ x: p[0], y: p[1], z: halfDepth }));
+    faces.push({ verts: front, kind: kind, isCap: true, nz: -1 });
+    faces.push({ verts: back, kind: kind, isCap: true, nz: 1 });
+    const n = poly2d.length;
+    for (let i = 0; i < n; i++) {
+      const a = poly2d[i];
+      const b = poly2d[(i + 1) % n];
       faces.push({
         verts: [
-          { x: a[0], y: a[1], z: -halfDepth }, { x: b[0], y: b[1], z: -halfDepth },
-          { x: b[0], y: b[1], z: halfDepth }, { x: a[0], y: a[1], z: halfDepth }
+          { x: a[0], y: a[1], z: -halfDepth },
+          { x: b[0], y: b[1], z: -halfDepth },
+          { x: b[0], y: b[1], z: halfDepth },
+          { x: a[0], y: a[1], z: halfDepth }
         ],
-        kind: 'side'
+        kind: 'side',
+        isCap: false
       });
     }
     return faces;
   }
+
   const CROWN_FACES = [
-    ...buildExtrudedFaces(CROWN_BODY_2D, 11.5, 'body'),
-    ...buildExtrudedFaces(CROWN_BAND1_2D, 14, 'band'),
-    ...buildExtrudedFaces(CROWN_BAND2_2D, 12.6, 'band')
+    ...buildExtrudedFaces(CROWN_BODY_2D, 11, 'body'),
+    ...buildExtrudedFaces(CROWN_BAND1_2D, 13.5, 'band'),
+    ...buildExtrudedFaces(CROWN_BAND2_2D, 12.2, 'band')
   ];
+  // Add dual-sided 3D gems so back view is equally detailed
   CROWN_GEMS_2D.forEach(poly => {
-    CROWN_FACES.push({ verts: poly.map(p => ({ x: p[0], y: p[1], z: -15.8 })), kind: 'gem' });
-    CROWN_FACES.push({ verts: poly.slice().reverse().map(p => ({ x: p[0], y: p[1], z: 15.8 })), kind: 'gem' });
+    CROWN_FACES.push({
+      verts: poly.map(p => ({ x: p[0], y: p[1], z: -15.2 })),
+      kind: 'gem', isCap: true
+    });
+    CROWN_FACES.push({
+      verts: poly.slice().reverse().map(p => ({ x: p[0], y: p[1], z: 15.2 })),
+      kind: 'gem', isCap: true
+    });
   });
 
   // ==========================================
-  // 5 MULTI-DIRECTIONAL ATOMIC ORBITS
-  //   0..2: Standard+ | 3: Royal+ | 4: Imperial!
+  // MULTI-DIRECTIONAL ATOMIC ORBITS & STATUS NODES
   // ==========================================
   const ORBITS = [
-    { rx: 215, ry: 202, tiltX: 0.42, tiltY: 0.22, tiltZ: 0.16, speed: 0.28, minRank: 0 },
-    { rx: 234, ry: 214, tiltX: -0.58, tiltY: 0.88, tiltZ: -0.34, speed: -0.25, minRank: 0 },
-    { rx: 224, ry: 224, tiltX: 1.04, tiltY: -0.46, tiltZ: 0.56, speed: 0.26, minRank: 0 },
-    { rx: 266, ry: 220, tiltX: -0.94, tiltY: -0.78, tiltZ: 0.28, speed: -0.22, minRank: 1 },
-    { rx: 298, ry: 242, tiltX: 0.22, tiltY: -1.06, tiltZ: -0.48, speed: 0.19, minRank: 2 }
-  ].map(o => ({
-    ...o,
-    presence: TIER_RANK[currentTier] >= o.minRank ? 1 : 0,
-    targetPresence: TIER_RANK[currentTier] >= o.minRank ? 1 : 0,
-    delay: 0
-  }));
+    { rx: 222, ry: 208, tiltX: 0.42, tiltY: 0.22, tiltZ: 0.18, speed: 0.0052 },
+    { rx: 236, ry: 214, tiltX: -0.58, tiltY: 0.88, tiltZ: -0.35, speed: -0.0046 },
+    { rx: 215, ry: 228, tiltX: 1.05, tiltY: -0.48, tiltZ: 0.55, speed: 0.0049 },
+    { rx: 244, ry: 196, tiltX: -0.92, tiltY: -0.78, tiltZ: 0.28, speed: -0.0042 }
+  ];
 
-  function orbitPoint(orb, theta, radiusScale) {
-    const lx = Math.cos(theta) * orb.rx * radiusScale;
-    const ly = Math.sin(theta) * orb.ry * radiusScale;
+  // Create DOM elements for orbiting status nodes
+  const nodeStates = DATA.nodes.map((n, idx) => {
+    const orbitIdx = idx % ORBITS.length;
+    const pairSlot = Math.floor(idx / ORBITS.length);
+    const phase = pairSlot * Math.PI + (orbitIdx * 0.85);
+    const el = document.createElement('div');
+    el.className = 'holo-node state-' + n.state;
+    el.innerHTML =
+      '<span class="node-orb"></span>' +
+      '<div class="node-text">' +
+        '<span class="node-title">' + n.title + '</span>' +
+        '<span class="node-val">' + n.value + '</span>' +
+      '</div>';
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      selectedId = (selectedId === n.id) ? null : n.id;
+      nodeEls.forEach(item => item.classList.remove('selected'));
+      if (selectedId) {
+        el.classList.add('selected');
+        inspTitle.textContent = n.title;
+        inspBadge.textContent = n.badge;
+        inspVal.textContent = n.value;
+        inspDesc.textContent = n.desc;
+        inspector.classList.add('show');
+      } else {
+        inspector.classList.remove('show');
+      }
+    });
+    nodesLayer.appendChild(el);
+    return { data: n, orbitIdx, angle: phase, el, world: {x:0,y:0,z:0}, cam: {x:0,y:0,z:0}, proj: null };
+  });
+  const nodeEls = nodeStates.map(s => s.el);
+
+  // Ambient Hologram Dust Particles in 3D Sphere
+  const PARTICLES = Array.from({ length: 68 }, (_, i) => {
+    const u = Math.random();
+    const v = Math.random();
+    const theta = u * 2 * Math.PI;
+    const phi = Math.acos(2 * v - 1);
+    const rad = 115 + Math.random() * 195;
+    return {
+      x: rad * Math.sin(phi) * Math.cos(theta),
+      y: rad * Math.sin(phi) * Math.sin(theta),
+      z: rad * Math.cos(phi),
+      size: 1.1 + Math.random() * 1.9,
+      phase: i * 0.4
+    };
+  });
+
+  function orbitPoint(orb, theta) {
+    const lx = Math.cos(theta) * orb.rx;
+    const ly = Math.sin(theta) * orb.ry;
     return rotateEuler(lx, ly, 0, orb.tiltX, orb.tiltY, orb.tiltZ);
   }
 
-  // Build All 13 Feature Nodes (each stays mounted for smooth spiral enter/exit!)
-  const nodeStates = DATA.nodes.map(n => {
-    const initActive = TIER_RANK[currentTier] >= TIER_RANK[n.minTier];
-    const el = document.createElement('div');
-    const initCfg = n.perTier[currentTier] || n.perTier[n.minTier] || n.perTier.Standard;
-    el.className = 'holo-node state-' + initCfg.state;
-    const titleEl = document.createElement('span');
-    titleEl.className = 'node-title';
-    titleEl.textContent = n.title;
-    const valEl = document.createElement('span');
-    valEl.className = 'node-val';
-    valEl.textContent = initCfg.value;
-    const textWrap = document.createElement('div');
-    textWrap.className = 'node-text';
-    textWrap.appendChild(titleEl);
-    textWrap.appendChild(valEl);
-    const orbDot = document.createElement('span');
-    orbDot.class
+  let tick = 0;
+
+  function render() {
+    tick += 0.016;
+    camDist += (targetDist - camDist) * 0.12;
+
+    if (!isDragging) {
+      camYaw += velYaw;
+      camPitch = Math.max(-1.42, Math.min(1.42, camPitch + velPitch));
+      velYaw *= 0.93;
+      velPitch *= 0.93;
+      if (!paused) {
+        camYaw += 0.0024;
+      }
+    }
+
+    // Advance orbital angles
+    if (!paused) {
+      nodeStates.forEach(ns => {
+        ns.angle += ORBITS[ns.orbitIdx].speed;
+      });
+    }
+
+    // Clear all 3 canvases
+    [ctxBack, ctxCrown, ctxFront].forEach(ctx => {
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+    });
+
+    const cx = W * 0.5, cy = H * 0.5;
+
+    // 1. Background Hologram Core Aura + Equatorial Grid Ring
+    const aura = ctxBack.createRadialGradient(cx, cy, 12, cx, cy, Math.min(W, H) * 0.44);
+    aura.addColorStop(0, PAL.glowA);
+    aura.addColorStop(0.45, PAL.glowB);
+    aura.addColorStop(1, 'rgba(0,0,0,0)');
+    ctxBack.fillStyle = aura;
+    ctxBack.fillRect(0, 0, W, H);
+
+    // Subtle 3D holographic base projection ring below crown
+    ctxBack.save();
+    ctxBack.strokeStyle = PAL.orbit;
+    ctxBack.lineWidth = 1;
+    for (let r = 110; r <= 230; r += 60) {
+      ctxBack.beginPath();
+      let started = false;
+      for (let a = 0; a <= 64; a++) {
+        const ang = (a / 64) * Math.PI * 2;
+        const wp = { x: Math.cos(ang) * r, y: 128, z: Math.sin(ang) * r };
+        const pr = project(toCamera(wp));
+        if (!pr) continue;
+        if (!started) { ctxBack.moveTo(pr.x, pr.y); started = true; }
+        else ctxBack.lineTo(pr.x, pr.y);
+      }
+      ctxBack.globalAlpha = 0.25;
+      ctxBack.stroke();
+    }
+    ctxBack.restore();
+
+    // 2. Compute Status Node World / Camera / Screen Positions
+    nodeStates.forEach(ns => {
+      ns.world = orbitPoint(ORBITS[ns.orbitIdx], ns.angle);
+      ns.cam = toCamera(ns.world);
+      ns.proj = project(ns.cam);
+    });
+
+    // 3. Draw Multi-Directional Atomic Orbit Rings (split back vs front of center)
+    const SEGMENTS = 72;
+    ORBITS.forEach((orb, oi) => {
+      for (let i = 0; i < SEGMENTS; i++) {
+        const a0 = (i / SEGMENTS) * Math.PI * 2;
+        const a1 = ((i + 1) / SEGMENTS) * Math.PI * 2;
+        const c0 = toCamera(orbitPoint(orb, a0));
+        const c1 = toCamera(orbitPoint(orb, a1));
+        const p0 = project(c0);
+        const p1 = project(c1);
+        if (!p0 || !p1) continue;
+        const midZ = (c0.z + c1.z) * 0.5;
+        const targetCtx = midZ > 0 ? ctxBack : ctxFront;
+        targetCtx.beginPath();
+        targetCtx.moveTo(p0.x, p0.y);
+        targetCtx.lineTo(p1.x, p1.y);
+        targetCtx.strokeStyle = midZ > 0 ? PAL.orbit : PAL.orbitFront;
+        targetCtx.lineWidth = midZ > 0 ? 1.1 : 1.7;
+        targetCtx.stroke();
+      }
+
+      // Traveling energy photon on each atomic ring
+      const photonAng = tick * (orb.speed * 130) + oi * 1.7;
+      const pc = toCamera(orbitPoint(orb, photonAng));
+      const pp = project(pc);
+      if (pp) {
+        const tCtx = pc.z > 0 ? ctxBack : ctxFront;
+        tCtx.beginPath();
+        tCtx.arc(pp.x, pp.y, Math.max(2, 3.2 * pp.scale), 0, Math.PI * 2);
+        tCtx.fillStyle = '#FFFFFF';
+        tCtx.shadowColor = PAL.wire;
+        tCtx.shadowBlur = 12;
+        tCtx.fill();
+        tCtx.shadowBlur = 0;
+      }
+    });
+
+    // 4. Draw Atomic Inter-Node Bonds & Core Energy Beams
+    const centerProj = project(toCamera({ x: 0, y: 0, z: 0 }));
+    for (let i = 0; i < nodeStates.length; i++) {
+      const a = nodeStates[i];
+      if (!a.proj) continue;
+
+      // Subtle energy tether from node to central 3D Crown core
+      if (centerProj) {
+        const midZ = a.cam.z * 0.5;
+        const tCtx = midZ > 0 ? ctxBack : ctxFront;
+        tCtx.save();
+        tCtx.beginPath();
+        tCtx.moveTo(centerProj.x, centerProj.y);
+        tCtx.lineTo(a.proj.x, a.proj.y);
+        tCtx.strokeStyle = PAL.beam;
+        tCtx.lineWidth = (selectedId === a.data.id) ? 2.0 : 0.9;
+        tCtx.setLineDash([4, 6]);
+        tCtx.lineDashOffset = -tick * 24;
+        tCtx.stroke();
+        tCtx.restore();
+      }
+
+      // Inter-node atomic connections (connect each node to next 2 nodes in shell)
+      for (let step = 1; step <= 2; step++) {
+        const b = nodeStates[(i + step) % nodeStates.length];
+        if (!b.proj) continue;
+        const midZ = (a.cam.z + b.cam.z) * 0.5;
+        const tCtx = midZ > 0 ? ctxBack : ctxFront;
+        tCtx.save();
+        tCtx.beginPath();
+        tCtx.moveTo(a.proj.x, a.proj.y);
+        tCtx.lineTo(b.proj.x, b.proj.y);
+        tCtx.strokeStyle = PAL.bond;
+        tCtx.lineWidth = 1.05;
+        tCtx.stroke();
+
+        // Moving signal pulse along inter-node bond
+        const u = (tick * 0.35 + i * 0.27 + step * 0.4) % 1;
+        const sx = a.proj.x + (b.proj.x - a.proj.x) * u;
+        const sy = a.proj.y + (b.proj.y - a.proj.y) * u;
+        tCtx.beginPath();
+        tCtx.arc(sx, sy, 2.0, 0, Math.PI * 2);
+        tCtx.fillStyle = PAL.wire;
+        tCtx.fill();
+        tCtx.restore();
+      }
+    }
+
+    // 5. Floating Hologram Dust Particles
+    PARTICLES.forEach(pt => {
+      const cp = toCamera(pt);
+      const pr = project(cp);
+      if (!pr) return;
+      const tCtx = cp.z > 0 ? ctxBack : ctxFront;
+      const pulse = 0.45 + 0.55 * Math.sin(tick * 2.2 + pt.phase);
+      tCtx.beginPath();
+      tCtx.arc(pr.x, pr.y, Math.max(0.8, pt.size * pr.scale), 0, Math.PI * 2);
+      tCtx.fillStyle = PAL.particle;
+      tCtx.globalAlpha = pulse * (cp.z > 0 ? 0.55 : 0.9);
+      tCtx.fill();
+      tCtx.globalAlpha = 1;
+    });
+
+    // 6. Render True 3D Volumetric Crown Logo at Exact Center (0, 0, 0)
+    const floatY = Math.sin(tick * 2.1) * 5.5;
+    const crownItems = [];
+
+    CROWN_FACES.forEach(face => {
+      const camVerts = face.verts.map(v => toCamera({ x: v.x, y: v.y + floatY, z: v.z }));
+      const projVerts = camVerts.map(project);
+      if (projVerts.some(v => !v)) return;
+      const avgZ = camVerts.reduce((acc, v) => acc + v.z, 0) / camVerts.length;
+
+      // Compute 3D surface normal for metallic holographic shading
+      const v0 = camVerts[0], v1 = camVerts[1], v2 = camVerts[2];
+      const ax = v1.x - v0.x, ay = v1.y - v0.y, az = v1.z - v0.z;
+      const bx = v2.x - v0.x, by = v2.y - v0.y, bz = v2.z - v0.z;
+      let nx = ay * bz - az * by;
+      let ny = az * bx - ax * bz;
+      let nz = ax * by - ay * bx;
+      const nLen = Math.hypot(nx, ny, nz) || 1;
+      nx /= nLen; ny /= nLen; nz /= nLen;
+
+      // Light vector coming from upper-front-left
+      const light = Math.abs(nx * -0.35 + ny * -0.45 + nz * -0.82);
+      crownItems.push({ type: 'face', z: avgZ, projVerts, kind: face.kind, light });
+    });
+
+    CROWN_ORBS.forEach(orb => {
+      const cp = toCamera({ x: orb.x, y: orb.y + floatY, z: orb.z });
+      const pr = project(cp);
+      if (pr) crownItems.push({ type: 'orb', z: cp.z, pr, r: orb.r * pr.scale });
+    });
+
+    // Painter's Algorithm (back to front)
+    crownItems.sort((a, b) => b.z - a.z);
+
+    // Subtle energy halo behind crown
+    if (centerProj) {
+      const haloR = 92 * centerProj.scale;
+      const gHalo = ctxCrown.createRadialGradient(centerProj.x, centerProj.y + floatY * centerProj.scale, 8, centerProj.x, centerProj.y + floatY * centerProj.scale, haloR);
+      gHalo.addColorStop(0, PAL.glowA);
+      gHalo.addColorStop(0.55, PAL.glowB);
+      gHalo.addColorStop(1, 'rgba(0,0,0,0)');
+      ctxCrown.fillStyle = gHalo;
+      ctxCrown.beginPath();
+      ctxCrown.arc(centerProj.x, centerProj.y + floatY * centerProj.scale, haloR, 0, Math.PI * 2);
+      ctxCrown.fill();
+    }
+
+    crownItems.forEach(item => {
+      if (item.type === 'face') {
+        ctxCrown.beginPath();
+        item.projVerts.forEach((p, idx) => {
+          if (idx === 0) ctxCrown.moveTo(p.x, p.y);
+          else ctxCrown.lineTo(p.x, p.y);
+        });
+        ctxCrown.closePath();
+
+        if (item.kind === 'gem') {
+          ctxCrown.fillStyle = PAL.gem;
+          ctxCrown.globalAlpha = 0.92;
+          ctxCrown.fill();
+          ctxCrown.strokeStyle = '#FFFFFF';
+          ctxCrown.lineWidth = 1.0;
+          ctxCrown.stroke();
+        } else {
+          const base = item.kind === 'side' ? PAL.goldSide : PAL.goldFront;
+          const shade = 0.58 + item.light * 0.52;
+          const r = Math.min(255, Math.round(base[0] * shade));
+          const g = Math.min(255, Math.round(base[1] * shade));
+          const b = Math.min(255, Math.round(base[2] * shade));
+          ctxCrown.fillStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + (item.kind === 'side' ? 0.74 : 0.86) + ')';
+          ctxCrown.fill();
+          ctxCrown.strokeStyle = PAL.wire;
+          ctxCrown.lineWidth = item.kind === 'side' ? 0.75 : 1.25;
+          ctxCrown.stroke();
+        }
+        ctxCrown.globalAlpha = 1;
+      } else if (item.type === 'orb') {
+        const { x, y } = item.pr;
+        const rad = Math.max(3, item.r);
+        const og = ctxCrown.createRadialGradient(x - rad * 0.32, y - rad * 0.32, rad * 0.1, x, y, rad);
+        og.addColorStop(0, '#FFFFFF');
+        og.addColorStop(0.45, '#FFE07D');
+        og.addColorStop(1, '#B38212');
+        ctxCrown.beginPath();
+        ctxCrown.arc(x, y, rad, 0, Math.PI * 2);
+        ctxCrown.fillStyle = og;
+        ctxCrown.shadowColor = PAL.wire;
+        ctxCrown.shadowBlur = 10;
+        ctxCrown.fill();
+        ctxCrown.shadowBlur = 0;
+      }
+    });
+
+    // 7. Position Orbiting HTML Status Nodes with True Depth Layering
+    nodeStates.forEach(ns => {
+      if (!ns.proj) {
+        ns.el.style.opacity = '0';
+        return;
+      }
+      const depthScale = Math.max(0.68, Math.min(1.16, ns.proj.scale * 0.9));
+      const isBehind = ns.cam.z > 0;
+      const alpha = isBehind
+        ? Math.max(0.42, 0.84 - (ns.cam.z / 420))
+        : 1.0;
+
+      ns.el.style.transform =
+        'translate3d(' + ns.proj.x.toFixed(1) + 'px,' + ns.proj.y.toFixed(1) + 'px,0) translate(-50%,-50%) scale(' + depthScale.toFixed(3) + ')';
+      ns.el.style.opacity = alpha.toFixed(2);
+      // Behind crown => zIndex 8..11 (under #cv-crown at 12); In front => zIndex 18..25 (above #cv-front at 16)
+      ns.el.style.zIndex = isBehind
+        ? String(Math.max(7, Math.min(11, Math.round(11 - ns.cam.z / 90))))
+        : String(Math.max(18, Math.min(26, Math.round(22 - ns.cam.z / 70))));
+    });
+
+    requestAnimationFrame(render);
+  }
+
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>
+"""
+
+
+def build_hologram_3d_html(view_plan: str, T: dict, engine_ok: bool) -> str:
+    limits = PLAN_LIMITS[view_plan]
+    msg_val = (
+        f"{st.session_state.msg_used} / ∞ ({T['holo_unlimited']})"
+        if view_plan == "Imperial"
+        else f"{st.session_state.msg_used} / {limits['msg']}"
+    )
+    img_val = f"{st.session_state.img_used} / {limits['img']}"
+    ctx_val = f"{limits['history_window']} {T['holo_ctx_unit']}"
+
+    research_state = (
+        "locked"
+        if not limits["deep_research"]
+        else ("on" if st.session_state.deep_research else "ready")
+    )
+    img_state = "on" if st.session_state.create_image_mode else "ready"
+    search_state = "on" if st.session_state.use_search else "ready"
+
+    badge_map = {"on": T["st_on"], "ready": T["st_ready"], "locked": T["st_locked"]}
+    n_meta = T["holo_nodes"]
+
+    nodes = [
+        {
+            "id": "msg",
+            "title": n_meta["msg"][0],
+            "value": msg_val,
+            "desc": n_meta["msg"][1],
+            "state": "on",
+            "badge": T["st_on"],
+        },
+        {
+            "id": "img",
+            "title": n_meta["img"][0],
+            "value": img_val,
+            "desc": n_meta["img"][1],
+            "state": img_state,
+            "badge": badge_map[img_state],
+        },
+        {
+            "id": "ctx",
+            "title": n_meta["ctx"][0],
+            "value": ctx_val,
+            "desc": n_meta["ctx"][1],
+            "state": "on",
+            "badge": T["st_on"],
+        },
+        {
+            "id": "core",
+            "title": n_meta["core"][0],
+            "value": "4096 tok",
+            "desc": n_meta["core"][1],
+            "state": "on",
+            "badge": T["st_on"],
+        },
+        {
+            "id": "research",
+            "title": n_meta["research"][0],
+            "value": badge_map[research_state],
+            "desc": n_meta["research"][1],
+            "state": research_state,
+            "badge": badge_map[research_state],
+        },
+        {
+            "id": "search",
+            "title": n_meta["search"][0],
+            "value": badge_map[search_state],
+            "desc": n_meta["search"][1],
+            "state": search_state,
+            "badge": badge_map[search_state],
+        },
+        {
+            "id": "vision",
+            "title": n_meta["vision"][0],
+            "value": "Llama 3.2",
+            "desc": n_meta["vision"][1],
+            "state": "ready",
+            "badge": T["st_ready"],
+        },
+        {
+            "id": "title",
+            "title": n_meta["title"][0],
+            "value": "Llama 3.1",
+            "desc": n_meta["title"][1],
+            "state": "on",
+            "badge": T["st_on"],
+        },
+    ]
+
+    payload = {
+        "tier": view_plan,
+        "engineOk": engine_ok,
+        "engineLabel": T["holo_engine_ok"] if engine_ok else T["holo_engine_warn"],
+        "hint": T["holo_hint"],
+        "pauseLabel": T["holo_pause"],
+        "resumeLabel": T["holo_resume"],
+        "resetLabel": T["holo_reset"],
+        "nodes": nodes,
+    }
+    safe_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
+    return HOLOGRAM_3D_TEMPLATE.replace("__HOLO_DATA__", safe_json)
+
+
+# ==========================================
+# 5. CLOUDFLARE AI ENGINE HELPERS
+# ==========================================
+def _read_config_value(key: str) -> str:
+    if os.environ.get(key, "").strip():
+        return os.environ[key].strip()
+    try:
+        if key in st.secrets and str(st.secrets[key]).strip():
+            return str(st.secrets[key]).strip()
+    except Exception:
+        pass
+    if os.path.exists(".env"):
+        try:
+            with open(".env", "r", encoding="utf-8") as f:
+                for line in f:
+                    if line.strip().startswith(f"{key}="):
+                        return line.split("=", 1)[1].strip().strip('"').strip("'")
+        except Exception:
+            pass
+    return ""
+
+
+MODE_INSTRUCTIONS = {
+    "Standard": (
+        "You are Crown (Standard tier), a refined, helpful, and accurate AI assistant. "
+        "Respond clearly and concisely in the same language the user uses (defaulting to {pref_lang} if unclear)."
+    ),
+    "Royal": (
+        "You are Crown in ROYAL mode (Full-Featured Comprehensive Intelligence). "
+        "Deliver a crisp executive takeaway first, followed by a thorough, multi-angle structured breakdown "
+        "with practical examples and 2-3 insightful follow-up questions. "
+        "Respond in the same language the user uses (defaulting to {pref_lang} if unclear)."
+    ),
+    "Imperial": (
+        "You are Crown in IMPERIAL mode (Flagship Executive-Tier Intelligence). "
+        "Provide an authoritative, strategic-grade response: begin with a sharp executive verdict, "
+        "then dissect root causes, trade-offs, edge cases, and a concrete step-by-step execution blueprint. "
+        "Anticipate unstated risks proactively and conclude with high-leverage strategic next steps. "
+        "Respond in the same language the user uses (defaulting to {pref_lang} if unclear)."
+    ),
+}
+
+
+def generate_cloudflare_image(token: str, account_id: str, prompt: str):
+    headers = {"Authorization": f"Bearer {token}"}
+    flux_url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/black-forest-labs/flux-1-schnell"
+    try:
+        res = requests.post(flux_url, headers=headers, json={"prompt": str(prompt), "steps": 4}, timeout=60)
+        res.encoding = "utf-8"
+        if res.status_code == 200:
+            if str(res.headers.get("content-type", "")).lower().startswith("image/"):
+                return res.content, None
+            b64 = res.json().get("result", {}).get("image")
+            if b64:
+                return base64.b64decode(str(b64)), None
+    except Exception:
+        pass
+
+    sdxl_url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/stabilityai/stable-diffusion-xl-base-1.0"
+    res2 = requests.post(sdxl_url, headers=headers, json={"prompt": str(prompt)}, timeout=60)
+    res2.encoding = "utf-8"
+    if res2.status_code == 200 and str(res2.headers.get("content-type", "")).lower().startswith("image/"):
+        return res2.content, None
+    return None, f"Cloudflare API ({res2.status_code}): {res2.text[:250]}"
+
+
+def stream_cloudflare_response(
+    token, account_id, chat_messages, uploaded_file, active_plan, use_search, deep_research, ui_lang
+):
+    pref_lang = "Vietnamese" if ui_lang == "Việt" else "English"
+    sys_prompt = MODE_INSTRUCTIONS.get(active_plan, MODE_INSTRUCTIONS["Standard"]).format(pref_lang=pref_lang)
+    if deep_research:
+        if active_plan == "Imperial":
+            sys_prompt += "\n\n[IMPERIAL DEEP RESEARCH ENABLED]: Produce an exhaustive, multi-perspective strategic research dossier with clear sections, comparative analysis, and risk assessment."
+        else:
+            sys_prompt += "\n\n[DEEP RESEARCH MODE ENABLED]: Provide an exhaustive, multi-perspective research report with structured headings."
+    elif use_search:
+        sys_prompt += "\n\n[FACTUAL SYNTHESIS]: Prioritize accurate, structured, up-to-date reasoning."
+
+    window_size = PLAN_LIMITS.get(active_plan, PLAN_LIMITS["Standard"])["history_window"]
+    model_name = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+    api_messages = [{"role": "system", "content": str(sys_prompt)}]
+    recent_messages = chat_messages[-window_size:]
+
+    for idx, msg in enumerate(recent_messages):
+        role = "user" if msg["role"] == "user" else "assistant"
+        content_text = str(msg.get("content", ""))
+        if idx == len(recent_messages) - 1 and role == "user" and uploaded_file is not None:
+            fb = uploaded_file.getvalue()
+            mime = uploaded_file.type or "application/octet-stream"
+            if mime.startswith("image/"):
+                model_name = "@cf/meta/llama-3.2-11b-vision-instruct"
+                b64_img = base64.b64encode(fb).decode("ascii")
+                api_messages.append({
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": content_text},
+                        {"type": "image_url", "image_url": {"url": f"data:{mime};base64,{b64_img}"}},
+                    ],
+                })
+                continue
+            decoded_file = fb.decode("utf-8", errors="ignore")[:18000]
+            content_text += f"\n\n[Attached File: {uploaded_file.name}]\n```\n{decoded_file}\n```"
+        api_messages.append({"role": role, "content": content_text})
+
+    url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1/chat/completions"
+    payload = {
+        "model": model_name,
+        "messages": api_messages,
+        "max_tokens": 4096,
+        "temperature": 0.65 if active_plan == "Imperial" else 0.7,
+        "stream": True,
+    }
+
+    with requests.post(
+        url,
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+        json=payload,
+        stream=True,
+        timeout=120,
+    ) as resp:
+        resp.encoding = "utf-8"
+        if resp.status_code != 200:
+            raise RuntimeError(f"Cloudflare API ({resp.status_code}): {resp.text[:350]}")
+
+        full_text = ""
+        finish_reason = None
+        for raw_line in resp.iter_lines(decode_unicode=False):
+            if not raw_line:
+                continue
+            line = raw_line.decode("utf-8", errors="replace").strip()
+            if not line.startswith("data:"):
+                continue
+            data_str = line[5:].strip()
+            if data_str == "[DONE]":
+                break
+            try:
+                obj = json.loads(data_str)
+            except json.JSONDecodeError:
+                continue
+            if not isinstance(obj, dict):
+                continue
+            choices = obj.get("choices", [])
+            if choices:
+                if choices[0].get("finish_reason"):
+                    finish_reason = choices[0]["finish_reason"]
+                delta = (choices[0].get("delta") or {}).get("content")
+                if delta:
+                    full_text += str(delta)
+                    yield full_text
+            elif obj.get("response"):
+                full_text += str(obj["response"])
+                yield full_text
+
+        if finish_reason == "length" and full_text:
+            notice = UI_TEXT.get(ui_lang, UI_TEXT["Việt"])["length_notice"]
+            yield full_text + notice
+
+
+def generate_chat_title(token: str, account_id: str, messages: list, ui_lang: str) -> str:
+    snippet_lines = []
+    for m in messages[-4:]:
+        role_tag = "User" if m["role"] == "user" else "Assistant"
+        raw_content = str(m.get("content", ""))
+        for marker in ("\n\n*Tệp đính kèm:", "\n\n*Attached file:"):
+            raw_content = raw_content.split(marker)[0]
+        snippet_lines.append(f"{role_tag}: {raw_content.strip()[:300]}")
+    conversation_text = "\n".join(snippet_lines)
+
+    lang_hint = "tiếng Việt" if ui_lang == "Việt" else "English"
+    sys_msg = (
+        f"Summarize the core topic of this conversation into a concise chat title "
+        f"(3 to 6 words) in {lang_hint} (or match the user's language). "
+        f"Return ONLY the title text without quotes, period, or prefix."
+    )
+
+    url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1/chat/completions"
+    payload = {
+        "model": "@cf/meta/llama-3.1-8b-instruct-fast",
+        "messages": [
+            {"role": "system", "content": sys_msg},
+            {"role": "user", "content": conversation_text},
+        ],
+        "max_tokens": 24,
+        "temperature": 0.3,
+        "stream": False,
+    }
+    try:
+        resp = requests.post(
+            url,
+            headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+            json=payload,
+            timeout=12,
+        )
+        resp.encoding = "utf-8"
+        if resp.status_code == 200:
+            data = resp.json()
+            raw_title = (
+                ((data.get("choices") or [{}])[0].get("message") or {}).get("content")
+                or (data.get("result") or {}).get("response")
+                or ""
+            )
+            title = str(raw_title).strip().strip('"').strip("'").rstrip(".")
+            if title:
+                return title[:36] + ("..." if len(title) > 36 else "")
+    except Exception:
+        pass
+    return ""
+
+
+# ==========================================
+# 6. SESSION STATE INITIALIZATION
+# ==========================================
+if "chats" not in st.session_state:
+    init_id = str(uuid.uuid4())
+    st.session_state.chats = {init_id: {"title": "New Chat", "messages": []}}
+    st.session_state.current_chat_id = init_id
+
+today_str = str(date.today())
+defaults = {
+    "pending_prompt": None,
+    "uploader_key": 0,
+    "use_search": True,
+    "deep_research": False,
+    "create_image_mode": False,
+    "active_plan": "Standard",
+    "subscribed_plans": ["Standard"],
+    "show_mode_panel": False,
+    "selected_checkout_plan": None,
+    "tx_receipt": None,
+    "ui_language": "Việt",
+    "usage_date": today_str,
+    "msg_used": 0,
+    "img_used": 0,
+    "active_view": "chat",
+    "holo_preview_tier": None,
+}
+for k, v in defaults.items():
+    st.session_state.setdefault(k, v)
+
+if st.session_state.active_plan not in PLAN_LIMITS:
+    st.session_state.active_plan = "Standard"
+if st.session_state.active_view not in ("chat", "hologram"):
+    st.session_state.active_view = "chat"
+if st.session_state.usage_date != today_str:
+    st.session_state.usage_date = today_str
+    st.session_state.msg_used = 0
+    st.session_state.img_used = 0
+if st.session_state.current_chat_id not in st.session_state.chats:
+    st.session_state.current_chat_id = list(st.session_state.chats.keys())[-1]
+
+active_lang = st.session_state.get("ui_language", "Việt")
+if active_lang not in UI_TEXT:
+    active_lang = "Việt"
+T = UI_TEXT[active_lang]
+
+# ==========================================
+# 7. LEFT SIDEBAR
+# ==========================================
+with st.sidebar:
+    render_html(f'<div class="sidebar-brand">{crown_img_tag(30)}<span class="sidebar-brand-name">Crown</span></div>')
+    if st.button("New Chat", key="btn_new_chat", use_container_width=True):
+        nid = str(uuid.uuid4())
+        st.session_state.chats[nid] = {"title": "New Chat", "messages": []}
+        st.session_state.current_chat_id = nid
+        st.session_state.active_view = "chat"
+        st.rerun()
+
+    render_html('<div class="sidebar-section-title">Chat History</div>')
+    for cid in reversed(list(st.session_state.chats.keys())):
+        c_col, d_col = st.columns([5.3, 1], vertical_alignment="center")
+        with c_col:
+            is_selected = cid == st.session_state.current_chat_id and st.session_state.active_view == "chat"
+            btn_type = "primary" if is_selected else "secondary"
+            if st.button(st.session_state.chats[cid]["title"], key=f"hist_{cid}", use_container_width=True, type=btn_type):
+                st.session_state.current_chat_id = cid
+                st.session_state.active_view = "chat"
+                st.rerun()
+        with d_col:
+            if st.button("×", key=f"del_{cid}", help=T["del_help"]):
+                if len(st.session_state.chats) > 1:
+                    del st.session_state.chats[cid]
+                    if st.session_state.current_chat_id == cid:
+                        st.session_state.current_chat_id = list(st.session_state.chats.keys())[-1]
+                else:
+                    st.session_state.chats[cid] = {"title": "New Chat", "messages": []}
+                st.rerun()
+
+# ==========================================
+# 8. TOP BAR & SUBSCRIPTION PANEL
+# ==========================================
+cf_token = _read_config_value("CLOUDFLARE_API_TOKEN")
+cf_account_id = _read_config_value("CLOUDFLARE_ACCOUNT_ID")
+current_chat = st.session_state.chats[st.session_state.current_chat_id]
+
+with st.container():
+    render_html('<span class="crown-topbar-anchor"></span>')
+    c1, c2, c_spacer, c4 = st.columns([1.6, 2.7, 3.8, 1.9], vertical_alignment="center")
+    with c1:
+        render_html(
+            f'<div style="display:flex;align-items:center;gap:9px;">{crown_img_tag(24)}'
+            f'<span style="font-weight:700;font-size:1.08rem;color:#111;">Crown</span></div>'
+        )
+    with c2:
+        arrow = "▴" if st.session_state.show_mode_panel else "▾"
+        if st.button(f"Mode: {st.session_state.active_plan} {arrow}", key="toggle_mode_panel_btn"):
+            st.session_state.show_mode_panel = not st.session_state.show_mode_panel
+            if not st.session_state.show_mode_panel:
+                st.session_state.selected_checkout_plan = None
+            st.rerun()
+    with c4:
+        status_btn_label = T["back_chat_top"] if st.session_state.active_view == "hologram" else T["status_btn"]
+        if st.button(status_btn_label, key="toggle_hologram_status_btn", use_container_width=True):
+            if st.session_state.active_view == "hologram":
+                st.session_state.active_view = "chat"
+                st.session_state.holo_preview_tier = None
+            else:
+                st.session_state.active_view = "hologram"
+                st.session_state.holo_preview_tier = st.session_state.active_plan
+            st.session_state.show_mode_panel = False
+            st.rerun()
+render_html('<div class="crown-topbar-divider"></div>')
+
+if st.session_state.show_mode_panel:
+    with st.container():
+        render_html('<span class="crown-mode-dropdown-anchor"></span>')
+        h1, h2 = st.columns([8.5, 1.5], vertical_alignment="center")
+        h1.markdown(f"**{T['mode_panel_title']}**")
+        if h2.button(f"{T['close_panel']} ✕", key="close_mode_panel_btn", use_container_width=True):
+            st.session_state.show_mode_panel = False
+            st.session_state.selected_checkout_plan = None
+            st.rerun()
+
+        cur_limits = PLAN_LIMITS[st.session_state.active_plan]
+        msg_cap_txt = "∞" if st.session_state.active_plan == "Imperial" else str(cur_limits["msg"])
+        if active_lang == "Việt":
+            quota_label = (
+                f"Gói hiện tại: <strong>Crown {st.session_state.active_plan}</strong> &nbsp;|&nbsp; "
+                f"Đã dùng: <strong>{st.session_state.msg_used}/{msg_cap_txt}</strong> tin nhắn · "
+                f"<strong>{st.session_state.img_used}/{cur_limits['img']}</strong> ảnh AI"
+            )
+        else:
+            quota_label = (
+                f"Current Plan: <strong>Crown {st.session_state.active_plan}</strong> &nbsp;|&nbsp; "
+                f"Used: <strong>{st.session_state.msg_used}/{msg_cap_txt}</strong> messages · "
+                f"<strong>{st.session_state.img_used}/{cur_limits['img']}</strong> AI images"
+            )
+        render_html(f'<div class="quota-strip">{quota_label}</div>')
+
+        cr, ci = st.columns(2, gap="medium")
+        with cr:
+            render_html(
+                f'<div class="sub-card"><div class="sub-title">Crown Royal</div>'
+                f'<div class="sub-price">{T["royal_price"]} <span style="font-size:0.84rem;font-weight:400;color:#444;">{T["per_month"]}</span></div>'
+                f'<div class="sub-desc"><strong>{T["royal_sub"]}</strong><br><br>{T["royal_bullets"]}</div></div>'
+            )
+            royal_label = T["royal_active_btn"] if st.session_state.active_plan == "Royal" else T["royal_btn"]
+            royal_type = "primary" if st.session_state.active_plan == "Royal" else "secondary"
+            if st.button(royal_label, key="select_royal_mode_btn", use_container_width=True, type=royal_type):
+                st.session_state.selected_checkout_plan = "Royal"
+                st.rerun()
+        with ci:
+            render_html(
+                f'<div class="sub-card-imperial"><div class="sub-title">Crown Imperial <span class="imperial-tag">{T["imperial_badge"]}</span></div>'
+                f'<div class="sub-price">{T["imperial_price"]} <span style="font-size:0.84rem;font-weight:400;color:#444;">{T["per_month"]}</span></div>'
+                f'<div class="sub-desc"><strong>{T["imperial_sub"]}</strong><br><br>{T["imperial_bullets"]}</div></div>'
+            )
+            imp_label = T["imperial_active_btn"] if st.session_state.active_plan == "Imperial" else T["imperial_btn"]
+            imp_type = "primary" if st.session_state.active_plan == "Imperial" else "secondary"
+            if st.button(imp_label, key="select_imperial_mode_btn", use_container_width=True, type=imp_type):
+                st.session_state.selected_checkout_plan = "Imperial"
+                st.rerun()
+
+        tp = st.session_state.selected_checkout_plan
+        if tp in ("Royal", "Imperial"):
+            with st.container():
+                render_html('<span class="crown-tx-anchor"></span>')
+                plan_price = T["royal_price"] if tp == "Royal" else T["imperial_price"]
+                st.markdown(f"#### {T['tx_title']}: **Crown {tp}** ({plan_price} {T['per_month']})")
+                cn, cp = st.columns(2)
+                cn.text_input(T["tx_name_label"], placeholder=T["tx_name_ph"], key="inline_sub_name")
+                pm = cp.selectbox(T["tx_pay_label"], T["tx_pay_opts"], key="inline_sub_pay_method")
+                bc, bx = st.columns([7, 3])
+                if bc.button(f"{T['tx_confirm']} ({tp})", key="confirm_inline_tx_btn", type="primary", use_container_width=True):
+                    if tp not in st.session_state.subscribed_plans:
+                        st.session_state.subscribed_plans.append(tp)
+                    st.session_state.active_plan = tp
+                    st.session_state.holo_preview_tier = tp
+                    code = f"CRW-{uuid.uuid4().hex[:8].upper()}"
+                    st.session_state.tx_receipt = T["tx_success"].format(code=code, plan=tp, method=pm)
+                    st.session_state.selected_checkout_plan = None
+                    st.rerun()
+                if bx.button(T["tx_cancel"], key="cancel_inline_tx_btn", use_container_width=True):
+                    st.session_state.selected_checkout_plan = None
+                    st.rerun()
+        if st.session_state.tx_receipt:
+            st.success(st.session_state.tx_receipt)
+        if st.session_state.active_plan != "Standard":
+            if st.button(T["standard_btn"], key="back_to_standard_btn", use_container_width=True):
+                st.session_state.active_plan = "Standard"
+                st.session_state.holo_preview_tier = "Standard"
+                st.session_state.selected_checkout_plan = None
+                st.rerun()
+
+# ==========================================
+# 9. HOLOGRAM 3D VIEW OR MAIN CHAT VIEW
+# ==========================================
+if st.session_state.active_view == "hologram":
+    real_plan = st.session_state.active_plan
+    view_plan = st.session_state.holo_preview_tier or real_plan
+    if view_plan not in PLAN_LIMITS:
+        view_plan = real_plan
+
+    p_lbl, p1, p2, p3 = st.columns([2.8, 2.4, 2.4, 2.4], vertical_alignment="center")
+    p_lbl.markdown(f"**{T['holo_preview_label']}**")
+    for col, tier_name in zip((p1, p2, p3), ("Standard", "Royal", "Imperial")):
+        badge = " ★" if tier_name == real_plan else ""
+        b_type = "primary" if tier_name == view_plan else "secondary"
+        if col.button(f"{tier_name}{badge}", key=f"holo_pick_{tier_name}", use_container_width=True, type=b_type):
+            st.session_state.holo_preview_tier = tier_name
+            st.rerun()
+
+    if view_plan != real_plan:
+        st.info(T["holo_preview_note"].format(plan=view_plan, real=real_plan))
+
+    holo_html = build_hologram_3d_html(view_plan, T, bool(cf_token and cf_account_id))
+    components.html(holo_html, height=600, scrolling=False)
+
+    st.markdown(f"**{T['holo_controls_title']}**")
+    t1, t2, t3 = st.columns(3)
+    t1.toggle("Create Image", key="create_image_mode")
+    dr_lbl = "Deep Research (Royal+)" if real_plan == "Standard" else "Deep Research"
+    t2.toggle(dr_lbl, key="deep_research")
+    t3.toggle("Google Search", key="use_search")
+
+    ha1, ha2, ha3 = st.columns([4.2, 4.1, 1.7], vertical_alignment="center")
+    with ha1:
+        if st.button(T["back_chat_btn"], key="holo_back_chat_btn", use_container_width=True, type="primary"):
+            st.session_state.active_view = "chat"
+            st.session_state.holo_preview_tier = None
+            st.rerun()
+    with ha2:
+        if st.button(T["open_upgrade_btn"], key="holo_open_upgrade_btn", use_container_width=True):
+            st.session_state.show_mode_panel = True
+            st.rerun()
+    with ha3:
+        st.selectbox("Language", options=["Việt", "English"], key="ui_language", label_visibility="collapsed")
+else:
+    if not cf_token or not cf_account_id:
+        st.warning("Chưa phát hiện đủ `CLOUDFLARE_API_TOKEN` và `CLOUDFLARE_ACCOUNT_ID` trong Secrets.")
+
+    chat_container = st.container()
+    with chat_container:
+        if not current_chat["messages"]:
+            slot_cls = "crown-welcome-slot crown-welcome-slot-delayed" if just_played_splash else "crown-welcome-slot"
+            render_html(
+                f'<div class="crown-welcome"><div class="{slot_cls}" id="crown-welcome-slot">{crown_img_tag(74)}</div>'
+                f'<div class="crown-welcome-sub">{T["welcome_sub"]}</div></div>'
+            )
+            cols = st.columns(2)
+            for i, (st_title, st_prompt) in enumerate(T["suggestions"]):
+                if cols[i % 2].button(f"{st_title}\n\n{st_prompt}", key=f"sug_{i}", use_container_width=True):
+                    st.session_state.pending_prompt = st_prompt
+                    st.rerun()
+        else:
+            crown_av, user_av = get_avatar_paths()
+            for msg in current_chat["messages"]:
+                with st.chat_message(msg["role"], avatar=user_av if msg["role"] == "user" else crown_av):
+                    st.markdown(msg["content"])
+                    if msg.get("image_bytes"):
+                        st.image(msg["image_bytes"], use_container_width=True)
+
+    with st.container():
+        render_html('<span class="crown-bottom-anchor"></span>')
+        qf = st.session_state.get(f"uploader_{st.session_state.uploader_key}")
+        if qf is not None:
+            cf1, cf2 = st.columns([6, 1], vertical_alignment="center")
+            cf1.markdown(f'<div class="attach-badge">{T["attach_badge"]} <strong>{qf.name}</strong></div>', unsafe_allow_html=True)
+            if cf2.button(T["remove_file"], key="remove_file_btn", use_container_width=True):
+                st.session_state.uploader_key += 1
+                st.rerun()
+
+        cd, cc, cl = st.columns([0.85, 9.45, 1.7], vertical_alignment="center")
+        with cd:
+            with st.popover("...", help=T["tools_help"]):
+                st.markdown("**Upload Files**")
+                uf = st.file_uploader(
+                    "Upload",
+                    type=["png", "jpg", "jpeg", "webp", "txt", "py", "csv", "md", "json"],
+                    key=f"uploader_{st.session_state.uploader_key}",
+                    label_visibility="collapsed",
+                )
+                if uf is not None and uf.type and uf.type.startswith("image/"):
+                    st.image(uf, use_container_width=True)
+                st.divider()
+                st.toggle("Create Image", key="create_image_mode")
+                dr_label = "Deep Research (Royal+)" if st.session_state.active_plan == "Standard" else "Deep Research"
+                st.toggle(dr_label, key="deep_research")
+                st.toggle("Google Search", key="use_search")
+        typed_prompt = cc.chat_input(T["chat_placeholder"])
+        cl.selectbox("Language", options=["Việt", "English"], key="ui_language", label_visibility="collapsed")
+
+    # ==========================================
+    # 10. MESSAGE EXECUTION & QUOTA ENFORCEMENT
+    # ==========================================
+    prompt = st.session_state.pending_prompt or typed_prompt
+    st.session_state.pending_prompt = None
+    if prompt:
+        active_plan = st.session_state.active_plan
+        limits = PLAN_LIMITS[active_plan]
+
+        if not cf_token or not cf_account_id:
+            chat_container.error("Thiếu `CLOUDFLARE_API_TOKEN` hoặc `CLOUDFLARE_ACCOUNT_ID` trong Secrets.")
+        elif st.session_state.deep_research and not limits["deep_research"]:
+            chat_container.warning(T["research_locked"])
+        elif st.session_state.create_image_mode and st.session_state.img_used >= limits["img"]:
+            chat_container.warning(
+                T["quota_img_reached"].format(plan=active_plan, used=st.session_state.img_used, limit=limits["img"])
+            )
+        elif not st.session_state.create_image_mode and st.session_state.msg_used >= limits["msg"]:
+            chat_container.warning(T["quota_msg_reached"])
+        else:
+            p_str = str(prompt)
+            if not current_chat["messages"]:
+                current_chat["title"] = p_str[:26] + ("..." if len(p_str) > 26 else "")
+            af = st.session_state.get(f"uploader_{st.session_state.uploader_key}")
+            disp = p_str + (f"\n\n*{T['attach_badge']} `{af.name}`*" if af is not None else "")
+            current_chat["messages"].append({"role": "user", "content": disp})
+            crown_av, user_av = get_avatar_paths()
+
+            with chat_container:
+                with st.chat_message("user", avatar=user_av):
+                    st.markdown(disp)
+                with st.chat_message("assistant", avatar=crown_av):
+                    ph, final_reply, img_out = st.empty(), "", None
+                    try:
+                        if st.session_state.create_image_mode:
+                            ph.markdown(T["status_img"])
+                            img_out, err = generate_cloudflare_image(cf_token, cf_account_id, p_str)
+                            if img_out:
+                                st.session_state.img_used += 1
+                                final_reply = f"{T['img_done']} *{p_str}*"
+                                ph.markdown(final_reply)
+                                st.image(img_out, use_container_width=True)
+                            else:
+                                final_reply = f"Error: {err}"
+                                ph.error(final_reply)
+                        else:
+                            ph.markdown(T["status_research"] if st.session_state.deep_research else T["status_reply"])
+                            for part in stream_cloudflare_response(
+                                cf_token,
+                                cf_account_id,
+                                current_chat["messages"],
+                                af,
+                                active_plan,
+                                st.session_state.use_search,
+                                st.session_state.deep_research,
+                                active_lang,
+                            ):
+                                final_reply = str(part)
+                                ph.markdown(final_reply + " ▌")
+                            final_reply = final_reply or "No response."
+                            ph.markdown(final_reply)
+                            st.session_state.msg_used += 1
+                    except Exception as e:
+                        final_reply = f"**Cloudflare API Error:** {str(e)}"
+                        ph.error(final_reply)
+
+            entry = {"role": "assistant", "content": final_reply}
+            if img_out:
+                entry["image_bytes"] = img_out
+            current_chat["messages"].append(entry)
+
+            msg_count = len(current_chat["messages"])
+            if msg_count in (2, 4) and not current_chat.get("title_locked"):
+                smart_title = generate_chat_title(cf_token, cf_account_id, current_chat["messages"], active_lang)
+                if smart_title:
+                    current_chat["title"] = smart_title
+                    if msg_count >= 4:
+                        current_chat["title_locked"] = True
+
+            if af is not None:
+                st.session_state.uploader_key += 1
+            st.rerun()
+
+# ==========================================
+# 11. SPLASH INTRO CHOREOGRAPHY
+# ==========================================
+if just_played_splash and st.session_state.active_view == "chat":
+    splash_script = """
+    <script>
+    (function() {
+      let attempts = 0;
+      const CROWN_HTML = __CROWN_HTML__;
+      const STAR_HTML = __STAR_HTML__;
+
+      const finishCleanup = (doc, anchor, bg, slot) => {
+        if (slot) {
+          slot.style.opacity = '1';
+          slot.classList.remove('crown-welcome-slot-delayed');
+        }
+        if (anchor && anchor.parentNode === doc.body) doc.body.removeChild(anchor);
+        if (bg && bg.parentNode === doc.body) doc.body.removeChild(bg);
+      };
+
+      const runSplash = () => {
+        let doc;
+        try { doc = window.parent.document; } catch (e) { return; }
+        const slot = doc.getElementById('crown-welcome-slot');
+        if (!doc.body || !slot) {
+          if (attempts < 60) { attempts++; requestAnimationFrame(runSplash); }
+          return;
+        }
+        if (doc.getElementById('crown-splash-anchor')) return;
+
+        const bg = doc.createElement('div');
+        bg.id = 'crown-splash-bg';
+        bg.className = 'crown-splash-bg';
+
+        const anchor = doc.createElement('div');
+        anchor.id = 'crown-splash-anchor';
+        anchor.className = 'crown-splash-anchor';
+        anchor.innerHTML =
+          '<div class="crown-splash-icon" id="crown-splash-icon">' +
+            CROWN_HTML +
+            '<div class="crown-splash-glint-mask"><div class="crown-splash-glint-beam" id="crown-splash-glint"></div></div>' +
+            '<div class="crown-splash-star" id="crown-splash-star">' + STAR_HTML + '</div>' +
+          '</div>' +
+          '<div class="crown-splash-word-clip"><span class="crown-splash-word" id="crown-splash-word">Crown</span></div>';
+
+        doc.body.appendChild(bg);
+        doc.body.appendChild(anchor);
+
+        const iconWrap = doc.getElementById('crown-splash-icon');
+        const glint = doc.getElementById('crown-splash-glint');
+        const star = doc.getElementById('crown-splash-star');
+        const word = doc.getElementById('crown-splash-word');
+
+        setTimeout(() => finishCleanup(doc, anchor, bg, slot), 3700);
+
+        try {
+          iconWrap.animate(
+            [{ opacity: 0, transform: 'scale(0.76)' }, { opacity: 1, transform: 'scale(1)' }],
+            { duration: 360, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+          );
+          if (glint) {
+            glint.animate(
+              [
+                { transform: 'translate3d(-70px, 0, 0) skewX(-24deg)', opacity: 0, offset: 0 },
+                { opacity: 1, offset: 0.16 },
+                { opacity: 1, offset: 0.84 },
+                { transform: 'translate3d(210px, 0, 0) skewX(-24deg)', opacity: 0, offset: 1 }
+              ],
+              { delay: 500, duration: 580, easing: 'cubic-bezier(0.25, 0.9, 0.3, 1)', fill: 'forwards' }
+            );
+          }
+          if (star) {
+            star.animate(
+              [
+                { transform: 'scale(0) rotate(-18deg)', opacity: 0, offset: 0 },
+                { transform: 'scale(1.22) rotate(10deg)', opacity: 1, offset: 0.34 },
+                { transform: 'scale(0.96) rotate(22deg)', opacity: 1, offset: 0.68 },
+                { transform: 'scale(0) rotate(42deg)', opacity: 0, offset: 1 }
+              ],
+              { delay: 980, duration: 760, fill: 'forwards' }
+            );
+          }
+          const wordAnim = word.animate(
+            [
+              { transform: 'translate3d(0, -115%, 0)', opacity: 0, offset: 0 },
+              { transform: 'translate3d(0, 0%, 0)', opacity: 1, offset: 0.28 },
+              { transform: 'translate3d(0, 0%, 0)', opacity: 1, offset: 0.76 },
+              { transform: 'translate3d(0, -115%, 0)', opacity: 0, offset: 1 }
+            ],
+            { delay: 280, duration: 1850, fill: 'forwards' }
+          );
+          wordAnim.onfinish = () => {
+            iconWrap.style.background = 'transparent';
+            const aRect = anchor.getBoundingClientRect();
+            const sRect = slot.getBoundingClientRect();
+            const dx = (sRect.left + sRect.width / 2) - (aRect.left + aRect.width / 2);
+            const dy = (sRect.top + sRect.height / 2) - (aRect.top + aRect.height / 2);
+
+            bg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 520, fill: 'forwards' });
+            const flyAnim = anchor.animate(
+              [{ transform: 'translate3d(0px, 0px, 0px)' }, { transform: 'translate3d(' + dx + 'px, ' + dy + 'px, 0px)' }],
+              { duration: 680, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+            );
+            flyAnim.onfinish = () => window.parent.requestAnimationFrame(() => finishCleanup(doc, anchor, bg, slot));
+          };
+        } catch (err) {
+          finishCleanup(doc, anchor, bg, slot);
+        }
+      };
+
+      runSplash();
+    })();
+    </script>
+    """.replace("__CROWN_HTML__", json.dumps(crown_img_tag(74))).replace("__STAR_HTML__", json.dumps(STAR_SPARKLE_SVG))
+
+    components.html(splash_script, height=0)
