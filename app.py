@@ -153,7 +153,13 @@ def get_avatar_paths():
     tmp_dir = tempfile.gettempdir()
     c_path = os.path.join(tmp_dir, "crown_assistant_avatar_v8.png")
     u_path = os.path.join(tmp_dir, "crown_user_avatar_v8.png")
-    if not os.path.exists(c_path) or not os.path.exists(u_path):
+    need_build = (
+        not os.path.exists(c_path)
+        or not os.path.exists(u_path)
+        or os.path.getsize(c_path) == 0
+        or os.path.getsize(u_path) == 0
+    )
+    if need_build:
         c_img, u_img = _build_avatar_images()
         c_img.save(c_path, format="PNG")
         u_img.save(u_path, format="PNG")
@@ -172,103 +178,6 @@ PLAN_LIMITS = {
 }
 
 UI_TEXT = {
-    "Việt": {
-        "welcome_sub": "Tôi có thể hỗ trợ gì cho bạn hôm nay?",
-        "chat_placeholder": "Nhập tin nhắn gửi Crown...",
-        "attach_badge": "Tệp đính kèm:",
-        "remove_file": "Gỡ tệp",
-        "del_help": "Xóa lịch sử này",
-        "tools_help": "Công cụ Crown",
-        "status_btn": "✦ Status",
-        "back_chat_top": "← Chat",
-        "open_upgrade_btn": "Nâng cấp / Đổi gói Crown",
-        "mode_panel_title": "Chọn gói Subscription & Cấp độ trí tuệ Crown",
-        "close_panel": "Đóng",
-        "standard_btn": "Quay về Standard (Miễn phí)",
-        "per_month": "/ tháng",
-        "royal_price": "199.000₫",
-        "royal_sub": "Nâng cấp toàn diện & mở khóa đầy đủ công cụ",
-        "royal_bullets": (
-            "• <strong>1.000 tin nhắn</strong> & <strong>100 hình ảnh AI</strong> / tháng<br>"
-            "• Mở khóa <strong>Deep Research</strong> & phân tích đa chiều sắc bén<br>"
-            "• Bộ nhớ ngữ cảnh 24 lượt hội thoại liên tục<br>"
-            "• Ưu tiên tốc độ phản hồi trên hạ tầng Cloudflare AI"
-        ),
-        "royal_btn": "Chọn Royal & Thanh toán",
-        "royal_active_btn": "Đang dùng Royal (Gia hạn / Đổi)",
-        "imperial_badge": "CAO CẤP NHẤT",
-        "imperial_price": "399.000₫",
-        "imperial_sub": "Trí tuệ cấp điều hành & không giới hạn tin nhắn",
-        "imperial_bullets": (
-            "• <strong>Không giới hạn tin nhắn</strong> & <strong>300 hình ảnh AI</strong> / tháng<br>"
-            "• Chế độ <strong>Imperial Executive</strong>: lập lộ trình, ma trận rủi ro & phản biện sâu<br>"
-            "• Ưu tiên cao nhất <strong>Deep Research</strong> + nhớ mạch dài 32 lượt<br>"
-            "• Trải nghiệm sớm tính năng mới & hỗ trợ ưu tiên"
-        ),
-        "imperial_btn": "Nâng cấp Imperial",
-        "imperial_active_btn": "Đang dùng Imperial (Gia hạn)",
-        "tx_title": "Thanh toán kích hoạt gói",
-        "tx_name_label": "Tên hiển thị / Tài khoản",
-        "tx_name_ph": "Ví dụ: Nguyễn Văn A",
-        "tx_pay_label": "Phương thức thanh toán",
-        "tx_pay_opts": [
-            "Chuyển khoản QR Ngân hàng",
-            "Thẻ Visa / Mastercard",
-            "Ví điện tử (MoMo / ZaloPay)",
-        ],
-        "tx_confirm": "Xác nhận thanh toán & Kích hoạt",
-        "tx_cancel": "Hủy",
-        "tx_success": "Giao dịch thành công ({code}) — Đã kích hoạt gói **Crown {plan}** qua {method}.",
-        "status_img": "*Crown đang tạo hình ảnh trên Cloudflare AI...*",
-        "status_research": "*Crown đang nghiên cứu chuyên sâu (Deep Research)...*",
-        "status_reply": "*Crown đang phản hồi...*",
-        "img_done": "Đã tạo hình ảnh theo yêu cầu:",
-        "length_notice": '\n\n*(Đã đạt giới hạn độ dài tối đa của lượt trả lời — gõ "tiếp tục" để xem phần còn lại)*',
-        "quota_msg_reached": (
-            "Bạn đã dùng hết **15/15 tin nhắn miễn phí** hôm nay của gói **Standard**. "
-            "Hãy nâng cấp lên **Crown Royal** hoặc **Crown Imperial** ở thanh phía trên."
-        ),
-        "quota_img_reached": (
-            "Bạn đã dùng hết hạn mức tạo ảnh của gói **{plan}** ({used}/{limit} ảnh). "
-            "Nâng cấp gói cao hơn để tiếp tục."
-        ),
-        "research_locked": (
-            "Tính năng **Deep Research** dành riêng cho gói **Crown Royal** và **Crown Imperial**. "
-            "Hãy tắt Deep Research hoặc nâng cấp gói ở thanh phía trên."
-        ),
-        "holo_tools_btn": "⚙ Công cụ",
-        "holo_preview_note": "Xem trước gói {plan} (Gói đang dùng: Crown {real})",
-        "holo_engine_ok": "CLOUDFLARE AI · ONLINE",
-        "holo_engine_warn": "CHƯA CÓ API SECRETS",
-        "holo_hint": "Kéo chuột xoay 360° • Cuộn thu phóng • Bấm nút quỹ đạo để xem chi tiết",
-        "holo_pause": "Tạm dừng",
-        "holo_resume": "Tiếp tục",
-        "holo_reset": "Đặt lại góc",
-        "holo_full": "⛶ Toàn màn",
-        "holo_exit_full": "⤫ Thu nhỏ",
-        "holo_unlimited": "Không giới hạn",
-        "holo_ctx_unit": "lượt",
-        "holo_controls_title": "Bật / tắt nhanh mô-đun AI",
-        "st_on": "ĐANG BẬT",
-        "st_ready": "SẴN SÀNG",
-        "st_locked": "ROYAL+",
-        "holo_nodes": {
-            "msg": ("Tin nhắn", "Hạn mức hội thoại theo gói đang chọn"),
-            "img": ("Ảnh AI", "Tạo ảnh độ phân giải cao bằng Flux / SDXL"),
-            "ctx": ("Bộ nhớ", "Số lượt hội thoại liên tục được AI ghi nhớ"),
-            "core": ("Llama 3.3 70B", "Lõi hội thoại streaming 4.096 tokens chống ngắt câu"),
-            "research": ("Deep Research", "Phân tích đa tầng, bóc tách rủi ro & lập báo cáo"),
-            "search": ("Google Search", "Tổng hợp thông tin có cấu trúc & cập nhật"),
-            "vision": ("Vision & Files", "Đọc ảnh (Llama 3.2 Vision), code & tệp dữ liệu"),
-            "title": ("Auto Topic", "Llama 3.1 8B tự động đặt tên cuộc trò chuyện"),
-        },
-        "suggestions": [
-            ("Tóm tắt kiến thức trọng tâm", "Tóm tắt ngắn gọn các xu hướng ứng dụng AI nổi bật hiện nay."),
-            ("Phân tích ý tưởng dự án", "Phân tích ưu nhược điểm và lộ trình triển khai một ứng dụng web trợ lý AI."),
-            ("Viết & tối ưu code Python", "Viết một đoạn code Python sạch để xử lý và lọc dữ liệu từ file CSV."),
-            ("So sánh Royal & Imperial", "So sánh quyền lợi giữa hai gói nâng cấp Crown Royal và Crown Imperial."),
-        ],
-    },
     "English": {
         "welcome_sub": "How can I assist you today?",
         "chat_placeholder": "Send a message to Crown...",
@@ -279,6 +188,8 @@ UI_TEXT = {
         "status_btn": "✦ Status",
         "back_chat_top": "← Chat",
         "open_upgrade_btn": "Upgrade / Change Crown Plan",
+        "secrets_warn": "Missing `CLOUDFLARE_API_TOKEN` or `CLOUDFLARE_ACCOUNT_ID` in Secrets.",
+        "secrets_err": "Cannot send request: missing `CLOUDFLARE_API_TOKEN` or `CLOUDFLARE_ACCOUNT_ID` in Secrets.",
         "mode_panel_title": "Select Subscription Plan & Crown Intelligence Tier",
         "close_panel": "Close",
         "standard_btn": "Switch to Standard (Free)",
@@ -366,6 +277,105 @@ UI_TEXT = {
             ("Compare Royal & Imperial", "Compare the benefits of Crown Royal and Crown Imperial."),
         ],
     },
+    "Việt": {
+        "welcome_sub": "Tôi có thể hỗ trợ gì cho bạn hôm nay?",
+        "chat_placeholder": "Nhập tin nhắn gửi Crown...",
+        "attach_badge": "Tệp đính kèm:",
+        "remove_file": "Gỡ tệp",
+        "del_help": "Xóa lịch sử này",
+        "tools_help": "Công cụ Crown",
+        "status_btn": "✦ Status",
+        "back_chat_top": "← Chat",
+        "open_upgrade_btn": "Nâng cấp / Đổi gói Crown",
+        "secrets_warn": "Chưa phát hiện đủ `CLOUDFLARE_API_TOKEN` và `CLOUDFLARE_ACCOUNT_ID` trong Secrets.",
+        "secrets_err": "Thiếu `CLOUDFLARE_API_TOKEN` hoặc `CLOUDFLARE_ACCOUNT_ID` trong Secrets.",
+        "mode_panel_title": "Chọn gói Subscription & Cấp độ trí tuệ Crown",
+        "close_panel": "Đóng",
+        "standard_btn": "Quay về Standard (Miễn phí)",
+        "per_month": "/ tháng",
+        "royal_price": "199.000₫",
+        "royal_sub": "Nâng cấp toàn diện & mở khóa đầy đủ công cụ",
+        "royal_bullets": (
+            "• <strong>1.000 tin nhắn</strong> & <strong>100 hình ảnh AI</strong> / tháng<br>"
+            "• Mở khóa <strong>Deep Research</strong> & phân tích đa chiều sắc bén<br>"
+            "• Bộ nhớ ngữ cảnh 24 lượt hội thoại liên tục<br>"
+            "• Ưu tiên tốc độ phản hồi trên hạ tầng Cloudflare AI"
+        ),
+        "royal_btn": "Chọn Royal & Thanh toán",
+        "royal_active_btn": "Đang dùng Royal (Gia hạn / Đổi)",
+        "imperial_badge": "CAO CẤP NHẤT",
+        "imperial_price": "399.000₫",
+        "imperial_sub": "Trí tuệ cấp điều hành & không giới hạn tin nhắn",
+        "imperial_bullets": (
+            "• <strong>Không giới hạn tin nhắn</strong> & <strong>300 hình ảnh AI</strong> / tháng<br>"
+            "• Chế độ <strong>Imperial Executive</strong>: lập lộ trình, ma trận rủi ro & phản biện sâu<br>"
+            "• Ưu tiên cao nhất <strong>Deep Research</strong> + nhớ mạch dài 32 lượt<br>"
+            "• Trải nghiệm sớm tính năng mới & hỗ trợ ưu tiên"
+        ),
+        "imperial_btn": "Nâng cấp Imperial",
+        "imperial_active_btn": "Đang dùng Imperial (Gia hạn)",
+        "tx_title": "Thanh toán kích hoạt gói",
+        "tx_name_label": "Tên hiển thị / Tài khoản",
+        "tx_name_ph": "Ví dụ: Nguyễn Văn A",
+        "tx_pay_label": "Phương thức thanh toán",
+        "tx_pay_opts": [
+            "Chuyển khoản QR Ngân hàng",
+            "Thẻ Visa / Mastercard",
+            "Ví điện tử (MoMo / ZaloPay)",
+        ],
+        "tx_confirm": "Xác nhận thanh toán & Kích hoạt",
+        "tx_cancel": "Hủy",
+        "tx_success": "Giao dịch thành công ({code}) — Đã kích hoạt gói **Crown {plan}** qua {method}.",
+        "status_img": "*Crown đang tạo hình ảnh trên Cloudflare AI...*",
+        "status_research": "*Crown đang nghiên cứu chuyên sâu (Deep Research)...*",
+        "status_reply": "*Crown đang phản hồi...*",
+        "img_done": "Đã tạo hình ảnh theo yêu cầu:",
+        "length_notice": '\n\n*(Đã đạt giới hạn độ dài tối đa của lượt trả lời — gõ "tiếp tục" để xem phần còn lại)*',
+        "quota_msg_reached": (
+            "Bạn đã dùng hết **15/15 tin nhắn miễn phí** hôm nay của gói **Standard**. "
+            "Hãy nâng cấp lên **Crown Royal** hoặc **Crown Imperial** ở thanh phía trên."
+        ),
+        "quota_img_reached": (
+            "Bạn đã dùng hết hạn mức tạo ảnh của gói **{plan}** ({used}/{limit} ảnh). "
+            "Nâng cấp gói cao hơn để tiếp tục."
+        ),
+        "research_locked": (
+            "Tính năng **Deep Research** dành riêng cho gói **Crown Royal** và **Crown Imperial**. "
+            "Hãy tắt Deep Research hoặc nâng cấp gói ở thanh phía trên."
+        ),
+        "holo_tools_btn": "⚙ Công cụ",
+        "holo_preview_note": "Xem trước gói {plan} (Gói đang dùng: Crown {real})",
+        "holo_engine_ok": "CLOUDFLARE AI · ONLINE",
+        "holo_engine_warn": "CHƯA CÓ API SECRETS",
+        "holo_hint": "Kéo chuột xoay 360° • Cuộn thu phóng • Bấm nút quỹ đạo để xem chi tiết",
+        "holo_pause": "Tạm dừng",
+        "holo_resume": "Tiếp tục",
+        "holo_reset": "Đặt lại góc",
+        "holo_full": "⛶ Toàn màn",
+        "holo_exit_full": "⤫ Thu nhỏ",
+        "holo_unlimited": "Không giới hạn",
+        "holo_ctx_unit": "lượt",
+        "holo_controls_title": "Bật / tắt nhanh mô-đun AI",
+        "st_on": "ĐANG BẬT",
+        "st_ready": "SẴN SÀNG",
+        "st_locked": "ROYAL+",
+        "holo_nodes": {
+            "msg": ("Tin nhắn", "Hạn mức hội thoại theo gói đang chọn"),
+            "img": ("Ảnh AI", "Tạo ảnh độ phân giải cao bằng Flux / SDXL"),
+            "ctx": ("Bộ nhớ", "Số lượt hội thoại liên tục được AI ghi nhớ"),
+            "core": ("Llama 3.3 70B", "Lõi hội thoại streaming 4.096 tokens chống ngắt câu"),
+            "research": ("Deep Research", "Phân tích đa tầng, bóc tách rủi ro & lập báo cáo"),
+            "search": ("Google Search", "Tổng hợp thông tin có cấu trúc & cập nhật"),
+            "vision": ("Vision & Files", "Đọc ảnh (Llama 3.2 Vision), code & tệp dữ liệu"),
+            "title": ("Auto Topic", "Llama 3.1 8B tự động đặt tên cuộc trò chuyện"),
+        },
+        "suggestions": [
+            ("Tóm tắt kiến thức trọng tâm", "Tóm tắt ngắn gọn các xu hướng ứng dụng AI nổi bật hiện nay."),
+            ("Phân tích ý tưởng dự án", "Phân tích ưu nhược điểm và lộ trình triển khai một ứng dụng web trợ lý AI."),
+            ("Viết & tối ưu code Python", "Viết một đoạn code Python sạch để xử lý và lọc dữ liệu từ file CSV."),
+            ("So sánh Royal & Imperial", "So sánh quyền lợi giữa hai gói nâng cấp Crown Royal và Crown Imperial."),
+        ],
+    },
 }
 
 # ==========================================
@@ -399,7 +409,7 @@ defaults = {
     "show_mode_panel": False,
     "selected_checkout_plan": None,
     "tx_receipt": None,
-    "ui_language": "Việt",
+    "ui_language": "English",
     "usage_date": today_str,
     "msg_used": 0,
     "img_used": 0,
@@ -420,9 +430,10 @@ if st.session_state.usage_date != today_str:
 if st.session_state.current_chat_id not in st.session_state.chats:
     st.session_state.current_chat_id = list(st.session_state.chats.keys())[-1]
 
-active_lang = st.session_state.get("ui_language", "Việt")
+active_lang = st.session_state.get("ui_language", "English")
 if active_lang not in UI_TEXT:
-    active_lang = "Việt"
+    active_lang = "English"
+    st.session_state.ui_language = "English"
 T = UI_TEXT[active_lang]
 
 is_hologram_view = st.session_state.active_view == "hologram"
@@ -430,6 +441,8 @@ is_hologram_view = st.session_state.active_view == "hologram"
 # ==========================================
 # 4. CORE & CENTERED FULLSCREEN HOLOGRAM CSS
 # ==========================================
+# NOTE: Every anchored stVerticalBlock uses :not(:has(div[data-testid="stVerticalBlock"] span.<anchor>))
+# so styles apply ONLY to the innermost container and NEVER leak onto the page's root stVerticalBlock.
 CUSTOM_CSS = r"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&subset=vietnamese&display=swap');
@@ -490,9 +503,9 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
   border-color:#B58917 !important; color:#111111 !important; font-weight:600 !important;
 }
 
-/* TOP BAR & HOLOGRAPHIC STATUS BUTTON */
+/* TOP BAR & HOLOGRAPHIC STATUS BUTTON (INNERMOST CONTAINER ONLY) */
 .crown-topbar-divider { border-bottom:1px solid #F2EAD3; margin:0.45rem 0 0.75rem 0; }
-div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor) div.stButton > button {
+div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-topbar-anchor)) div.stButton > button {
   background:linear-gradient(135deg, #EDD074 0%, #D4A72C 60%, #C2941D 100%) !important;
   border:1px solid #A87D12 !important;
   border-radius:999px !important;
@@ -504,8 +517,8 @@ div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor) div.stButton > 
   line-height:1.35 !important;
   box-shadow:0 2px 6px rgba(212,167,44,0.24) !important;
 }
-div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor) div[data-testid="column"]:last-of-type div.stButton > button,
-div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor) div[data-testid="stColumn"]:last-of-type div.stButton > button {
+div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-topbar-anchor)) div[data-testid="column"]:last-of-type div.stButton > button,
+div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-topbar-anchor)) div[data-testid="stColumn"]:last-of-type div.stButton > button {
   background:linear-gradient(125deg, #FFF5C8 0%, #E7C254 32%, #8BE8FF 68%, #DFB6FF 100%) !important;
   background-size:230% 230% !important;
   animation:holoBtnFlow 4s ease infinite !important;
@@ -519,13 +532,19 @@ div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor) div[data-testid
   100% { background-position:0% 50%; }
 }
 
-/* SUBSCRIPTION DROPDOWN */
-div[data-testid="stVerticalBlock"]:has(span.crown-mode-dropdown-anchor) {
+/* SUBSCRIPTION DROPDOWN (INNERMOST CONTAINER ONLY) */
+div[data-testid="stVerticalBlock"]:has(span.crown-mode-dropdown-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-mode-dropdown-anchor)) {
   background-color:#FFFFFF !important; border:1.5px solid #D4A72C !important; border-radius:16px !important;
   padding:1.1rem 1.25rem 1.2rem 1.25rem !important; margin-bottom:1rem !important;
   box-shadow:0 10px 28px rgba(212,167,44,0.16) !important;
+  color:#111111 !important;
 }
-div[data-testid="stVerticalBlock"]:has(span.crown-tx-anchor) {
+div[data-testid="stVerticalBlock"]:has(span.crown-mode-dropdown-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-mode-dropdown-anchor)) p,
+div[data-testid="stVerticalBlock"]:has(span.crown-mode-dropdown-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-mode-dropdown-anchor)) label,
+div[data-testid="stVerticalBlock"]:has(span.crown-mode-dropdown-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-mode-dropdown-anchor)) h4 {
+  color:#111111 !important;
+}
+div[data-testid="stVerticalBlock"]:has(span.crown-tx-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-tx-anchor)) {
   background-color:#FCF9F0 !important; border:1.5px solid #D4A72C !important; border-radius:14px !important;
   padding:1rem 1.15rem !important; margin-top:0.75rem !important;
 }
@@ -570,8 +589,8 @@ div[data-testid="stVerticalBlock"]:has(span.crown-tx-anchor) {
 [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) { background-color:#FCF9F0 !important; border:1px solid #EFE4C4 !important; border-radius:16px !important; padding:0.85rem 1.15rem !important; margin:0.45rem 0 !important; }
 [data-testid="stChatMessageAvatarAssistant"] img, [data-testid="stChatMessageAvatarUser"] img { object-fit:contain !important; border-radius:50% !important; }
 
-/* BOTTOM COMPOSER */
-div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor) {
+/* BOTTOM COMPOSER (INNERMOST CONTAINER ONLY) */
+div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-bottom-anchor)) {
   position:sticky !important; bottom:0 !important; background-color:#FFFFFF !important;
   border-top:1px solid #F3ECD8 !important; padding:0.85rem 0 !important; margin-top:auto !important; z-index:99 !important;
 }
@@ -582,14 +601,22 @@ div[data-testid="stPopover"] > button {
   padding:0 !important; display:flex !important; align-items:center !important; justify-content:center !important;
 }
 div[data-testid="stPopover"] > button svg { display:none !important; }
-div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor) div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-bottom-anchor)) div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
   background:linear-gradient(135deg, #EDD074 0%, #D4A72C 60%, #C1921B 100%) !important;
   border:1px solid #A87D12 !important; border-radius:12px !important; min-height:46px !important;
   color:#111111 !important; font-weight:700 !important;
 }
-div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor) div[data-testid="stSelectbox"] span,
-div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor) div[data-testid="stSelectbox"] svg { color:#111111 !important; fill:#111111 !important; }
-[data-testid="stPopoverBody"] { background-color:#FFFFFF !important; border:1px solid #D4A72C !important; border-radius:14px !important; color:#111111 !important; z-index:99999 !important; }
+div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-bottom-anchor)) div[data-testid="stSelectbox"] span,
+div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-bottom-anchor)) div[data-testid="stSelectbox"] svg { color:#111111 !important; fill:#111111 !important; }
+[data-testid="stPopoverBody"], div[data-baseweb="popover"] {
+  z-index:99999 !important;
+}
+[data-testid="stPopoverBody"] {
+  background-color:#FFFFFF !important; border:1px solid #D4A72C !important; border-radius:14px !important; color:#111111 !important;
+}
+[data-testid="stPopoverBody"] p, [data-testid="stPopoverBody"] span, [data-testid="stPopoverBody"] label {
+  color:#111111 !important;
+}
 [data-testid="stChatInput"] { background-color:#FFFFFF !important; border:1.5px solid #D4A72C !important; border-radius:14px !important; }
 [data-testid="stChatInput"] textarea { color:#111111 !important; background-color:#FFFFFF !important; }
 [data-testid="stChatInputSubmitButton"] { background:linear-gradient(135deg, #EDD074 0%, #D4A72C 60%, #BE8F17 100%) !important; border:1px solid #A87D12 !important; border-radius:10px !important; }
@@ -661,6 +688,7 @@ if is_hologram_view:
     [data-testid="collapsedControl"],
     [data-testid="stHeader"],
     [data-testid="stToolbar"],
+    [data-testid="stDecoration"],
     footer {
       display:none !important;
       width:0 !important;
@@ -683,10 +711,7 @@ if is_hologram_view:
     }
 
     /* Dead-Center Full-Viewport Hologram Iframe (0,0 -> 100vw x 100vh) */
-    iframe[title="st.iframe"],
-    iframe[data-testid="stIFrame"],
-    div[data-testid="stCustomComponentV1"] iframe,
-    div[data-testid="stVerticalBlock"]:has(span.crown-holo-stage-anchor) iframe,
+    div[data-testid="stVerticalBlock"]:has(span.crown-holo-stage-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-holo-stage-anchor)) iframe,
     iframe[height="800"] {
       position:fixed !important;
       inset:0 !important;
@@ -708,12 +733,12 @@ if is_hologram_view:
       display:block !important;
     }
 
-    /* Floating Glass Top Bar Centered Over Hologram */
+    /* Floating Glass Top Bar Centered Over Hologram (INNERMOST CONTAINER ONLY!) */
     @keyframes holoHudDropIn {
       from { opacity:0; transform:translate3d(-50%, -26px, 0); }
       to { opacity:1; transform:translate3d(-50%, 0, 0); }
     }
-    div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar) {
+    div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar):not(:has(div[data-testid="stVerticalBlock"] span.crown-holo-hud-bar)) {
       position:fixed !important;
       top:14px !important;
       left:50% !important;
@@ -722,34 +747,34 @@ if is_hologram_view:
       margin:0 !important;
       z-index:500 !important;
       width:min(94vw, 760px) !important;
-      background:rgba(8, 14, 28, 0.72) !important;
+      background:rgba(8, 14, 28, 0.76) !important;
       backdrop-filter:blur(14px) !important;
       -webkit-backdrop-filter:blur(14px) !important;
-      border:1px solid rgba(244, 212, 110, 0.48) !important;
+      border:1px solid rgba(244, 212, 110, 0.5) !important;
       border-radius:999px !important;
       padding:6px 12px !important;
       box-shadow:0 8px 30px rgba(0, 0, 0, 0.45), 0 0 18px rgba(116, 224, 255, 0.16) !important;
       animation:holoHudDropIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both !important;
     }
-    div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar) div.stButton > button {
+    div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar):not(:has(div[data-testid="stVerticalBlock"] span.crown-holo-hud-bar)) div.stButton > button {
       border-radius:999px !important;
       min-height:36px !important;
       padding:0.25rem 0.75rem !important;
       font-size:0.82rem !important;
       font-weight:700 !important;
     }
-    div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar) div.stButton > button[kind="secondary"] {
+    div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar):not(:has(div[data-testid="stVerticalBlock"] span.crown-holo-hud-bar)) div.stButton > button[kind="secondary"] {
       background:rgba(16, 26, 48, 0.78) !important;
       color:#EAF6FF !important;
       border:1px solid rgba(132, 232, 255, 0.45) !important;
       box-shadow:none !important;
     }
-    div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar) div.stButton > button[kind="secondary"]:hover {
+    div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar):not(:has(div[data-testid="stVerticalBlock"] span.crown-holo-hud-bar)) div.stButton > button[kind="secondary"]:hover {
       background:rgba(212, 167, 44, 0.28) !important;
       border-color:#FFE082 !important;
       color:#FFFFFF !important;
     }
-    div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar) div[data-testid="stPopover"] > button {
+    div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar):not(:has(div[data-testid="stVerticalBlock"] span.crown-holo-hud-bar)) div[data-testid="stPopover"] > button {
       width:100% !important;
       height:36px !important;
       min-height:36px !important;
@@ -758,8 +783,8 @@ if is_hologram_view:
       padding:0 0.75rem !important;
     }
 
-    /* Floating Upgrade Modal Over Fullscreen Hologram */
-    div[data-testid="stVerticalBlock"]:has(span.crown-mode-dropdown-anchor) {
+    /* Floating Upgrade Modal Over Fullscreen Hologram (INNERMOST CONTAINER ONLY!) */
+    div[data-testid="stVerticalBlock"]:has(span.crown-mode-dropdown-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-mode-dropdown-anchor)) {
       position:fixed !important;
       top:76px !important;
       left:50% !important;
@@ -779,7 +804,7 @@ if is_hologram_view:
 # ==========================================
 HOLOGRAM_3D_TEMPLATE = r"""
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1.0" />
@@ -794,13 +819,13 @@ HOLOGRAM_3D_TEMPLATE = r"""
   #holo-root {
     position: fixed;
     inset: 0;
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    height: 100%;
     overflow: hidden;
     cursor: grab;
     touch-action: none;
     opacity: 0;
-    transform: scale(0.95);
+    transform: scale(0.94);
     transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
   }
   #holo-root.holo-ready {
@@ -1002,41 +1027,55 @@ HOLOGRAM_3D_TEMPLATE = r"""
   if (!root) return;
   root.classList.add('tier-' + String(DATA.tier || 'standard').toLowerCase());
 
-  // Force iframe to exact (0,0, 100vw, 100vh) so it NEVER shifts right
+  // Pin iframe strictly to (0, 0, parentViewportWidth, parentViewportHeight) with zero offset
   function pinIframeToViewport() {
     try {
       const fe = window.frameElement;
       if (!fe) return;
-      fe.style.setProperty('position', 'fixed', 'important');
-      fe.style.setProperty('top', '0px', 'important');
-      fe.style.setProperty('left', '0px', 'important');
-      fe.style.setProperty('right', '0px', 'important');
-      fe.style.setProperty('bottom', '0px', 'important');
-      fe.style.setProperty('width', '100vw', 'important');
-      fe.style.setProperty('min-width', '100vw', 'important');
-      fe.style.setProperty('max-width', '100vw', 'important');
-      fe.style.setProperty('height', '100vh', 'important');
-      fe.style.setProperty('min-height', '100vh', 'important');
-      fe.style.setProperty('max-height', '100vh', 'important');
-      fe.style.setProperty('margin', '0px', 'important');
-      fe.style.setProperty('padding', '0px', 'important');
-      fe.style.setProperty('border', '0px', 'important');
-      fe.style.setProperty('transform', 'none', 'important');
-      fe.style.setProperty('z-index', '10', 'important');
-
+      const pWin = window.parent || window;
       const pDoc = fe.ownerDocument;
+      const vw = Math.max(320, Math.round(pWin.innerWidth || pDoc.documentElement.clientWidth || 1200));
+      const vh = Math.max(320, Math.round(pWin.innerHeight || pDoc.documentElement.clientHeight || 800));
+
       let p = fe.parentElement;
       while (p && p !== pDoc.body) {
         p.style.setProperty('transform', 'none', 'important');
         p.style.setProperty('filter', 'none', 'important');
         p.style.setProperty('perspective', 'none', 'important');
         p.style.setProperty('contain', 'none', 'important');
+        p.style.setProperty('will-change', 'auto', 'important');
         p = p.parentElement;
+      }
+
+      fe.style.setProperty('position', 'fixed', 'important');
+      fe.style.setProperty('top', '0px', 'important');
+      fe.style.setProperty('left', '0px', 'important');
+      fe.style.setProperty('right', '0px', 'important');
+      fe.style.setProperty('bottom', '0px', 'important');
+      fe.style.setProperty('width', vw + 'px', 'important');
+      fe.style.setProperty('min-width', vw + 'px', 'important');
+      fe.style.setProperty('max-width', vw + 'px', 'important');
+      fe.style.setProperty('height', vh + 'px', 'important');
+      fe.style.setProperty('min-height', vh + 'px', 'important');
+      fe.style.setProperty('max-height', vh + 'px', 'important');
+      fe.style.setProperty('margin', '0px', 'important');
+      fe.style.setProperty('padding', '0px', 'important');
+      fe.style.setProperty('border', '0px', 'important');
+      fe.style.setProperty('transform', 'none', 'important');
+      fe.style.setProperty('z-index', '10', 'important');
+
+      // Defensive auto-correction if any browser container still shifts the iframe horizontally/vertically
+      const rect = fe.getBoundingClientRect();
+      if (Math.abs(rect.left) > 1) {
+        fe.style.setProperty('left', (-rect.left) + 'px', 'important');
+      }
+      if (Math.abs(rect.top) > 1) {
+        fe.style.setProperty('top', (-rect.top) + 'px', 'important');
       }
     } catch (e) {}
   }
 
-  // Reveal hologram smoothly & fade out the dark transition curtain from Chat view
+  // Reveal hologram smoothly & fade out dark curtain from Chat -> Status transition
   function completeStatusTransition() {
     try {
       const pWin = window.parent;
@@ -1151,8 +1190,8 @@ HOLOGRAM_3D_TEMPLATE = r"""
   function resize() {
     pinIframeToViewport();
     const r = root.getBoundingClientRect();
-    W = Math.max(300, Math.round(window.innerWidth || r.width));
-    H = Math.max(320, Math.round(window.innerHeight || r.height));
+    W = Math.max(300, Math.round(r.width || window.innerWidth));
+    H = Math.max(320, Math.round(r.height || window.innerHeight));
     [cvBack, cvCrown, cvFront].forEach(function(c) {
       c.width = Math.round(W * DPR);
       c.height = Math.round(H * DPR);
@@ -1161,6 +1200,9 @@ HOLOGRAM_3D_TEMPLATE = r"""
     });
   }
   resize();
+  requestAnimationFrame(resize);
+  setTimeout(resize, 150);
+  setTimeout(resize, 420);
   window.addEventListener('resize', resize);
   try { window.parent.addEventListener('resize', resize); } catch (e) {}
   if (typeof ResizeObserver !== 'undefined') {
@@ -1201,7 +1243,10 @@ HOLOGRAM_3D_TEMPLATE = r"""
     camYaw += velYaw;
     camPitch = Math.max(-1.42, Math.min(1.42, camPitch + velPitch));
   });
-  window.addEventListener('pointerup', function() { isDragging = false; });
+  function stopDrag() { isDragging = false; }
+  window.addEventListener('pointerup', stopDrag);
+  window.addEventListener('pointercancel', stopDrag);
+  window.addEventListener('blur', stopDrag);
 
   root.addEventListener('wheel', function(e) {
     e.preventDefault();
@@ -1226,6 +1271,19 @@ HOLOGRAM_3D_TEMPLATE = r"""
     nodeEls.forEach(function(el) { el.classList.remove('selected'); });
   });
 
+  function syncFullscreenButton() {
+    try {
+      const pDoc = window.parent && window.parent.document ? window.parent.document : document;
+      const isFull = !!(pDoc.fullscreenElement || document.fullscreenElement);
+      btnFull.textContent = isFull ? DATA.exitFullLabel : DATA.fullLabel;
+    } catch (e) {
+      btnFull.textContent = document.fullscreenElement ? DATA.exitFullLabel : DATA.fullLabel;
+    }
+    setTimeout(resize, 80);
+  }
+  document.addEventListener('fullscreenchange', syncFullscreenButton);
+  try { window.parent.document.addEventListener('fullscreenchange', syncFullscreenButton); } catch (e) {}
+
   btnFull.addEventListener('click', function(e) {
     e.stopPropagation();
     try {
@@ -1233,16 +1291,10 @@ HOLOGRAM_3D_TEMPLATE = r"""
       const targetEl = targetDoc.documentElement || document.documentElement;
       if (!targetDoc.fullscreenElement) {
         if (targetEl.requestFullscreen) {
-          targetEl.requestFullscreen().then(function() {
-            btnFull.textContent = DATA.exitFullLabel;
-          }).catch(function() {});
+          targetEl.requestFullscreen().then(syncFullscreenButton).catch(function() {});
         }
-      } else {
-        if (targetDoc.exitFullscreen) {
-          targetDoc.exitFullscreen().then(function() {
-            btnFull.textContent = DATA.fullLabel;
-          }).catch(function() {});
-        }
+      } else if (targetDoc.exitFullscreen) {
+        targetDoc.exitFullscreen().then(syncFullscreenButton).catch(function() {});
       }
     } catch (err) {
       try {
@@ -1802,7 +1854,7 @@ STATUS_TRANSITION_SCRIPT = r"""
   } catch (e) { return; }
   if (!pDoc || !pDoc.body) return;
 
-  // Clean up any lingering transition state when returning to Chat view
+  // Clean up any leftover transition state when returning to Chat view
   pDoc.body.classList.remove('crown-entering-holo');
   pWin.__crownTransitionRunning = false;
   pWin.__crownStatusBypass = false;
@@ -1811,66 +1863,57 @@ STATUS_TRANSITION_SCRIPT = r"""
     oldCurtain.parentNode.removeChild(oldCurtain);
   }
 
-  // Inject transition CSS once into parent document
-  if (!pDoc.getElementById('crown-status-transition-css')) {
-    const stEl = pDoc.createElement('style');
+  // Inject transition curtain CSS once into parent document
+  let stEl = pDoc.getElementById('crown-status-transition-css');
+  if (!stEl) {
+    stEl = pDoc.createElement('style');
     stEl.id = 'crown-status-transition-css';
-    stEl.textContent = `
-      body.crown-entering-holo {
-        overflow: hidden !important;
-      }
-      body.crown-entering-holo [data-testid="stSidebar"] {
-        transition: transform 0.54s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.42s ease !important;
-        transform: translate3d(-115%, 0, 0) !important;
-        opacity: 0 !important;
-      }
-      body.crown-entering-holo [data-testid="stHeader"] {
-        transition: transform 0.46s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.36s ease !important;
-        transform: translate3d(0, -120%, 0) !important;
-        opacity: 0 !important;
-      }
-      body.crown-entering-holo div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor) {
-        transition: transform 0.48s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.38s ease !important;
-        transform: translate3d(0, -140%, 0) !important;
-        opacity: 0 !important;
-      }
-      body.crown-entering-holo .crown-topbar-divider {
-        transition: opacity 0.32s ease !important;
-        opacity: 0 !important;
-      }
-      body.crown-entering-holo div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor) {
-        transition: transform 0.52s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease !important;
-        transform: translate3d(0, 150%, 0) !important;
-        opacity: 0 !important;
-      }
-      body.crown-entering-holo div[data-testid="stVerticalBlock"]:has(span.crown-mode-dropdown-anchor) {
-        transition: transform 0.48s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.36s ease !important;
-        transform: translate3d(0, -100vh, 0) !important;
-        opacity: 0 !important;
-      }
-      #crown-holo-transition-curtain {
-        position: fixed !important;
-        inset: 0 !important;
-        top: 0 !important;
-        left: 0 !important;
-        width: 100vw !important;
-        height: 100vh !important;
-        z-index: 9999990 !important;
-        pointer-events: all !important;
-        background: radial-gradient(circle at 50% 50%, #09172B 0%, #030812 68%, #010308 100%) !important;
-        opacity: 0;
-        transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1) !important;
-      }
-      #crown-holo-transition-curtain.dark-on {
-        opacity: 1 !important;
-      }
-      #crown-holo-transition-curtain.fade-out {
-        opacity: 0 !important;
-        pointer-events: none !important;
-        transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) !important;
-      }
-    `;
     pDoc.head.appendChild(stEl);
+  }
+  stEl.textContent = `
+    body.crown-entering-holo {
+      overflow: hidden !important;
+    }
+    #crown-holo-transition-curtain {
+      position: fixed !important;
+      inset: 0 !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      z-index: 9999990 !important;
+      pointer-events: all !important;
+      background: radial-gradient(circle at 50% 50%, #09172B 0%, #030812 68%, #010308 100%) !important;
+      opacity: 0;
+      transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    #crown-holo-transition-curtain.dark-on {
+      opacity: 1 !important;
+    }
+    #crown-holo-transition-curtain.fade-out {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+  `;
+
+  function findInnermostBlock(doc, anchorSelector) {
+    const anchor = doc.querySelector(anchorSelector);
+    if (!anchor) return null;
+    return anchor.closest('div[data-testid="stVerticalBlock"]');
+  }
+
+  function animateOut(el, tx, ty, duration, delay) {
+    if (!el || typeof el.animate !== 'function') return;
+    try {
+      el.animate(
+        [
+          { transform: 'translate3d(0, 0, 0)', opacity: 1 },
+          { transform: 'translate3d(' + tx + ', ' + ty + ', 0)', opacity: 0 }
+        ],
+        { duration: duration, delay: delay || 0, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
+      );
+    } catch (err) {}
   }
 
   // Replace previous capture listener cleanly across Streamlit reruns
@@ -1896,49 +1939,47 @@ STATUS_TRANSITION_SCRIPT = r"""
     if (pWin.__crownTransitionRunning) return;
     pWin.__crownTransitionRunning = true;
 
-    // Step 1: Slide chat frames, welcome logo, suggestion cards & layout bars off-screen
+    // Step 1: Slide sidebar, bars, chat bubbles & suggestion cards off-screen
     pDoc.body.classList.add('crown-entering-holo');
+
+    const sidebar = pDoc.querySelector('[data-testid="stSidebar"]');
+    const header = pDoc.querySelector('[data-testid="stHeader"]');
+    const topBar = findInnermostBlock(pDoc, 'span.crown-topbar-anchor');
+    const bottomBar = findInnermostBlock(pDoc, 'span.crown-bottom-anchor');
+    const modePanel = findInnermostBlock(pDoc, 'span.crown-mode-dropdown-anchor');
+    const divider = pDoc.querySelector('.crown-topbar-divider');
+
+    animateOut(sidebar, '-115%', '0', 520, 0);
+    animateOut(header, '0', '-120%', 460, 0);
+    animateOut(topBar, '0', '-140%', 480, 0);
+    animateOut(bottomBar, '0', '150%', 520, 0);
+    animateOut(modePanel, '0', '-100vh', 480, 0);
+    if (divider) animateOut(divider, '0', '-60px', 360, 0);
 
     const chatMsgs = pDoc.querySelectorAll('[data-testid="stChatMessage"]');
     chatMsgs.forEach(function(el, idx) {
       const isUser = !!el.querySelector('[data-testid="stChatMessageAvatarUser"]');
       const dir = isUser ? '115vw' : '-115vw';
-      const delay = Math.min(idx * 38, 180);
-      el.animate(
-        [
-          { transform: 'translate3d(0, 0, 0)', opacity: 1 },
-          { transform: 'translate3d(' + dir + ', 0, 0)', opacity: 0 }
-        ],
-        { duration: 520, delay: delay, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
-      );
+      animateOut(el, dir, '0', 520, Math.min(idx * 38, 180));
     });
 
     const welcomeEl = pDoc.querySelector('.crown-welcome');
     if (welcomeEl) {
-      welcomeEl.animate(
-        [
-          { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 },
-          { transform: 'translate3d(0, -110px, 0) scale(0.88)', opacity: 0 }
-        ],
-        { duration: 480, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
-      );
+      animateOut(welcomeEl, '0', '-120px', 480, 0);
     }
 
-    const mainButtons = pDoc.querySelectorAll('.stMainBlockContainer [data-testid="stButton"]');
+    const btnNodes = pDoc.querySelectorAll('.stMainBlockContainer div.stButton, .stMainBlockContainer [data-testid="stButton"]');
+    const seen = new Set();
     let sugIdx = 0;
-    mainButtons.forEach(function(wrap) {
-      if (wrap.closest('div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor)')) return;
-      if (wrap.closest('div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor)')) return;
-      const dir = (sugIdx % 2 === 0) ? '-110vw' : '110vw';
-      const delay = Math.min(sugIdx * 45, 180);
+    btnNodes.forEach(function(wrap) {
+      if (seen.has(wrap)) return;
+      seen.add(wrap);
+      if (topBar && topBar.contains(wrap)) return;
+      if (bottomBar && bottomBar.contains(wrap)) return;
+      if (modePanel && modePanel.contains(wrap)) return;
+      const dir = (sugIdx % 2 === 0) ? '-115vw' : '115vw';
+      animateOut(wrap, dir, '0', 500, Math.min(sugIdx * 45, 180));
       sugIdx++;
-      wrap.animate(
-        [
-          { transform: 'translate3d(0, 0, 0)', opacity: 1 },
-          { transform: 'translate3d(' + dir + ', 0, 0)', opacity: 0 }
-        ],
-        { duration: 500, delay: delay, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
-      );
     });
 
     // Step 2: Smoothly darken the entire screen
@@ -1951,15 +1992,25 @@ STATUS_TRANSITION_SCRIPT = r"""
 
     setTimeout(function() {
       curtain.classList.add('dark-on');
-    }, 240);
+    }, 220);
 
     // Step 3: Trigger Streamlit switch to Hologram behind the dark curtain
     setTimeout(function() {
       pWin.__crownStatusBypass = true;
-      btn.click();
-    }, 840);
+      let targetBtn = (btn && btn.isConnected) ? btn : null;
+      if (!targetBtn) {
+        const allBtns = pDoc.querySelectorAll('button');
+        for (let i = 0; i < allBtns.length; i++) {
+          if (((allBtns[i].innerText || allBtns[i].textContent || '').trim()).includes('✦ Status')) {
+            targetBtn = allBtns[i];
+            break;
+          }
+        }
+      }
+      if (targetBtn) targetBtn.click();
+    }, 820);
 
-    // Safety cleanup fallback in case of slow network
+    // Safety fallback cleanup if network/rerun stalls
     setTimeout(function() {
       pWin.__crownTransitionRunning = false;
       pDoc.body.classList.remove('crown-entering-holo');
@@ -2037,11 +2088,14 @@ def generate_cloudflare_image(token: str, account_id: str, prompt: str):
         pass
 
     sdxl_url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/stabilityai/stable-diffusion-xl-base-1.0"
-    res2 = requests.post(sdxl_url, headers=headers, json={"prompt": str(prompt)}, timeout=60)
-    res2.encoding = "utf-8"
-    if res2.status_code == 200 and str(res2.headers.get("content-type", "")).lower().startswith("image/"):
-        return res2.content, None
-    return None, f"Cloudflare API ({res2.status_code}): {res2.text[:250]}"
+    try:
+        res2 = requests.post(sdxl_url, headers=headers, json={"prompt": str(prompt)}, timeout=60)
+        res2.encoding = "utf-8"
+        if res2.status_code == 200 and str(res2.headers.get("content-type", "")).lower().startswith("image/"):
+            return res2.content, None
+        return None, f"Cloudflare API ({res2.status_code}): {res2.text[:250]}"
+    except Exception as exc:
+        return None, f"Cloudflare Image Request Failed: {exc}"
 
 
 def stream_cloudflare_response(
@@ -2139,7 +2193,7 @@ def stream_cloudflare_response(
                 yield full_text
 
         if finish_reason == "length" and full_text:
-            notice = UI_TEXT.get(ui_lang, UI_TEXT["Việt"])["length_notice"]
+            notice = UI_TEXT.get(ui_lang, UI_TEXT["English"])["length_notice"]
             yield full_text + notice
 
 
@@ -2153,7 +2207,7 @@ def generate_chat_title(token: str, account_id: str, messages: list, ui_lang: st
         snippet_lines.append(f"{role_tag}: {raw_content.strip()[:300]}")
     conversation_text = "\n".join(snippet_lines)
 
-    lang_hint = "tiếng Việt" if ui_lang == "Việt" else "English"
+    lang_hint = "Vietnamese" if ui_lang == "Việt" else "English"
     sys_msg = (
         f"Summarize the core topic of this conversation into a concise chat title "
         f"(3 to 6 words) in {lang_hint} (or match the user's language). "
@@ -2191,7 +2245,7 @@ def generate_chat_title(token: str, account_id: str, messages: list, ui_lang: st
                 or (data.get("result") or {}).get("response")
                 or ""
             )
-            title = str(raw_title).strip().strip('"').strip("'").rstrip(".")
+            title = " ".join(str(raw_title).strip().strip('"').strip("'").rstrip(".").split())
             if title:
                 return title[:36] + ("..." if len(title) > 36 else "")
     except Exception:
@@ -2288,6 +2342,7 @@ def render_subscription_panel():
             if st.button(T["standard_btn"], key="back_to_standard_btn", use_container_width=True):
                 st.session_state.active_plan = "Standard"
                 st.session_state.holo_preview_tier = "Standard"
+                st.session_state.deep_research = False
                 st.session_state.selected_checkout_plan = None
                 st.rerun()
 
@@ -2334,7 +2389,7 @@ if is_hologram_view:
                 if st.button(T["open_upgrade_btn"], key="holo_open_upgrade_btn", use_container_width=True, type="primary"):
                     st.session_state.show_mode_panel = not st.session_state.show_mode_panel
                     st.rerun()
-                st.selectbox("Language", options=["Việt", "English"], key="ui_language", label_visibility="collapsed")
+                st.selectbox("Language", options=["English", "Việt"], key="ui_language", label_visibility="collapsed")
 
     if st.session_state.show_mode_panel:
         render_subscription_panel()
@@ -2407,7 +2462,7 @@ else:
         render_subscription_panel()
 
     if not cf_token or not cf_account_id:
-        st.warning("Chưa phát hiện đủ `CLOUDFLARE_API_TOKEN` và `CLOUDFLARE_ACCOUNT_ID` trong Secrets.")
+        st.warning(T["secrets_warn"])
 
     chat_container = st.container()
     with chat_container:
@@ -2462,7 +2517,7 @@ else:
                 st.toggle(dr_label, key="deep_research")
                 st.toggle("Google Search", key="use_search")
         typed_prompt = cc.chat_input(T["chat_placeholder"])
-        cl.selectbox("Language", options=["Việt", "English"], key="ui_language", label_visibility="collapsed")
+        cl.selectbox("Language", options=["English", "Việt"], key="ui_language", label_visibility="collapsed")
 
     # Mount Status click transition controller in Chat view
     components.html(STATUS_TRANSITION_SCRIPT, height=0)
@@ -2477,7 +2532,7 @@ else:
         limits = PLAN_LIMITS[active_plan]
 
         if not cf_token or not cf_account_id:
-            chat_container.error("Thiếu `CLOUDFLARE_API_TOKEN` hoặc `CLOUDFLARE_ACCOUNT_ID` trong Secrets.")
+            chat_container.error(T["secrets_err"])
         elif st.session_state.deep_research and not limits["deep_research"]:
             chat_container.warning(T["research_locked"])
         elif st.session_state.create_image_mode and st.session_state.img_used >= limits["img"]:
