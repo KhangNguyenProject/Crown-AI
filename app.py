@@ -428,7 +428,7 @@ T = UI_TEXT[active_lang]
 is_hologram_view = st.session_state.active_view == "hologram"
 
 # ==========================================
-# 4. CORE & FULLSCREEN HOLOGRAM CSS
+# 4. CORE & CENTERED FULLSCREEN HOLOGRAM CSS
 # ==========================================
 CUSTOM_CSS = r"""
 <style>
@@ -443,7 +443,7 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
   background-color:rgba(255,255,255,0.92) !important;
   border-bottom:1px solid #F1E9D2 !important;
 }
-.stMainBlockContainer {
+.stMainBlockContainer, [data-testid="stAppViewBlockContainer"], .block-container {
   max-width:920px !important;
   margin:0 auto !important;
   padding-top:1.25rem !important;
@@ -626,6 +626,7 @@ div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor) div[data-testid
   opacity:0; transform:translate3d(0,-115%,0);
 }
 iframe[height="0"] { display:block; height:0 !important; width:0 !important; border:0 !important; }
+div[data-testid="stElementContainer"]:has(iframe[height="0"]) { height:0 !important; margin:0 !important; padding:0 !important; overflow:hidden !important; }
 </style>
 """.replace("__NEW_CHAT_ICON_URI__", NEW_CHAT_ICON_URI).replace("__CROWN_ICON_URI__", CROWN_ICON_URI)
 
@@ -634,46 +635,91 @@ render_html(CUSTOM_CSS)
 if is_hologram_view:
     HOLO_FULLSCREEN_CSS = r"""
     <style>
-    html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+    html, body, #root, .stApp,
+    [data-testid="stApp"],
+    [data-testid="stAppViewContainer"],
+    [data-testid="stMain"],
+    section.main {
       background-color:#030812 !important;
       overflow:hidden !important;
+      margin:0 !important;
+      padding:0 !important;
+      left:0 !important;
+      right:0 !important;
+      width:100vw !important;
+      max-width:100vw !important;
+      min-width:100vw !important;
+      height:100vh !important;
+      transform:none !important;
+      filter:none !important;
+      perspective:none !important;
+      contain:none !important;
     }
     [data-testid="stSidebar"],
+    section[data-testid="stSidebar"],
     [data-testid="stSidebarCollapsedControl"],
     [data-testid="collapsedControl"],
     [data-testid="stHeader"],
     [data-testid="stToolbar"],
     footer {
       display:none !important;
+      width:0 !important;
+      min-width:0 !important;
+      max-width:0 !important;
+      flex:0 0 0 !important;
     }
-    .stMainBlockContainer {
+    .stMainBlockContainer,
+    [data-testid="stAppViewBlockContainer"],
+    .block-container {
       max-width:100vw !important;
+      min-width:100vw !important;
       width:100vw !important;
       min-height:100vh !important;
       padding:0 !important;
       margin:0 !important;
+      left:0 !important;
+      transform:none !important;
+      contain:none !important;
     }
 
-    /* Full-Viewport Hologram Iframe */
+    /* Dead-Center Full-Viewport Hologram Iframe (0,0 -> 100vw x 100vh) */
+    iframe[title="st.iframe"],
+    iframe[data-testid="stIFrame"],
+    div[data-testid="stCustomComponentV1"] iframe,
     div[data-testid="stVerticalBlock"]:has(span.crown-holo-stage-anchor) iframe,
     iframe[height="800"] {
       position:fixed !important;
+      inset:0 !important;
       top:0 !important;
       left:0 !important;
+      right:0 !important;
+      bottom:0 !important;
       width:100vw !important;
+      min-width:100vw !important;
+      max-width:100vw !important;
       height:100vh !important;
-      border:none !important;
+      min-height:100vh !important;
+      max-height:100vh !important;
+      border:0 !important;
       margin:0 !important;
       padding:0 !important;
+      transform:none !important;
       z-index:10 !important;
+      display:block !important;
     }
 
-    /* Floating Glass Top Bar Over Hologram */
+    /* Floating Glass Top Bar Centered Over Hologram */
+    @keyframes holoHudDropIn {
+      from { opacity:0; transform:translate3d(-50%, -26px, 0); }
+      to { opacity:1; transform:translate3d(-50%, 0, 0); }
+    }
     div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar) {
       position:fixed !important;
       top:14px !important;
       left:50% !important;
-      transform:translateX(-50%) !important;
+      right:auto !important;
+      transform:translate3d(-50%, 0, 0) !important;
+      margin:0 !important;
       z-index:500 !important;
       width:min(94vw, 760px) !important;
       background:rgba(8, 14, 28, 0.72) !important;
@@ -683,6 +729,7 @@ if is_hologram_view:
       border-radius:999px !important;
       padding:6px 12px !important;
       box-shadow:0 8px 30px rgba(0, 0, 0, 0.45), 0 0 18px rgba(116, 224, 255, 0.16) !important;
+      animation:holoHudDropIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both !important;
     }
     div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar) div.stButton > button {
       border-radius:999px !important;
@@ -752,6 +799,13 @@ HOLOGRAM_3D_TEMPLATE = r"""
     overflow: hidden;
     cursor: grab;
     touch-action: none;
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #holo-root.holo-ready {
+    opacity: 1;
+    transform: scale(1);
   }
   #holo-root:active { cursor: grabbing; }
 
@@ -788,7 +842,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
   }
 
   canvas.layer-canvas {
-    position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+    position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; display: block;
   }
   #cv-back { z-index: 5; }
   #cv-crown { z-index: 12; }
@@ -836,7 +890,6 @@ HOLOGRAM_3D_TEMPLATE = r"""
   .state-on .node-val { color: #FFE184; }
   .state-locked .node-val { color: #CBD5E1; }
 
-  /* Positioned cleanly clear of the centered floating top bar */
   .hud-preview-banner {
     position: absolute; top: 76px; left: 50%; transform: translateX(-50%);
     z-index: 30; pointer-events: none;
@@ -949,6 +1002,65 @@ HOLOGRAM_3D_TEMPLATE = r"""
   if (!root) return;
   root.classList.add('tier-' + String(DATA.tier || 'standard').toLowerCase());
 
+  // Force iframe to exact (0,0, 100vw, 100vh) so it NEVER shifts right
+  function pinIframeToViewport() {
+    try {
+      const fe = window.frameElement;
+      if (!fe) return;
+      fe.style.setProperty('position', 'fixed', 'important');
+      fe.style.setProperty('top', '0px', 'important');
+      fe.style.setProperty('left', '0px', 'important');
+      fe.style.setProperty('right', '0px', 'important');
+      fe.style.setProperty('bottom', '0px', 'important');
+      fe.style.setProperty('width', '100vw', 'important');
+      fe.style.setProperty('min-width', '100vw', 'important');
+      fe.style.setProperty('max-width', '100vw', 'important');
+      fe.style.setProperty('height', '100vh', 'important');
+      fe.style.setProperty('min-height', '100vh', 'important');
+      fe.style.setProperty('max-height', '100vh', 'important');
+      fe.style.setProperty('margin', '0px', 'important');
+      fe.style.setProperty('padding', '0px', 'important');
+      fe.style.setProperty('border', '0px', 'important');
+      fe.style.setProperty('transform', 'none', 'important');
+      fe.style.setProperty('z-index', '10', 'important');
+
+      const pDoc = fe.ownerDocument;
+      let p = fe.parentElement;
+      while (p && p !== pDoc.body) {
+        p.style.setProperty('transform', 'none', 'important');
+        p.style.setProperty('filter', 'none', 'important');
+        p.style.setProperty('perspective', 'none', 'important');
+        p.style.setProperty('contain', 'none', 'important');
+        p = p.parentElement;
+      }
+    } catch (e) {}
+  }
+
+  // Reveal hologram smoothly & fade out the dark transition curtain from Chat view
+  function completeStatusTransition() {
+    try {
+      const pWin = window.parent;
+      const pDoc = pWin && pWin.document;
+      if (pWin) {
+        pWin.__crownTransitionRunning = false;
+        pWin.__crownStatusBypass = false;
+      }
+      if (pDoc && pDoc.body) {
+        pDoc.body.classList.remove('crown-entering-holo');
+        const curtain = pDoc.getElementById('crown-holo-transition-curtain');
+        if (curtain) {
+          curtain.classList.add('fade-out');
+          setTimeout(function() {
+            if (curtain.parentNode) curtain.parentNode.removeChild(curtain);
+          }, 720);
+        }
+      }
+    } catch (e) {}
+    root.classList.add('holo-ready');
+  }
+
+  pinIframeToViewport();
+
   const hudEngine = document.getElementById('hud-engine');
   const hudDot = document.getElementById('hud-dot');
   const hudTier = document.getElementById('hud-tier');
@@ -977,7 +1089,10 @@ HOLOGRAM_3D_TEMPLATE = r"""
   const ctxBack = cvBack.getContext('2d');
   const ctxCrown = cvCrown.getContext('2d');
   const ctxFront = cvFront.getContext('2d');
-  if (!ctxBack || !ctxCrown || !ctxFront) return;
+  if (!ctxBack || !ctxCrown || !ctxFront) {
+    completeStatusTransition();
+    return;
+  }
 
   const nodesLayer = document.getElementById('nodes-layer');
   const inspector = document.getElementById('hud-inspector');
@@ -1034,31 +1149,37 @@ HOLOGRAM_3D_TEMPLATE = r"""
   const DPR = Math.min(window.devicePixelRatio || 1, 2);
 
   function resize() {
+    pinIframeToViewport();
     const r = root.getBoundingClientRect();
-    W = Math.max(300, r.width);
-    H = Math.max(320, r.height);
+    W = Math.max(300, Math.round(window.innerWidth || r.width));
+    H = Math.max(320, Math.round(window.innerHeight || r.height));
     [cvBack, cvCrown, cvFront].forEach(function(c) {
       c.width = Math.round(W * DPR);
       c.height = Math.round(H * DPR);
+      c.style.width = W + 'px';
+      c.style.height = H + 'px';
     });
   }
   resize();
   window.addEventListener('resize', resize);
+  try { window.parent.addEventListener('resize', resize); } catch (e) {}
   if (typeof ResizeObserver !== 'undefined') {
     new ResizeObserver(resize).observe(root);
   }
 
-  let camYaw = 0.28;
+  // Smooth zoom-in intro when Hologram materializes
+  let camYaw = -0.35;
   let camPitch = -0.22;
-  let velYaw = 0;
+  let velYaw = 0.022;
   let velPitch = 0;
-  let camDist = 560;
+  let camDist = 800;
   let targetDist = 560;
   let isDragging = false;
   let lastX = 0;
   let lastY = 0;
   let paused = false;
   let selectedId = null;
+  let introReveal = 0;
   const nodeEls = [];
 
   root.addEventListener('pointerdown', function(e) {
@@ -1171,7 +1292,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
     };
   }
 
-  // True 3D Volumetric Crown Logo (Center Only, No Text)
+  // True 3D Volumetric Crown Logo (Centered at 0,0,0 — No Text)
   const S = 1.32;
   function mapPt(x, y) { return [(x - 60) * S, (y - 54) * S]; }
 
@@ -1315,15 +1436,18 @@ HOLOGRAM_3D_TEMPLATE = r"""
   }
 
   let tick = 0;
+  let revealed = false;
 
   function render() {
     tick += 0.016;
-    camDist += (targetDist - camDist) * 0.12;
+    introReveal = Math.min(1, introReveal + 0.024);
+    const easeIntro = 1 - Math.pow(1 - introReveal, 3);
+    camDist += (targetDist - camDist) * 0.085;
 
     if (!isDragging) {
       camYaw += velYaw;
       camPitch = Math.max(-1.42, Math.min(1.42, camPitch + velPitch));
-      velYaw *= 0.93;
+      velYaw *= 0.94;
       velPitch *= 0.93;
       if (!paused) camYaw += 0.0024;
     }
@@ -1343,7 +1467,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
     const cy = H * 0.52;
 
     // 1. Background Core Aura & Holographic Floor Rings
-    const aura = ctxBack.createRadialGradient(cx, cy, 14, cx, cy, Math.min(W, H) * 0.48);
+    const aura = ctxBack.createRadialGradient(cx, cy, 14, cx, cy, Math.min(W, H) * 0.48 * easeIntro + 1);
     aura.addColorStop(0, PAL.glowA);
     aura.addColorStop(0.45, PAL.glowB);
     aura.addColorStop(1, 'rgba(0,0,0,0)');
@@ -1358,19 +1482,20 @@ HOLOGRAM_3D_TEMPLATE = r"""
       let started = false;
       for (let a = 0; a <= 64; a++) {
         const ang = (a / 64) * Math.PI * 2;
-        const pr = project(toCamera({ x: Math.cos(ang) * r, y: 138, z: Math.sin(ang) * r }));
+        const pr = project(toCamera({ x: Math.cos(ang) * r * easeIntro, y: 138, z: Math.sin(ang) * r * easeIntro }));
         if (!pr) continue;
         if (!started) { ctxBack.moveTo(pr.x, pr.y); started = true; }
         else ctxBack.lineTo(pr.x, pr.y);
       }
-      ctxBack.globalAlpha = 0.24;
+      ctxBack.globalAlpha = 0.24 * easeIntro;
       ctxBack.stroke();
     }
     ctxBack.restore();
 
     // 2. Compute Node Positions
     nodeStates.forEach(function(ns) {
-      ns.world = orbitPoint(ORBITS[ns.orbitIdx], ns.angle);
+      const wpt = orbitPoint(ORBITS[ns.orbitIdx], ns.angle);
+      ns.world = { x: wpt.x * easeIntro, y: wpt.y * easeIntro, z: wpt.z * easeIntro };
       ns.cam = toCamera(ns.world);
       ns.proj = project(ns.cam);
     });
@@ -1381,8 +1506,10 @@ HOLOGRAM_3D_TEMPLATE = r"""
       for (let i = 0; i < SEGMENTS; i++) {
         const a0 = (i / SEGMENTS) * Math.PI * 2;
         const a1 = ((i + 1) / SEGMENTS) * Math.PI * 2;
-        const c0 = toCamera(orbitPoint(orb, a0));
-        const c1 = toCamera(orbitPoint(orb, a1));
+        const wp0 = orbitPoint(orb, a0);
+        const wp1 = orbitPoint(orb, a1);
+        const c0 = toCamera({ x: wp0.x * easeIntro, y: wp0.y * easeIntro, z: wp0.z * easeIntro });
+        const c1 = toCamera({ x: wp1.x * easeIntro, y: wp1.y * easeIntro, z: wp1.z * easeIntro });
         const p0 = project(c0);
         const p1 = project(c1);
         if (!p0 || !p1) continue;
@@ -1397,7 +1524,8 @@ HOLOGRAM_3D_TEMPLATE = r"""
       }
 
       const photonAng = tick * (orb.speed * 130) + oi * 1.7;
-      const pc = toCamera(orbitPoint(orb, photonAng));
+      const wp = orbitPoint(orb, photonAng);
+      const pc = toCamera({ x: wp.x * easeIntro, y: wp.y * easeIntro, z: wp.z * easeIntro });
       const pp = project(pc);
       if (pp) {
         const tCtx = pc.z > 0 ? ctxBack : ctxFront;
@@ -1466,7 +1594,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
       tCtx.beginPath();
       tCtx.arc(pr.x, pr.y, Math.max(0.8, pt.size * pr.scale), 0, Math.PI * 2);
       tCtx.fillStyle = PAL.particle;
-      tCtx.globalAlpha = pulse * (cp.z > 0 ? 0.55 : 0.9);
+      tCtx.globalAlpha = pulse * (cp.z > 0 ? 0.55 : 0.9) * easeIntro;
       tCtx.fill();
       tCtx.globalAlpha = 1;
     });
@@ -1574,9 +1702,9 @@ HOLOGRAM_3D_TEMPLATE = r"""
         ns.el.style.opacity = '0';
         return;
       }
-      const depthScale = Math.max(0.68, Math.min(1.18, ns.proj.scale * 0.86));
+      const depthScale = Math.max(0.68, Math.min(1.18, ns.proj.scale * 0.86)) * (0.7 + 0.3 * easeIntro);
       const isBehind = ns.cam.z > 0;
-      const alpha = isBehind ? Math.max(0.42, 0.84 - (ns.cam.z / 420)) : 1.0;
+      const alpha = (isBehind ? Math.max(0.42, 0.84 - (ns.cam.z / 420)) : 1.0) * easeIntro;
 
       ns.el.style.transform =
         'translate3d(' + ns.proj.x.toFixed(1) + 'px,' + ns.proj.y.toFixed(1) + 'px,0) translate(-50%,-50%) scale(' + depthScale.toFixed(3) + ')';
@@ -1585,6 +1713,11 @@ HOLOGRAM_3D_TEMPLATE = r"""
         ? String(Math.max(7, Math.min(11, Math.round(11 - ns.cam.z / 90))))
         : String(Math.max(18, Math.min(26, Math.round(22 - ns.cam.z / 70))));
     });
+
+    if (!revealed) {
+      revealed = true;
+      requestAnimationFrame(completeStatusTransition);
+    }
 
     requestAnimationFrame(render);
   }
@@ -1657,7 +1790,195 @@ def build_hologram_3d_html(view_plan: str, real_plan: str, T: dict, engine_ok: b
 
 
 # ==========================================
-# 6. CLOUDFLARE AI ENGINE HELPERS
+# 6. CINEMATIC STATUS TRANSITION CONTROLLER
+# ==========================================
+STATUS_TRANSITION_SCRIPT = r"""
+<script>
+(function() {
+  let pWin, pDoc;
+  try {
+    pWin = window.parent;
+    pDoc = pWin.document;
+  } catch (e) { return; }
+  if (!pDoc || !pDoc.body) return;
+
+  // Clean up any lingering transition state when returning to Chat view
+  pDoc.body.classList.remove('crown-entering-holo');
+  pWin.__crownTransitionRunning = false;
+  pWin.__crownStatusBypass = false;
+  const oldCurtain = pDoc.getElementById('crown-holo-transition-curtain');
+  if (oldCurtain && oldCurtain.parentNode) {
+    oldCurtain.parentNode.removeChild(oldCurtain);
+  }
+
+  // Inject transition CSS once into parent document
+  if (!pDoc.getElementById('crown-status-transition-css')) {
+    const stEl = pDoc.createElement('style');
+    stEl.id = 'crown-status-transition-css';
+    stEl.textContent = `
+      body.crown-entering-holo {
+        overflow: hidden !important;
+      }
+      body.crown-entering-holo [data-testid="stSidebar"] {
+        transition: transform 0.54s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.42s ease !important;
+        transform: translate3d(-115%, 0, 0) !important;
+        opacity: 0 !important;
+      }
+      body.crown-entering-holo [data-testid="stHeader"] {
+        transition: transform 0.46s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.36s ease !important;
+        transform: translate3d(0, -120%, 0) !important;
+        opacity: 0 !important;
+      }
+      body.crown-entering-holo div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor) {
+        transition: transform 0.48s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.38s ease !important;
+        transform: translate3d(0, -140%, 0) !important;
+        opacity: 0 !important;
+      }
+      body.crown-entering-holo .crown-topbar-divider {
+        transition: opacity 0.32s ease !important;
+        opacity: 0 !important;
+      }
+      body.crown-entering-holo div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor) {
+        transition: transform 0.52s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease !important;
+        transform: translate3d(0, 150%, 0) !important;
+        opacity: 0 !important;
+      }
+      body.crown-entering-holo div[data-testid="stVerticalBlock"]:has(span.crown-mode-dropdown-anchor) {
+        transition: transform 0.48s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.36s ease !important;
+        transform: translate3d(0, -100vh, 0) !important;
+        opacity: 0 !important;
+      }
+      #crown-holo-transition-curtain {
+        position: fixed !important;
+        inset: 0 !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        z-index: 9999990 !important;
+        pointer-events: all !important;
+        background: radial-gradient(circle at 50% 50%, #09172B 0%, #030812 68%, #010308 100%) !important;
+        opacity: 0;
+        transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1) !important;
+      }
+      #crown-holo-transition-curtain.dark-on {
+        opacity: 1 !important;
+      }
+      #crown-holo-transition-curtain.fade-out {
+        opacity: 0 !important;
+        pointer-events: none !important;
+        transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) !important;
+      }
+    `;
+    pDoc.head.appendChild(stEl);
+  }
+
+  // Replace previous capture listener cleanly across Streamlit reruns
+  if (pWin.__crownStatusClickHandler) {
+    pDoc.removeEventListener('click', pWin.__crownStatusClickHandler, true);
+  }
+
+  pWin.__crownStatusClickHandler = function(e) {
+    const btn = e.target && e.target.closest ? e.target.closest('button') : null;
+    if (!btn) return;
+    const label = (btn.innerText || btn.textContent || '').trim();
+    if (!label.includes('✦ Status')) return;
+
+    if (pWin.__crownStatusBypass) {
+      pWin.__crownStatusBypass = false;
+      return;
+    }
+
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+
+    if (pWin.__crownTransitionRunning) return;
+    pWin.__crownTransitionRunning = true;
+
+    // Step 1: Slide chat frames, welcome logo, suggestion cards & layout bars off-screen
+    pDoc.body.classList.add('crown-entering-holo');
+
+    const chatMsgs = pDoc.querySelectorAll('[data-testid="stChatMessage"]');
+    chatMsgs.forEach(function(el, idx) {
+      const isUser = !!el.querySelector('[data-testid="stChatMessageAvatarUser"]');
+      const dir = isUser ? '115vw' : '-115vw';
+      const delay = Math.min(idx * 38, 180);
+      el.animate(
+        [
+          { transform: 'translate3d(0, 0, 0)', opacity: 1 },
+          { transform: 'translate3d(' + dir + ', 0, 0)', opacity: 0 }
+        ],
+        { duration: 520, delay: delay, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
+      );
+    });
+
+    const welcomeEl = pDoc.querySelector('.crown-welcome');
+    if (welcomeEl) {
+      welcomeEl.animate(
+        [
+          { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 },
+          { transform: 'translate3d(0, -110px, 0) scale(0.88)', opacity: 0 }
+        ],
+        { duration: 480, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
+      );
+    }
+
+    const mainButtons = pDoc.querySelectorAll('.stMainBlockContainer [data-testid="stButton"]');
+    let sugIdx = 0;
+    mainButtons.forEach(function(wrap) {
+      if (wrap.closest('div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor)')) return;
+      if (wrap.closest('div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor)')) return;
+      const dir = (sugIdx % 2 === 0) ? '-110vw' : '110vw';
+      const delay = Math.min(sugIdx * 45, 180);
+      sugIdx++;
+      wrap.animate(
+        [
+          { transform: 'translate3d(0, 0, 0)', opacity: 1 },
+          { transform: 'translate3d(' + dir + ', 0, 0)', opacity: 0 }
+        ],
+        { duration: 500, delay: delay, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
+      );
+    });
+
+    // Step 2: Smoothly darken the entire screen
+    let curtain = pDoc.getElementById('crown-holo-transition-curtain');
+    if (!curtain) {
+      curtain = pDoc.createElement('div');
+      curtain.id = 'crown-holo-transition-curtain';
+      pDoc.body.appendChild(curtain);
+    }
+
+    setTimeout(function() {
+      curtain.classList.add('dark-on');
+    }, 240);
+
+    // Step 3: Trigger Streamlit switch to Hologram behind the dark curtain
+    setTimeout(function() {
+      pWin.__crownStatusBypass = true;
+      btn.click();
+    }, 840);
+
+    // Safety cleanup fallback in case of slow network
+    setTimeout(function() {
+      pWin.__crownTransitionRunning = false;
+      pDoc.body.classList.remove('crown-entering-holo');
+      const c = pDoc.getElementById('crown-holo-transition-curtain');
+      if (c) {
+        c.classList.add('fade-out');
+        setTimeout(function() { if (c.parentNode) c.parentNode.removeChild(c); }, 700);
+      }
+    }, 4500);
+  };
+
+  pDoc.addEventListener('click', pWin.__crownStatusClickHandler, true);
+})();
+</script>
+"""
+
+
+# ==========================================
+# 7. CLOUDFLARE AI ENGINE HELPERS
 # ==========================================
 def _read_config_value(key: str) -> str:
     if os.environ.get(key, "").strip():
@@ -1879,7 +2200,7 @@ def generate_chat_title(token: str, account_id: str, messages: list, ui_lang: st
 
 
 # ==========================================
-# 7. SUBSCRIPTION PANEL HELPER
+# 8. SUBSCRIPTION PANEL HELPER
 # ==========================================
 def render_subscription_panel():
     with st.container():
@@ -1972,7 +2293,7 @@ def render_subscription_panel():
 
 
 # ==========================================
-# 8. READ API CONFIG & ROUTE VIEW
+# 9. READ API CONFIG & ROUTE VIEW
 # ==========================================
 cf_token = _read_config_value("CLOUDFLARE_API_TOKEN")
 cf_account_id = _read_config_value("CLOUDFLARE_ACCOUNT_ID")
@@ -2018,14 +2339,14 @@ if is_hologram_view:
     if st.session_state.show_mode_panel:
         render_subscription_panel()
 
-    # Full-Viewport 3D Atomic Hologram Stage
+    # Centered Full-Viewport 3D Atomic Hologram Stage
     with st.container():
         render_html('<span class="crown-holo-stage-anchor"></span>')
         holo_html = build_hologram_3d_html(view_plan, real_plan, T, bool(cf_token and cf_account_id))
         components.html(holo_html, height=800, scrolling=False)
 else:
     # ==========================================
-    # 9. NORMAL CHAT MODE (SIDEBAR + TOPBAR + CHAT)
+    # 10. NORMAL CHAT MODE (SIDEBAR + TOPBAR + CHAT)
     # ==========================================
     with st.sidebar:
         render_html(f'<div class="sidebar-brand">{crown_img_tag(30)}<span class="sidebar-brand-name">Crown</span></div>')
@@ -2143,8 +2464,11 @@ else:
         typed_prompt = cc.chat_input(T["chat_placeholder"])
         cl.selectbox("Language", options=["Việt", "English"], key="ui_language", label_visibility="collapsed")
 
+    # Mount Status click transition controller in Chat view
+    components.html(STATUS_TRANSITION_SCRIPT, height=0)
+
     # ==========================================
-    # 10. MESSAGE EXECUTION & QUOTA ENFORCEMENT
+    # 11. MESSAGE EXECUTION & QUOTA ENFORCEMENT
     # ==========================================
     prompt = st.session_state.pending_prompt or typed_prompt
     st.session_state.pending_prompt = None
@@ -2227,7 +2551,7 @@ else:
             st.rerun()
 
 # ==========================================
-# 11. SPLASH INTRO CHOREOGRAPHY
+# 12. SPLASH INTRO CHOREOGRAPHY
 # ==========================================
 if just_played_splash and not is_hologram_view:
     splash_script = r"""
