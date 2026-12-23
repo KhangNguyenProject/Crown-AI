@@ -187,7 +187,6 @@ UI_TEXT = {
         "tools_help": "Crown Tools",
         "status_btn": "✦ Status",
         "back_chat_top": "← Chat",
-        "open_upgrade_btn": "Upgrade / Change Crown Plan",
         "secrets_warn": "Missing `CLOUDFLARE_API_TOKEN` or `CLOUDFLARE_ACCOUNT_ID` in Secrets.",
         "secrets_err": "Cannot send request: missing `CLOUDFLARE_API_TOKEN` or `CLOUDFLARE_ACCOUNT_ID` in Secrets.",
         "mode_panel_title": "Select Subscription Plan & Crown Intelligence Tier",
@@ -244,11 +243,15 @@ UI_TEXT = {
             "**Deep Research** is exclusive to **Crown Royal** and **Crown Imperial**. "
             "Toggle off Deep Research or upgrade above."
         ),
-        "holo_tools_btn": "⚙ Tools",
         "holo_preview_note": "Previewing {plan} (Active plan: Crown {real})",
         "holo_engine_ok": "CLOUDFLARE AI · ONLINE",
         "holo_engine_warn": "API SECRETS MISSING",
         "holo_hint": "Drag to orbit 360° • Scroll to zoom • Click any orbiting node to inspect",
+        "holo_hint_features": "Features Mode • Click any orbiting node to toggle or launch it directly",
+        "holo_features_btn": "⚡ Features",
+        "holo_status_btn": "✦ Status",
+        "holo_mode_status": "ORBIT · STATUS",
+        "holo_mode_features": "ORBIT · FEATURES",
         "holo_pause": "Pause",
         "holo_resume": "Resume",
         "holo_reset": "Reset",
@@ -256,10 +259,12 @@ UI_TEXT = {
         "holo_exit_full": "⤫ Exit Full",
         "holo_unlimited": "Unlimited",
         "holo_ctx_unit": "turns",
-        "holo_controls_title": "Quick AI Module Controls",
         "st_on": "ACTIVE",
+        "st_off": "OFF",
         "st_ready": "READY",
         "st_locked": "ROYAL+",
+        "st_open": "OPEN",
+        "st_action": "LAUNCH",
         "holo_nodes": {
             "msg": ("Messages", "Conversation message quota for the selected tier"),
             "img": ("AI Images", "High-speed image synthesis via Flux / SDXL"),
@@ -270,6 +275,17 @@ UI_TEXT = {
             "vision": ("Vision & Files", "Reads images (Llama 3.2 Vision), code & text files"),
             "title": ("Auto Topic", "Llama 3.1 8B automatic conversation title generator"),
         },
+        "holo_feature_nodes": {
+            "feat_img": ("Create Image", "Toggle AI image generation (Flux / SDXL). Click to switch ON/OFF."),
+            "feat_research": ("Deep Research", "Multi-layered research mode (Royal+). Click to toggle or upgrade."),
+            "feat_search": ("Google Search", "Structured factual synthesis mode. Click to switch ON/OFF."),
+            "feat_upgrade": ("Upgrade Plan", "Open Crown Royal & Imperial subscription plans and checkout."),
+            "feat_lang": ("Language", "Switch interface & default AI language between English and Vietnamese."),
+            "feat_newchat": ("New Chat", "Create a fresh conversation and transition smoothly back to Chat."),
+        },
+        "feat_lang_switch": "English ⇄ Việt",
+        "feat_upgrade_val": "Crown {plan}",
+        "feat_newchat_val": "Start Fresh",
         "suggestions": [
             ("Key AI Trends Summary", "Summarize the most impactful practical AI trends right now."),
             ("Project Roadmap Analysis", "Analyze pros, cons, and a launch roadmap for an AI web assistant."),
@@ -286,7 +302,6 @@ UI_TEXT = {
         "tools_help": "Công cụ Crown",
         "status_btn": "✦ Status",
         "back_chat_top": "← Chat",
-        "open_upgrade_btn": "Nâng cấp / Đổi gói Crown",
         "secrets_warn": "Chưa phát hiện đủ `CLOUDFLARE_API_TOKEN` và `CLOUDFLARE_ACCOUNT_ID` trong Secrets.",
         "secrets_err": "Thiếu `CLOUDFLARE_API_TOKEN` hoặc `CLOUDFLARE_ACCOUNT_ID` trong Secrets.",
         "mode_panel_title": "Chọn gói Subscription & Cấp độ trí tuệ Crown",
@@ -343,11 +358,15 @@ UI_TEXT = {
             "Tính năng **Deep Research** dành riêng cho gói **Crown Royal** và **Crown Imperial**. "
             "Hãy tắt Deep Research hoặc nâng cấp gói ở thanh phía trên."
         ),
-        "holo_tools_btn": "⚙ Công cụ",
         "holo_preview_note": "Xem trước gói {plan} (Gói đang dùng: Crown {real})",
         "holo_engine_ok": "CLOUDFLARE AI · ONLINE",
         "holo_engine_warn": "CHƯA CÓ API SECRETS",
         "holo_hint": "Kéo chuột xoay 360° • Cuộn thu phóng • Bấm nút quỹ đạo để xem chi tiết",
+        "holo_hint_features": "Chế độ Tính năng • Bấm trực tiếp vào nút quỹ đạo để bật/tắt hoặc mở",
+        "holo_features_btn": "⚡ Tính năng",
+        "holo_status_btn": "✦ Status",
+        "holo_mode_status": "QUỸ ĐẠO · STATUS",
+        "holo_mode_features": "QUỸ ĐẠO · TÍNH NĂNG",
         "holo_pause": "Tạm dừng",
         "holo_resume": "Tiếp tục",
         "holo_reset": "Đặt lại góc",
@@ -355,10 +374,12 @@ UI_TEXT = {
         "holo_exit_full": "⤫ Thu nhỏ",
         "holo_unlimited": "Không giới hạn",
         "holo_ctx_unit": "lượt",
-        "holo_controls_title": "Bật / tắt nhanh mô-đun AI",
         "st_on": "ĐANG BẬT",
+        "st_off": "ĐANG TẮT",
         "st_ready": "SẴN SÀNG",
         "st_locked": "ROYAL+",
+        "st_open": "MỞ BẢNG",
+        "st_action": "THỰC THI",
         "holo_nodes": {
             "msg": ("Tin nhắn", "Hạn mức hội thoại theo gói đang chọn"),
             "img": ("Ảnh AI", "Tạo ảnh độ phân giải cao bằng Flux / SDXL"),
@@ -369,6 +390,17 @@ UI_TEXT = {
             "vision": ("Vision & Files", "Đọc ảnh (Llama 3.2 Vision), code & tệp dữ liệu"),
             "title": ("Auto Topic", "Llama 3.1 8B tự động đặt tên cuộc trò chuyện"),
         },
+        "holo_feature_nodes": {
+            "feat_img": ("Tạo ảnh AI", "Bật/tắt chế độ tạo ảnh AI (Flux / SDXL). Bấm trực tiếp để chuyển đổi."),
+            "feat_research": ("Deep Research", "Nghiên cứu chuyên sâu đa tầng (Royal+). Bấm để bật/tắt hoặc nâng cấp."),
+            "feat_search": ("Google Search", "Tổng hợp thông tin cập nhật & có cấu trúc. Bấm trực tiếp để bật/tắt."),
+            "feat_upgrade": ("Nâng cấp gói", "Mở bảng chọn gói Crown Royal / Imperial & thanh toán."),
+            "feat_lang": ("Ngôn ngữ", "Chuyển ngôn ngữ giao diện & AI giữa English và Tiếng Việt."),
+            "feat_newchat": ("Đoạn chat mới", "Tạo cuộc trò chuyện mới và chuyển mượt về giao diện Chat."),
+        },
+        "feat_lang_switch": "Việt ⇄ English",
+        "feat_upgrade_val": "Crown {plan}",
+        "feat_newchat_val": "Tạo mới",
         "suggestions": [
             ("Tóm tắt kiến thức trọng tâm", "Tóm tắt ngắn gọn các xu hướng ứng dụng AI nổi bật hiện nay."),
             ("Phân tích ý tưởng dự án", "Phân tích ưu nhược điểm và lộ trình triển khai một ứng dụng web trợ lý AI."),
@@ -441,8 +473,6 @@ is_hologram_view = st.session_state.active_view == "hologram"
 # ==========================================
 # 4. CORE & CENTERED FULLSCREEN HOLOGRAM CSS
 # ==========================================
-# NOTE: Every anchored stVerticalBlock uses :not(:has(div[data-testid="stVerticalBlock"] span.<anchor>))
-# so styles apply ONLY to the innermost container and NEVER leak onto the page's root stVerticalBlock.
 CUSTOM_CSS = r"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&subset=vietnamese&display=swap');
@@ -608,15 +638,11 @@ div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor):not(:has(div[da
 }
 div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-bottom-anchor)) div[data-testid="stSelectbox"] span,
 div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-bottom-anchor)) div[data-testid="stSelectbox"] svg { color:#111111 !important; fill:#111111 !important; }
-[data-testid="stPopoverBody"], div[data-baseweb="popover"] {
-  z-index:99999 !important;
-}
+[data-testid="stPopoverBody"], div[data-baseweb="popover"] { z-index:99999 !important; }
 [data-testid="stPopoverBody"] {
   background-color:#FFFFFF !important; border:1px solid #D4A72C !important; border-radius:14px !important; color:#111111 !important;
 }
-[data-testid="stPopoverBody"] p, [data-testid="stPopoverBody"] span, [data-testid="stPopoverBody"] label {
-  color:#111111 !important;
-}
+[data-testid="stPopoverBody"] p, [data-testid="stPopoverBody"] span, [data-testid="stPopoverBody"] label { color:#111111 !important; }
 [data-testid="stChatInput"] { background-color:#FFFFFF !important; border:1.5px solid #D4A72C !important; border-radius:14px !important; }
 [data-testid="stChatInput"] textarea { color:#111111 !important; background-color:#FFFFFF !important; }
 [data-testid="stChatInputSubmitButton"] { background:linear-gradient(135deg, #EDD074 0%, #D4A72C 60%, #BE8F17 100%) !important; border:1px solid #A87D12 !important; border-radius:10px !important; }
@@ -710,7 +736,7 @@ if is_hologram_view:
       contain:none !important;
     }
 
-    /* Dead-Center Full-Viewport Hologram Iframe (0,0 -> 100vw x 100vh) */
+    /* Dead-Center Full-Viewport Hologram Iframe */
     div[data-testid="stVerticalBlock"]:has(span.crown-holo-stage-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-holo-stage-anchor)) iframe,
     iframe[height="800"] {
       position:fixed !important;
@@ -733,7 +759,19 @@ if is_hologram_view:
       display:block !important;
     }
 
-    /* Floating Glass Top Bar Centered Over Hologram (INNERMOST CONTAINER ONLY!) */
+    /* Offscreen Hidden Action Bridge for Interactive Hologram Feature Nodes */
+    div[data-testid="stVerticalBlock"]:has(span.crown-holo-actions-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-holo-actions-anchor)) {
+      position:fixed !important;
+      left:-9999px !important;
+      top:-9999px !important;
+      width:1px !important;
+      height:1px !important;
+      overflow:hidden !important;
+      opacity:0 !important;
+      pointer-events:none !important;
+    }
+
+    /* Floating Glass Top Bar Centered Over Hologram (INNERMOST CONTAINER ONLY) */
     @keyframes holoHudDropIn {
       from { opacity:0; transform:translate3d(-50%, -26px, 0); }
       to { opacity:1; transform:translate3d(-50%, 0, 0); }
@@ -746,7 +784,7 @@ if is_hologram_view:
       transform:translate3d(-50%, 0, 0) !important;
       margin:0 !important;
       z-index:500 !important;
-      width:min(94vw, 760px) !important;
+      width:min(92vw, 620px) !important;
       background:rgba(8, 14, 28, 0.76) !important;
       backdrop-filter:blur(14px) !important;
       -webkit-backdrop-filter:blur(14px) !important;
@@ -754,7 +792,7 @@ if is_hologram_view:
       border-radius:999px !important;
       padding:6px 12px !important;
       box-shadow:0 8px 30px rgba(0, 0, 0, 0.45), 0 0 18px rgba(116, 224, 255, 0.16) !important;
-      animation:holoHudDropIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both !important;
+      animation:holoHudDropIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both !important;
     }
     div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar):not(:has(div[data-testid="stVerticalBlock"] span.crown-holo-hud-bar)) div.stButton > button {
       border-radius:999px !important;
@@ -774,16 +812,8 @@ if is_hologram_view:
       border-color:#FFE082 !important;
       color:#FFFFFF !important;
     }
-    div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar):not(:has(div[data-testid="stVerticalBlock"] span.crown-holo-hud-bar)) div[data-testid="stPopover"] > button {
-      width:100% !important;
-      height:36px !important;
-      min-height:36px !important;
-      border-radius:999px !important;
-      font-size:0.82rem !important;
-      padding:0 0.75rem !important;
-    }
 
-    /* Floating Upgrade Modal Over Fullscreen Hologram (INNERMOST CONTAINER ONLY!) */
+    /* Floating Upgrade Modal Over Fullscreen Hologram (INNERMOST CONTAINER ONLY) */
     div[data-testid="stVerticalBlock"]:has(span.crown-mode-dropdown-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-mode-dropdown-anchor)) {
       position:fixed !important;
       top:76px !important;
@@ -826,11 +856,21 @@ HOLOGRAM_3D_TEMPLATE = r"""
     touch-action: none;
     opacity: 0;
     transform: scale(0.94);
-    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), filter 0.55s ease;
+  }
+  #holo-root.holo-instant {
+    transition: none !important;
   }
   #holo-root.holo-ready {
     opacity: 1;
     transform: scale(1);
+    filter: blur(0px);
+  }
+  #holo-root.holo-exiting {
+    opacity: 0 !important;
+    transform: scale(0.84) !important;
+    filter: blur(5px) !important;
+    transition: opacity 0.52s cubic-bezier(0.4, 0, 0.2, 1), transform 0.56s cubic-bezier(0.4, 0, 0.2, 1), filter 0.5s ease !important;
   }
   #holo-root:active { cursor: grabbing; }
 
@@ -886,33 +926,41 @@ HOLOGRAM_3D_TEMPLATE = r"""
     gap: 8px;
     padding: 7px 13px 7px 10px;
     border-radius: 999px;
-    background: rgba(10, 18, 34, 0.72);
+    background: rgba(10, 18, 34, 0.74);
     border: 1.2px solid rgba(128, 232, 255, 0.58);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     color: #F6FAFF;
     white-space: nowrap;
     box-shadow: 0 0 18px rgba(96, 220, 255, 0.25), inset 0 0 12px rgba(255, 255, 255, 0.06);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     will-change: transform, opacity;
+  }
+  .holo-node.feature-node {
+    background: rgba(16, 22, 42, 0.82);
+    border-width: 1.4px;
+    padding: 8px 15px 8px 11px;
   }
   .holo-node:hover, .holo-node.selected {
     border-color: #FFE082;
     box-shadow: 0 0 26px rgba(255, 218, 102, 0.65), inset 0 0 14px rgba(255, 224, 130, 0.22);
   }
-  .holo-node.state-on { border-color: rgba(246, 212, 104, 0.85); }
-  .holo-node.state-ready { border-color: rgba(114, 230, 255, 0.75); }
-  .holo-node.state-locked { border-color: rgba(175, 184, 200, 0.45); background: rgba(16, 18, 26, 0.68); }
+  .holo-node.state-on { border-color: rgba(246, 212, 104, 0.88); }
+  .holo-node.state-ready { border-color: rgba(114, 230, 255, 0.78); }
+  .holo-node.state-off { border-color: rgba(148, 163, 184, 0.55); background: rgba(14, 18, 30, 0.7); }
+  .holo-node.state-locked { border-color: rgba(175, 184, 200, 0.48); background: rgba(16, 18, 26, 0.68); }
 
   .node-orb { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
   .state-on .node-orb { background: #FFD86B; box-shadow: 0 0 10px #FFD86B, 0 0 16px #FFAE00; }
   .state-ready .node-orb { background: #6EEBFF; box-shadow: 0 0 10px #6EEBFF; }
+  .state-off .node-orb { background: #64748B; box-shadow: 0 0 6px rgba(148,163,184,0.5); }
   .state-locked .node-orb { background: #94A3B8; box-shadow: 0 0 6px #94A3B8; }
 
   .node-text { display: flex; flex-direction: column; line-height: 1.15; }
   .node-title { font-size: 12px; font-weight: 700; letter-spacing: 0.2px; color: #FFFFFF; }
   .node-val { font-size: 11px; font-weight: 600; color: #9DEFFF; margin-top: 1px; }
   .state-on .node-val { color: #FFE184; }
+  .state-off .node-val { color: #94A3B8; }
   .state-locked .node-val { color: #CBD5E1; }
 
   .hud-preview-banner {
@@ -938,6 +986,11 @@ HOLOGRAM_3D_TEMPLATE = r"""
     backdrop-filter: blur(8px);
     display: inline-flex; align-items: center; gap: 6px;
   }
+  .hud-pill.mode-features {
+    border-color: rgba(114, 234, 255, 0.85);
+    color: #C7F8FF;
+    box-shadow: 0 0 14px rgba(114, 234, 255, 0.28);
+  }
   .live-dot {
     width: 7px; height: 7px; border-radius: 50%; background: #42F5A4;
     box-shadow: 0 0 10px #42F5A4;
@@ -951,25 +1004,31 @@ HOLOGRAM_3D_TEMPLATE = r"""
   .hud-btn {
     cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 700;
     padding: 6px 12px; border-radius: 999px;
-    color: #FFF8E1; background: rgba(12, 18, 32, 0.72);
+    color: #FFF8E1; background: rgba(12, 18, 32, 0.74);
     border: 1px solid rgba(132, 232, 255, 0.52);
     backdrop-filter: blur(8px);
     transition: all 0.2s ease;
   }
   .hud-btn:hover { border-color: #FFE082; background: rgba(212, 167, 44, 0.28); }
+  .hud-btn.btn-features-active {
+    background: linear-gradient(125deg, rgba(246, 212, 104, 0.92) 0%, rgba(122, 234, 255, 0.88) 100%);
+    border-color: #FFF3B0;
+    color: #0B1120;
+    box-shadow: 0 0 18px rgba(122, 234, 255, 0.52), 0 0 12px rgba(246, 212, 104, 0.45);
+  }
 
   .hud-bottom-left {
     position: absolute; bottom: 18px; left: 20px; z-index: 30; pointer-events: none;
-    font-size: 11.5px; color: rgba(226, 242, 255, 0.78);
-    background: rgba(8, 12, 22, 0.56);
-    border: 1px solid rgba(130, 225, 255, 0.3);
+    font-size: 11.5px; color: rgba(226, 242, 255, 0.82);
+    background: rgba(8, 12, 22, 0.6);
+    border: 1px solid rgba(130, 225, 255, 0.32);
     padding: 6px 14px; border-radius: 999px; backdrop-filter: blur(6px);
   }
 
   .hud-inspector {
     position: absolute; bottom: 18px; right: 20px; z-index: 32;
-    max-width: 310px; padding: 12px 15px; border-radius: 15px;
-    background: rgba(8, 13, 25, 0.86);
+    max-width: 320px; padding: 12px 15px; border-radius: 15px;
+    background: rgba(8, 13, 25, 0.88);
     border: 1.3px solid rgba(244, 212, 110, 0.78);
     backdrop-filter: blur(12px);
     color: #FFFFFF;
@@ -1002,8 +1061,10 @@ HOLOGRAM_3D_TEMPLATE = r"""
   <div class="hud-top-left">
     <div class="hud-pill"><span id="hud-dot" class="live-dot"></span><span id="hud-engine"></span></div>
     <div class="hud-pill" id="hud-tier"></div>
+    <div class="hud-pill" id="hud-orbit-mode"></div>
   </div>
   <div class="hud-top-right">
+    <button type="button" class="hud-btn" id="btn-features"></button>
     <button type="button" class="hud-btn" id="btn-pause"></button>
     <button type="button" class="hud-btn" id="btn-reset"></button>
     <button type="button" class="hud-btn" id="btn-full"></button>
@@ -1027,13 +1088,54 @@ HOLOGRAM_3D_TEMPLATE = r"""
   if (!root) return;
   root.classList.add('tier-' + String(DATA.tier || 'standard').toLowerCase());
 
-  // Pin iframe strictly to (0, 0, parentViewportWidth, parentViewportHeight) with zero offset
+  let pWin = null;
+  let pDoc = null;
+  try {
+    pWin = window.parent;
+    pDoc = pWin && pWin.document ? pWin.document : null;
+  } catch (e) {}
+
+  // Restore persisted hologram state across Streamlit reruns (keeps Features mode & camera angle)
+  let persisted = null;
+  try {
+    if (pWin && pWin.__crownHoloState && pWin.__crownHoloState.initialized) {
+      persisted = pWin.__crownHoloState;
+    }
+  } catch (e) {}
+
+  let orbitMode = (persisted && persisted.orbitMode === 'features') ? 'features' : 'status';
+  let camYaw = persisted ? persisted.camYaw : -0.35;
+  let camPitch = persisted ? persisted.camPitch : -0.22;
+  let velYaw = persisted ? 0 : 0.022;
+  let velPitch = 0;
+  let camDist = persisted ? persisted.targetDist : 800;
+  let targetDist = persisted ? persisted.targetDist : 560;
+  let paused = persisted ? !!persisted.paused : false;
+  let selectedId = persisted ? persisted.selectedId : null;
+  let introReveal = persisted ? 1 : 0;
+  let exitingAnim = false;
+  let exitScale = 1;
+
+  function saveState() {
+    try {
+      if (!pWin || exitingAnim) return;
+      pWin.__crownHoloState = {
+        initialized: true,
+        orbitMode: orbitMode,
+        camYaw: camYaw,
+        camPitch: camPitch,
+        targetDist: targetDist,
+        paused: paused,
+        selectedId: selectedId
+      };
+    } catch (e) {}
+  }
+  saveState();
+
   function pinIframeToViewport() {
     try {
       const fe = window.frameElement;
-      if (!fe) return;
-      const pWin = window.parent || window;
-      const pDoc = fe.ownerDocument;
+      if (!fe || !pWin || !pDoc) return;
       const vw = Math.max(320, Math.round(pWin.innerWidth || pDoc.documentElement.clientWidth || 1200));
       const vh = Math.max(320, Math.round(pWin.innerHeight || pDoc.documentElement.clientHeight || 800));
 
@@ -1064,7 +1166,6 @@ HOLOGRAM_3D_TEMPLATE = r"""
       fe.style.setProperty('transform', 'none', 'important');
       fe.style.setProperty('z-index', '10', 'important');
 
-      // Defensive auto-correction if any browser container still shifts the iframe horizontally/vertically
       const rect = fe.getBoundingClientRect();
       if (Math.abs(rect.left) > 1) {
         fe.style.setProperty('left', (-rect.left) + 'px', 'important');
@@ -1075,14 +1176,14 @@ HOLOGRAM_3D_TEMPLATE = r"""
     } catch (e) {}
   }
 
-  // Reveal hologram smoothly & fade out dark curtain from Chat -> Status transition
-  function completeStatusTransition() {
+  function completeEnterTransition() {
     try {
-      const pWin = window.parent;
-      const pDoc = pWin && pWin.document;
       if (pWin) {
         pWin.__crownTransitionRunning = false;
         pWin.__crownStatusBypass = false;
+        if (pWin.__crownStatusClickHandler && pDoc) {
+          pDoc.removeEventListener('click', pWin.__crownStatusClickHandler, true);
+        }
       }
       if (pDoc && pDoc.body) {
         pDoc.body.classList.remove('crown-entering-holo');
@@ -1095,16 +1196,169 @@ HOLOGRAM_3D_TEMPLATE = r"""
         }
       }
     } catch (e) {}
-    root.classList.add('holo-ready');
+    if (persisted) {
+      root.classList.add('holo-instant');
+      root.classList.add('holo-ready');
+      requestAnimationFrame(function() {
+        requestAnimationFrame(function() { root.classList.remove('holo-instant'); });
+      });
+    } else {
+      root.classList.add('holo-ready');
+    }
   }
+
+  // Smooth Exit Hologram -> Chat Transition Controller
+  function findParentButtonByText(marker) {
+    if (!pDoc) return null;
+    const allBtns = pDoc.querySelectorAll('button');
+    for (let i = 0; i < allBtns.length; i++) {
+      const txt = (allBtns[i].innerText || allBtns[i].textContent || '').trim();
+      if (txt.includes(marker)) return allBtns[i];
+    }
+    return null;
+  }
+
+  function runExitTransition(triggerBtnOrMarker) {
+    if (!pWin || !pDoc || pWin.__crownExitRunning) return;
+    pWin.__crownExitRunning = true;
+    exitingAnim = true;
+
+    try {
+      pWin.__crownHoloState = null;
+      pWin.__crownJustExitedHolo = true;
+      if (pDoc.fullscreenElement && pDoc.exitFullscreen) {
+        pDoc.exitFullscreen().catch(function() {});
+      }
+    } catch (e) {}
+
+    // Inject exit curtain CSS into parent document
+    let exitStyle = pDoc.getElementById('crown-exit-transition-css');
+    if (!exitStyle) {
+      exitStyle = pDoc.createElement('style');
+      exitStyle.id = 'crown-exit-transition-css';
+      pDoc.head.appendChild(exitStyle);
+    }
+    exitStyle.textContent = `
+      #crown-holo-exit-curtain {
+        position: fixed !important;
+        inset: 0 !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        z-index: 9999992 !important;
+        pointer-events: all !important;
+        background: radial-gradient(circle at 50% 48%, #FFFDF6 0%, #FFFFFF 65%, #FAF5E4 100%) !important;
+        opacity: 0;
+        transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1) !important;
+      }
+      #crown-holo-exit-curtain.light-on {
+        opacity: 1 !important;
+      }
+      #crown-holo-exit-curtain.fade-out {
+        opacity: 0 !important;
+        pointer-events: none !important;
+        transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1) !important;
+      }
+    `;
+
+    // Step 1: Collapse Hologram + slide floating glass HUD bar upward
+    root.classList.add('holo-exiting');
+    try {
+      const hudAnchor = pDoc.querySelector('span.crown-holo-hud-bar');
+      const hudBar = hudAnchor ? hudAnchor.closest('div[data-testid="stVerticalBlock"]') : null;
+      if (hudBar && typeof hudBar.animate === 'function') {
+        hudBar.animate(
+          [
+            { transform: 'translate3d(-50%, 0, 0)', opacity: 1 },
+            { transform: 'translate3d(-50%, -86px, 0)', opacity: 0 }
+          ],
+          { duration: 420, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
+        );
+      }
+      const modalAnchor = pDoc.querySelector('span.crown-mode-dropdown-anchor');
+      const modalBox = modalAnchor ? modalAnchor.closest('div[data-testid="stVerticalBlock"]') : null;
+      if (modalBox && typeof modalBox.animate === 'function') {
+        modalBox.animate(
+          [
+            { transform: 'translate3d(-50%, 0, 0)', opacity: 1 },
+            { transform: 'translate3d(-50%, -40px, 0)', opacity: 0 }
+          ],
+          { duration: 360, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
+        );
+      }
+    } catch (e) {}
+
+    // Step 2: Luminous white-gold veil rises smoothly
+    let curtain = pDoc.getElementById('crown-holo-exit-curtain');
+    if (!curtain) {
+      curtain = pDoc.createElement('div');
+      curtain.id = 'crown-holo-exit-curtain';
+      pDoc.body.appendChild(curtain);
+    }
+    setTimeout(function() {
+      curtain.classList.add('light-on');
+    }, 150);
+
+    // Step 3: Trigger Streamlit exit button behind the veil
+    setTimeout(function() {
+      pWin.__crownExitBypass = true;
+      let btn = null;
+      if (typeof triggerBtnOrMarker === 'string') {
+        btn = findParentButtonByText(triggerBtnOrMarker);
+      } else if (triggerBtnOrMarker && triggerBtnOrMarker.isConnected) {
+        btn = triggerBtnOrMarker;
+      } else {
+        btn = findParentButtonByText('← Chat');
+      }
+      if (btn) btn.click();
+    }, 600);
+
+    // Safety cleanup if rerun stalls
+    setTimeout(function() {
+      if (pWin) pWin.__crownExitRunning = false;
+      const c = pDoc ? pDoc.getElementById('crown-holo-exit-curtain') : null;
+      if (c) {
+        c.classList.add('fade-out');
+        setTimeout(function() { if (c.parentNode) c.parentNode.removeChild(c); }, 620);
+      }
+    }, 4500);
+  }
+
+  // Register parent capture listener for "← Chat" exit button
+  try {
+    if (pWin && pDoc) {
+      if (pWin.__crownExitClickHandler) {
+        pDoc.removeEventListener('click', pWin.__crownExitClickHandler, true);
+      }
+      pWin.__crownExitClickHandler = function(e) {
+        const btn = e.target && e.target.closest ? e.target.closest('button') : null;
+        if (!btn) return;
+        const label = (btn.innerText || btn.textContent || '').trim();
+        if (!label.includes('← Chat')) return;
+
+        if (pWin.__crownExitBypass) {
+          pWin.__crownExitBypass = false;
+          return;
+        }
+        e.preventDefault();
+        e.stopPropagation();
+        if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+        runExitTransition(btn);
+      };
+      pDoc.addEventListener('click', pWin.__crownExitClickHandler, true);
+    }
+  } catch (e) {}
 
   pinIframeToViewport();
 
   const hudEngine = document.getElementById('hud-engine');
   const hudDot = document.getElementById('hud-dot');
   const hudTier = document.getElementById('hud-tier');
+  const hudOrbitMode = document.getElementById('hud-orbit-mode');
   const hudHint = document.getElementById('hud-hint');
   const hudPreview = document.getElementById('hud-preview');
+  const btnFeatures = document.getElementById('btn-features');
   const btnPause = document.getElementById('btn-pause');
   const btnReset = document.getElementById('btn-reset');
   const btnFull = document.getElementById('btn-full');
@@ -1112,8 +1366,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
   hudEngine.textContent = DATA.engineLabel;
   if (!DATA.engineOk) hudDot.classList.add('warn');
   hudTier.textContent = 'TIER · ' + String(DATA.tier || 'STANDARD').toUpperCase();
-  hudHint.textContent = DATA.hint;
-  btnPause.textContent = DATA.pauseLabel;
+  btnPause.textContent = paused ? DATA.resumeLabel : DATA.pauseLabel;
   btnReset.textContent = DATA.resetLabel;
   btnFull.textContent = DATA.fullLabel;
 
@@ -1129,7 +1382,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
   const ctxCrown = cvCrown.getContext('2d');
   const ctxFront = cvFront.getContext('2d');
   if (!ctxBack || !ctxCrown || !ctxFront) {
-    completeStatusTransition();
+    completeEnterTransition();
     return;
   }
 
@@ -1209,23 +1462,12 @@ HOLOGRAM_3D_TEMPLATE = r"""
     new ResizeObserver(resize).observe(root);
   }
 
-  // Smooth zoom-in intro when Hologram materializes
-  let camYaw = -0.35;
-  let camPitch = -0.22;
-  let velYaw = 0.022;
-  let velPitch = 0;
-  let camDist = 800;
-  let targetDist = 560;
   let isDragging = false;
   let lastX = 0;
   let lastY = 0;
-  let paused = false;
-  let selectedId = null;
-  let introReveal = 0;
-  const nodeEls = [];
 
   root.addEventListener('pointerdown', function(e) {
-    if (e.target.closest('.hud-btn') || e.target.closest('.hud-inspector')) return;
+    if (e.target.closest('.hud-btn') || e.target.closest('.hud-inspector') || e.target.closest('.holo-node')) return;
     isDragging = true;
     lastX = e.clientX;
     lastY = e.clientY;
@@ -1242,8 +1484,12 @@ HOLOGRAM_3D_TEMPLATE = r"""
     velPitch = dy * 0.008;
     camYaw += velYaw;
     camPitch = Math.max(-1.42, Math.min(1.42, camPitch + velPitch));
+    saveState();
   });
-  function stopDrag() { isDragging = false; }
+  function stopDrag() {
+    if (isDragging) saveState();
+    isDragging = false;
+  }
   window.addEventListener('pointerup', stopDrag);
   window.addEventListener('pointercancel', stopDrag);
   window.addEventListener('blur', stopDrag);
@@ -1251,12 +1497,14 @@ HOLOGRAM_3D_TEMPLATE = r"""
   root.addEventListener('wheel', function(e) {
     e.preventDefault();
     targetDist = Math.max(340, Math.min(860, targetDist + e.deltaY * 0.35));
+    saveState();
   }, { passive: false });
 
   btnPause.addEventListener('click', function(e) {
     e.stopPropagation();
     paused = !paused;
     btnPause.textContent = paused ? DATA.resumeLabel : DATA.pauseLabel;
+    saveState();
   });
 
   btnReset.addEventListener('click', function(e) {
@@ -1269,12 +1517,13 @@ HOLOGRAM_3D_TEMPLATE = r"""
     selectedId = null;
     inspector.classList.remove('show');
     nodeEls.forEach(function(el) { el.classList.remove('selected'); });
+    saveState();
   });
 
   function syncFullscreenButton() {
     try {
-      const pDoc = window.parent && window.parent.document ? window.parent.document : document;
-      const isFull = !!(pDoc.fullscreenElement || document.fullscreenElement);
+      const targetDoc = pDoc || document;
+      const isFull = !!(targetDoc.fullscreenElement || document.fullscreenElement);
       btnFull.textContent = isFull ? DATA.exitFullLabel : DATA.fullLabel;
     } catch (e) {
       btnFull.textContent = document.fullscreenElement ? DATA.exitFullLabel : DATA.fullLabel;
@@ -1282,12 +1531,12 @@ HOLOGRAM_3D_TEMPLATE = r"""
     setTimeout(resize, 80);
   }
   document.addEventListener('fullscreenchange', syncFullscreenButton);
-  try { window.parent.document.addEventListener('fullscreenchange', syncFullscreenButton); } catch (e) {}
+  try { if (pDoc) pDoc.addEventListener('fullscreenchange', syncFullscreenButton); } catch (e) {}
 
   btnFull.addEventListener('click', function(e) {
     e.stopPropagation();
     try {
-      const targetDoc = window.parent && window.parent.document ? window.parent.document : document;
+      const targetDoc = pDoc || document;
       const targetEl = targetDoc.documentElement || document.documentElement;
       if (!targetDoc.fullscreenElement) {
         if (targetEl.requestFullscreen) {
@@ -1409,7 +1658,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
     });
   });
 
-  // Multi-Directional Atomic Orbits & Interconnected Status Nodes
+  // Multi-Directional Atomic Orbits & Dynamic Status <-> Features Node Switcher
   const ORBITS = [
     { rx: 228, ry: 212, tiltX: 0.42, tiltY: 0.22, tiltZ: 0.18, speed: 0.0052 },
     { rx: 242, ry: 218, tiltX: -0.58, tiltY: 0.88, tiltZ: -0.35, speed: -0.0046 },
@@ -1417,52 +1666,135 @@ HOLOGRAM_3D_TEMPLATE = r"""
     { rx: 250, ry: 202, tiltX: -0.92, tiltY: -0.78, tiltZ: 0.28, speed: -0.0042 }
   ];
 
-  const nodeStates = (DATA.nodes || []).map(function(n, idx) {
-    const orbitIdx = idx % ORBITS.length;
-    const pairSlot = Math.floor(idx / ORBITS.length);
-    const phase = pairSlot * Math.PI + (orbitIdx * 0.85);
+  let nodeEls = [];
+  let nodeStates = [];
+  let morphScale = 1;
+  let morphPhase = 'idle'; // 'idle' | 'shrinking' | 'expanding'
+  let pendingOrbitMode = null;
 
-    const el = document.createElement('div');
-    el.className = 'holo-node state-' + n.state;
+  function showInspector(n) {
+    inspTitle.textContent = n.title;
+    inspBadge.textContent = n.badge;
+    inspVal.textContent = n.value;
+    inspDesc.textContent = n.desc;
+    inspector.classList.add('show');
+  }
 
-    const orb = document.createElement('span');
-    orb.className = 'node-orb';
+  function updateModeHud() {
+    const isFeat = (orbitMode === 'features');
+    btnFeatures.textContent = isFeat ? DATA.statusToggleLabel : DATA.featuresToggleLabel;
+    btnFeatures.classList.toggle('btn-features-active', isFeat);
+    hudOrbitMode.textContent = isFeat ? DATA.modeFeaturesLabel : DATA.modeStatusLabel;
+    hudOrbitMode.classList.toggle('mode-features', isFeat);
+    hudHint.textContent = isFeat ? DATA.hintFeatures : DATA.hint;
+  }
 
-    const txt = document.createElement('div');
-    txt.className = 'node-text';
+  function mountOrbitNodes(mode) {
+    nodesLayer.innerHTML = '';
+    nodeEls = [];
+    nodeStates = [];
 
-    const titleEl = document.createElement('span');
-    titleEl.className = 'node-title';
-    titleEl.textContent = n.title;
+    const list = (mode === 'features') ? (DATA.featureNodes || []) : (DATA.nodes || []);
+    const orbitCounts = new Array(ORBITS.length).fill(0);
+    const orbitSeen = new Array(ORBITS.length).fill(0);
+    list.forEach(function(_, idx) { orbitCounts[idx % ORBITS.length]++; });
 
-    const valEl = document.createElement('span');
-    valEl.className = 'node-val';
-    valEl.textContent = n.value;
+    let foundSelected = null;
 
-    txt.appendChild(titleEl);
-    txt.appendChild(valEl);
-    el.appendChild(orb);
-    el.appendChild(txt);
+    list.forEach(function(n, idx) {
+      const orbitIdx = idx % ORBITS.length;
+      const slot = orbitSeen[orbitIdx]++;
+      const countOnOrbit = Math.max(1, orbitCounts[orbitIdx]);
+      const phase = (slot / countOnOrbit) * Math.PI * 2 + (orbitIdx * 0.78);
 
-    el.addEventListener('click', function(e) {
-      e.stopPropagation();
-      selectedId = (selectedId === n.id) ? null : n.id;
-      nodeEls.forEach(function(item) { item.classList.remove('selected'); });
-      if (selectedId) {
+      const el = document.createElement('div');
+      el.className = 'holo-node state-' + n.state + (mode === 'features' ? ' feature-node' : '');
+      if (selectedId && selectedId === n.id) {
         el.classList.add('selected');
-        inspTitle.textContent = n.title;
-        inspBadge.textContent = n.badge;
-        inspVal.textContent = n.value;
-        inspDesc.textContent = n.desc;
-        inspector.classList.add('show');
-      } else {
-        inspector.classList.remove('show');
+        foundSelected = n;
       }
+
+      const orb = document.createElement('span');
+      orb.className = 'node-orb';
+
+      const txt = document.createElement('div');
+      txt.className = 'node-text';
+
+      const titleEl = document.createElement('span');
+      titleEl.className = 'node-title';
+      titleEl.textContent = n.title;
+
+      const valEl = document.createElement('span');
+      valEl.className = 'node-val';
+      valEl.textContent = n.value;
+
+      txt.appendChild(titleEl);
+      txt.appendChild(valEl);
+      el.appendChild(orb);
+      el.appendChild(txt);
+
+      el.addEventListener('click', function(e) {
+        e.stopPropagation();
+
+        if (mode === 'features' && n.actionMarker) {
+          selectedId = n.id;
+          nodeEls.forEach(function(item) { item.classList.remove('selected'); });
+          el.classList.add('selected');
+          showInspector(n);
+          saveState();
+
+          if (n.actionMarker === '__HOLO_ACT_NEWCHAT__') {
+            runExitTransition('__HOLO_ACT_NEWCHAT__');
+          } else {
+            const actBtn = findParentButtonByText(n.actionMarker);
+            if (actBtn) actBtn.click();
+          }
+          return;
+        }
+
+        selectedId = (selectedId === n.id) ? null : n.id;
+        nodeEls.forEach(function(item) { item.classList.remove('selected'); });
+        if (selectedId) {
+          el.classList.add('selected');
+          showInspector(n);
+        } else {
+          inspector.classList.remove('show');
+        }
+        saveState();
+      });
+
+      nodesLayer.appendChild(el);
+      nodeEls.push(el);
+      nodeStates.push({
+        data: n,
+        orbitIdx: orbitIdx,
+        angle: phase,
+        el: el,
+        world: { x: 0, y: 0, z: 0 },
+        cam: { x: 0, y: 0, z: 0 },
+        proj: null
+      });
     });
 
-    nodesLayer.appendChild(el);
-    nodeEls.push(el);
-    return { data: n, orbitIdx: orbitIdx, angle: phase, el: el, world: { x: 0, y: 0, z: 0 }, cam: { x: 0, y: 0, z: 0 }, proj: null };
+    if (foundSelected) {
+      showInspector(foundSelected);
+    } else {
+      inspector.classList.remove('show');
+    }
+    updateModeHud();
+  }
+
+  mountOrbitNodes(orbitMode);
+
+  btnFeatures.addEventListener('click', function(e) {
+    e.stopPropagation();
+    const nextMode = (orbitMode === 'status') ? 'features' : 'status';
+    pendingOrbitMode = nextMode;
+    morphPhase = 'shrinking';
+    selectedId = null;
+    inspector.classList.remove('show');
+    // Subtle burst of spin momentum during node morph
+    velYaw += (nextMode === 'features' ? 0.036 : -0.036);
   });
 
   const PARTICLES = [];
@@ -1494,6 +1826,31 @@ HOLOGRAM_3D_TEMPLATE = r"""
     tick += 0.016;
     introReveal = Math.min(1, introReveal + 0.024);
     const easeIntro = 1 - Math.pow(1 - introReveal, 3);
+
+    // Handle smooth Status <-> Features orbit morph transition
+    if (morphPhase === 'shrinking') {
+      morphScale = Math.max(0.02, morphScale - 0.095);
+      if (morphScale <= 0.03) {
+        orbitMode = pendingOrbitMode || 'status';
+        pendingOrbitMode = null;
+        mountOrbitNodes(orbitMode);
+        saveState();
+        morphPhase = 'expanding';
+      }
+    } else if (morphPhase === 'expanding') {
+      morphScale = Math.min(1, morphScale + 0.085);
+      if (morphScale >= 0.995) {
+        morphScale = 1;
+        morphPhase = 'idle';
+      }
+    }
+
+    if (exitingAnim) {
+      exitScale = Math.max(0.08, exitScale - 0.045);
+    }
+
+    const totalSpread = easeIntro * exitScale;
+    const nodeSpread = totalSpread * (0.2 + 0.8 * morphScale);
     camDist += (targetDist - camDist) * 0.085;
 
     if (!isDragging) {
@@ -1519,7 +1876,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
     const cy = H * 0.52;
 
     // 1. Background Core Aura & Holographic Floor Rings
-    const aura = ctxBack.createRadialGradient(cx, cy, 14, cx, cy, Math.min(W, H) * 0.48 * easeIntro + 1);
+    const aura = ctxBack.createRadialGradient(cx, cy, 14, cx, cy, Math.min(W, H) * 0.48 * totalSpread + 1);
     aura.addColorStop(0, PAL.glowA);
     aura.addColorStop(0.45, PAL.glowB);
     aura.addColorStop(1, 'rgba(0,0,0,0)');
@@ -1534,12 +1891,12 @@ HOLOGRAM_3D_TEMPLATE = r"""
       let started = false;
       for (let a = 0; a <= 64; a++) {
         const ang = (a / 64) * Math.PI * 2;
-        const pr = project(toCamera({ x: Math.cos(ang) * r * easeIntro, y: 138, z: Math.sin(ang) * r * easeIntro }));
+        const pr = project(toCamera({ x: Math.cos(ang) * r * totalSpread, y: 138, z: Math.sin(ang) * r * totalSpread }));
         if (!pr) continue;
         if (!started) { ctxBack.moveTo(pr.x, pr.y); started = true; }
         else ctxBack.lineTo(pr.x, pr.y);
       }
-      ctxBack.globalAlpha = 0.24 * easeIntro;
+      ctxBack.globalAlpha = 0.24 * totalSpread;
       ctxBack.stroke();
     }
     ctxBack.restore();
@@ -1547,7 +1904,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
     // 2. Compute Node Positions
     nodeStates.forEach(function(ns) {
       const wpt = orbitPoint(ORBITS[ns.orbitIdx], ns.angle);
-      ns.world = { x: wpt.x * easeIntro, y: wpt.y * easeIntro, z: wpt.z * easeIntro };
+      ns.world = { x: wpt.x * nodeSpread, y: wpt.y * nodeSpread, z: wpt.z * nodeSpread };
       ns.cam = toCamera(ns.world);
       ns.proj = project(ns.cam);
     });
@@ -1560,8 +1917,8 @@ HOLOGRAM_3D_TEMPLATE = r"""
         const a1 = ((i + 1) / SEGMENTS) * Math.PI * 2;
         const wp0 = orbitPoint(orb, a0);
         const wp1 = orbitPoint(orb, a1);
-        const c0 = toCamera({ x: wp0.x * easeIntro, y: wp0.y * easeIntro, z: wp0.z * easeIntro });
-        const c1 = toCamera({ x: wp1.x * easeIntro, y: wp1.y * easeIntro, z: wp1.z * easeIntro });
+        const c0 = toCamera({ x: wp0.x * totalSpread, y: wp0.y * totalSpread, z: wp0.z * totalSpread });
+        const c1 = toCamera({ x: wp1.x * totalSpread, y: wp1.y * totalSpread, z: wp1.z * totalSpread });
         const p0 = project(c0);
         const p1 = project(c1);
         if (!p0 || !p1) continue;
@@ -1577,7 +1934,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
 
       const photonAng = tick * (orb.speed * 130) + oi * 1.7;
       const wp = orbitPoint(orb, photonAng);
-      const pc = toCamera({ x: wp.x * easeIntro, y: wp.y * easeIntro, z: wp.z * easeIntro });
+      const pc = toCamera({ x: wp.x * totalSpread, y: wp.y * totalSpread, z: wp.z * totalSpread });
       const pp = project(pc);
       if (pp) {
         const tCtx = pc.z > 0 ? ctxBack : ctxFront;
@@ -1601,6 +1958,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
         const midZ = a.cam.z * 0.5;
         const tCtx = midZ > 0 ? ctxBack : ctxFront;
         tCtx.save();
+        tCtx.globalAlpha = morphScale * exitScale;
         tCtx.beginPath();
         tCtx.moveTo(centerProj.x, centerProj.y);
         tCtx.lineTo(a.proj.x, a.proj.y);
@@ -1612,12 +1970,14 @@ HOLOGRAM_3D_TEMPLATE = r"""
         tCtx.restore();
       }
 
-      for (let step = 1; step <= 2; step++) {
+      const maxSteps = Math.min(2, Math.max(1, nodeStates.length - 1));
+      for (let step = 1; step <= maxSteps; step++) {
         const b = nodeStates[(i + step) % nodeStates.length];
         if (!b.proj) continue;
         const midZ = (a.cam.z + b.cam.z) * 0.5;
         const tCtx = midZ > 0 ? ctxBack : ctxFront;
         tCtx.save();
+        tCtx.globalAlpha = morphScale * exitScale;
         tCtx.beginPath();
         tCtx.moveTo(a.proj.x, a.proj.y);
         tCtx.lineTo(b.proj.x, b.proj.y);
@@ -1646,7 +2006,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
       tCtx.beginPath();
       tCtx.arc(pr.x, pr.y, Math.max(0.8, pt.size * pr.scale), 0, Math.PI * 2);
       tCtx.fillStyle = PAL.particle;
-      tCtx.globalAlpha = pulse * (cp.z > 0 ? 0.55 : 0.9) * easeIntro;
+      tCtx.globalAlpha = pulse * (cp.z > 0 ? 0.55 : 0.9) * totalSpread;
       tCtx.fill();
       tCtx.globalAlpha = 1;
     });
@@ -1689,7 +2049,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
     crownItems.sort(function(a, b) { return b.z - a.z; });
 
     if (centerProj) {
-      const haloR = 96 * centerProj.scale;
+      const haloR = (96 + (1 - morphScale) * 42) * centerProj.scale;
       const hy = centerProj.y + floatY * centerProj.scale;
       const gHalo = ctxCrown.createRadialGradient(centerProj.x, hy, 8, centerProj.x, hy, haloR);
       gHalo.addColorStop(0, PAL.glowA);
@@ -1748,15 +2108,15 @@ HOLOGRAM_3D_TEMPLATE = r"""
       }
     });
 
-    // 7. Position Orbiting Status Nodes with True Depth Occlusion
+    // 7. Position Orbiting Nodes with True Depth Occlusion & Morph Scale
     nodeStates.forEach(function(ns) {
       if (!ns.proj) {
         ns.el.style.opacity = '0';
         return;
       }
-      const depthScale = Math.max(0.68, Math.min(1.18, ns.proj.scale * 0.86)) * (0.7 + 0.3 * easeIntro);
+      const depthScale = Math.max(0.68, Math.min(1.18, ns.proj.scale * 0.86)) * (0.35 + 0.65 * morphScale) * (0.7 + 0.3 * totalSpread);
       const isBehind = ns.cam.z > 0;
-      const alpha = (isBehind ? Math.max(0.42, 0.84 - (ns.cam.z / 420)) : 1.0) * easeIntro;
+      const alpha = (isBehind ? Math.max(0.42, 0.84 - (ns.cam.z / 420)) : 1.0) * morphScale * totalSpread;
 
       ns.el.style.transform =
         'translate3d(' + ns.proj.x.toFixed(1) + 'px,' + ns.proj.y.toFixed(1) + 'px,0) translate(-50%,-50%) scale(' + depthScale.toFixed(3) + ')';
@@ -1768,7 +2128,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
 
     if (!revealed) {
       revealed = true;
-      requestAnimationFrame(completeStatusTransition);
+      requestAnimationFrame(completeEnterTransition);
     }
 
     requestAnimationFrame(render);
@@ -1785,6 +2145,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
 def build_hologram_3d_html(view_plan: str, real_plan: str, T: dict, engine_ok: bool) -> str:
     safe_plan = view_plan if view_plan in PLAN_LIMITS else "Standard"
     limits = PLAN_LIMITS[safe_plan]
+    real_limits = PLAN_LIMITS[real_plan]
     msg_used = int(st.session_state.get("msg_used", 0))
     img_used = int(st.session_state.get("img_used", 0))
 
@@ -1804,10 +2165,12 @@ def build_hologram_3d_html(view_plan: str, real_plan: str, T: dict, engine_ok: b
     img_state = "on" if st.session_state.get("create_image_mode", False) else "ready"
     search_state = "on" if st.session_state.get("use_search", True) else "ready"
 
-    badge_map = {"on": T["st_on"], "ready": T["st_ready"], "locked": T["st_locked"]}
+    badge_map = {"on": T["st_on"], "off": T["st_off"], "ready": T["st_ready"], "locked": T["st_locked"]}
     n_meta = T["holo_nodes"]
+    f_meta = T["holo_feature_nodes"]
 
-    nodes = [
+    # Orbit Set 1: System Status Nodes
+    status_nodes = [
         {"id": "msg", "title": n_meta["msg"][0], "value": msg_val, "desc": n_meta["msg"][1], "state": "on", "badge": T["st_on"]},
         {"id": "img", "title": n_meta["img"][0], "value": img_val, "desc": n_meta["img"][1], "state": img_state, "badge": badge_map[img_state]},
         {"id": "ctx", "title": n_meta["ctx"][0], "value": ctx_val, "desc": n_meta["ctx"][1], "state": "on", "badge": T["st_on"]},
@@ -1816,6 +2179,73 @@ def build_hologram_3d_html(view_plan: str, real_plan: str, T: dict, engine_ok: b
         {"id": "search", "title": n_meta["search"][0], "value": badge_map[search_state], "desc": n_meta["search"][1], "state": search_state, "badge": badge_map[search_state]},
         {"id": "vision", "title": n_meta["vision"][0], "value": "Llama 3.2", "desc": n_meta["vision"][1], "state": "ready", "badge": T["st_ready"]},
         {"id": "title", "title": n_meta["title"][0], "value": "Llama 3.1", "desc": n_meta["title"][1], "state": "on", "badge": T["st_on"]},
+    ]
+
+    # Orbit Set 2: Interactive Features Replacing Tools Menu (Only in Hologram)
+    feat_img_state = "on" if st.session_state.get("create_image_mode", False) else "off"
+    feat_dr_state = (
+        "locked"
+        if not real_limits["deep_research"]
+        else ("on" if st.session_state.get("deep_research", False) else "off")
+    )
+    feat_search_state = "on" if st.session_state.get("use_search", True) else "off"
+    feat_upgrade_state = "on" if st.session_state.get("show_mode_panel", False) else "ready"
+
+    feature_nodes = [
+        {
+            "id": "feat_img",
+            "title": f_meta["feat_img"][0],
+            "value": badge_map[feat_img_state],
+            "desc": f_meta["feat_img"][1],
+            "state": feat_img_state,
+            "badge": badge_map[feat_img_state],
+            "actionMarker": "__HOLO_ACT_IMG__",
+        },
+        {
+            "id": "feat_research",
+            "title": f_meta["feat_research"][0],
+            "value": badge_map[feat_dr_state],
+            "desc": f_meta["feat_research"][1],
+            "state": feat_dr_state,
+            "badge": badge_map[feat_dr_state],
+            "actionMarker": "__HOLO_ACT_DR__",
+        },
+        {
+            "id": "feat_search",
+            "title": f_meta["feat_search"][0],
+            "value": badge_map[feat_search_state],
+            "desc": f_meta["feat_search"][1],
+            "state": feat_search_state,
+            "badge": badge_map[feat_search_state],
+            "actionMarker": "__HOLO_ACT_SEARCH__",
+        },
+        {
+            "id": "feat_upgrade",
+            "title": f_meta["feat_upgrade"][0],
+            "value": T["feat_upgrade_val"].format(plan=real_plan),
+            "desc": f_meta["feat_upgrade"][1],
+            "state": feat_upgrade_state,
+            "badge": T["st_open"],
+            "actionMarker": "__HOLO_ACT_UPGRADE__",
+        },
+        {
+            "id": "feat_lang",
+            "title": f_meta["feat_lang"][0],
+            "value": T["feat_lang_switch"],
+            "desc": f_meta["feat_lang"][1],
+            "state": "ready",
+            "badge": st.session_state.get("ui_language", "English").upper(),
+            "actionMarker": "__HOLO_ACT_LANG__",
+        },
+        {
+            "id": "feat_newchat",
+            "title": f_meta["feat_newchat"][0],
+            "value": T["feat_newchat_val"],
+            "desc": f_meta["feat_newchat"][1],
+            "state": "ready",
+            "badge": T["st_action"],
+            "actionMarker": "__HOLO_ACT_NEWCHAT__",
+        },
     ]
 
     preview_note = (
@@ -1829,20 +2259,26 @@ def build_hologram_3d_html(view_plan: str, real_plan: str, T: dict, engine_ok: b
         "engineOk": bool(engine_ok),
         "engineLabel": T["holo_engine_ok"] if engine_ok else T["holo_engine_warn"],
         "hint": T["holo_hint"],
+        "hintFeatures": T["holo_hint_features"],
+        "featuresToggleLabel": T["holo_features_btn"],
+        "statusToggleLabel": T["holo_status_btn"],
+        "modeStatusLabel": T["holo_mode_status"],
+        "modeFeaturesLabel": T["holo_mode_features"],
         "pauseLabel": T["holo_pause"],
         "resumeLabel": T["holo_resume"],
         "resetLabel": T["holo_reset"],
         "fullLabel": T["holo_full"],
         "exitFullLabel": T["holo_exit_full"],
         "previewNote": preview_note,
-        "nodes": nodes,
+        "nodes": status_nodes,
+        "featureNodes": feature_nodes,
     }
     safe_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     return HOLOGRAM_3D_TEMPLATE.replace("__HOLO_DATA__", safe_json)
 
 
 # ==========================================
-# 6. CINEMATIC STATUS TRANSITION CONTROLLER
+# 6. CINEMATIC ENTER & EXIT TRANSITION CONTROLLER
 # ==========================================
 STATUS_TRANSITION_SCRIPT = r"""
 <script>
@@ -1854,53 +2290,41 @@ STATUS_TRANSITION_SCRIPT = r"""
   } catch (e) { return; }
   if (!pDoc || !pDoc.body) return;
 
-  // Clean up any leftover transition state when returning to Chat view
+  // Clean up Hologram exit click listener when back in Chat mode
+  if (pWin.__crownExitClickHandler) {
+    pDoc.removeEventListener('click', pWin.__crownExitClickHandler, true);
+    pWin.__crownExitClickHandler = null;
+  }
+
   pDoc.body.classList.remove('crown-entering-holo');
   pWin.__crownTransitionRunning = false;
   pWin.__crownStatusBypass = false;
-  const oldCurtain = pDoc.getElementById('crown-holo-transition-curtain');
-  if (oldCurtain && oldCurtain.parentNode) {
-    oldCurtain.parentNode.removeChild(oldCurtain);
-  }
+  pWin.__crownExitRunning = false;
+  pWin.__crownExitBypass = false;
+  pWin.__crownHoloState = null;
 
-  // Inject transition curtain CSS once into parent document
-  let stEl = pDoc.getElementById('crown-status-transition-css');
-  if (!stEl) {
-    stEl = pDoc.createElement('style');
-    stEl.id = 'crown-status-transition-css';
-    pDoc.head.appendChild(stEl);
+  const oldEnterCurtain = pDoc.getElementById('crown-holo-transition-curtain');
+  if (oldEnterCurtain && oldEnterCurtain.parentNode) {
+    oldEnterCurtain.parentNode.removeChild(oldEnterCurtain);
   }
-  stEl.textContent = `
-    body.crown-entering-holo {
-      overflow: hidden !important;
-    }
-    #crown-holo-transition-curtain {
-      position: fixed !important;
-      inset: 0 !important;
-      top: 0 !important;
-      left: 0 !important;
-      width: 100vw !important;
-      height: 100vh !important;
-      z-index: 9999990 !important;
-      pointer-events: all !important;
-      background: radial-gradient(circle at 50% 50%, #09172B 0%, #030812 68%, #010308 100%) !important;
-      opacity: 0;
-      transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1) !important;
-    }
-    #crown-holo-transition-curtain.dark-on {
-      opacity: 1 !important;
-    }
-    #crown-holo-transition-curtain.fade-out {
-      opacity: 0 !important;
-      pointer-events: none !important;
-      transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) !important;
-    }
-  `;
 
   function findInnermostBlock(doc, anchorSelector) {
     const anchor = doc.querySelector(anchorSelector);
     if (!anchor) return null;
     return anchor.closest('div[data-testid="stVerticalBlock"]');
+  }
+
+  function animateIn(el, fx, fy, duration, delay) {
+    if (!el || typeof el.animate !== 'function') return;
+    try {
+      el.animate(
+        [
+          { transform: 'translate3d(' + fx + ', ' + fy + ', 0)', opacity: 0 },
+          { transform: 'translate3d(0, 0, 0)', opacity: 1 }
+        ],
+        { duration: duration, delay: delay || 0, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' }
+      );
+    } catch (err) {}
   }
 
   function animateOut(el, tx, ty, duration, delay) {
@@ -1916,7 +2340,64 @@ STATUS_TRANSITION_SCRIPT = r"""
     } catch (err) {}
   }
 
-  // Replace previous capture listener cleanly across Streamlit reruns
+  // If we just exited Hologram -> play smooth Chat entrance & fade white-gold veil out
+  const exitCurtain = pDoc.getElementById('crown-holo-exit-curtain');
+  if (pWin.__crownJustExitedHolo || exitCurtain) {
+    pWin.__crownJustExitedHolo = false;
+    const sidebar = pDoc.querySelector('[data-testid="stSidebar"]');
+    const topBar = findInnermostBlock(pDoc, 'span.crown-topbar-anchor');
+    const bottomBar = findInnermostBlock(pDoc, 'span.crown-bottom-anchor');
+    const welcomeEl = pDoc.querySelector('.crown-welcome');
+    const chatMsgs = pDoc.querySelectorAll('[data-testid="stChatMessage"]');
+
+    animateIn(sidebar, '-42px', '0', 480, 40);
+    animateIn(topBar, '0', '-32px', 440, 40);
+    animateIn(bottomBar, '0', '38px', 480, 60);
+    if (welcomeEl) animateIn(welcomeEl, '0', '20px', 500, 70);
+    chatMsgs.forEach(function(el, idx) {
+      animateIn(el, '0', '18px', 460, Math.min(70 + idx * 30, 220));
+    });
+
+    if (exitCurtain) {
+      requestAnimationFrame(function() {
+        exitCurtain.classList.add('fade-out');
+        setTimeout(function() {
+          if (exitCurtain.parentNode) exitCurtain.parentNode.removeChild(exitCurtain);
+        }, 620);
+      });
+    }
+  }
+
+  // Inject entering-hologram dark curtain CSS once
+  let stEl = pDoc.getElementById('crown-status-transition-css');
+  if (!stEl) {
+    stEl = pDoc.createElement('style');
+    stEl.id = 'crown-status-transition-css';
+    pDoc.head.appendChild(stEl);
+  }
+  stEl.textContent = `
+    body.crown-entering-holo { overflow: hidden !important; }
+    #crown-holo-transition-curtain {
+      position: fixed !important;
+      inset: 0 !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      z-index: 9999990 !important;
+      pointer-events: all !important;
+      background: radial-gradient(circle at 50% 50%, #09172B 0%, #030812 68%, #010308 100%) !important;
+      opacity: 0;
+      transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    #crown-holo-transition-curtain.dark-on { opacity: 1 !important; }
+    #crown-holo-transition-curtain.fade-out {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+  `;
+
   if (pWin.__crownStatusClickHandler) {
     pDoc.removeEventListener('click', pWin.__crownStatusClickHandler, true);
   }
@@ -1939,7 +2420,6 @@ STATUS_TRANSITION_SCRIPT = r"""
     if (pWin.__crownTransitionRunning) return;
     pWin.__crownTransitionRunning = true;
 
-    // Step 1: Slide sidebar, bars, chat bubbles & suggestion cards off-screen
     pDoc.body.classList.add('crown-entering-holo');
 
     const sidebar = pDoc.querySelector('[data-testid="stSidebar"]');
@@ -1982,7 +2462,6 @@ STATUS_TRANSITION_SCRIPT = r"""
       sugIdx++;
     });
 
-    // Step 2: Smoothly darken the entire screen
     let curtain = pDoc.getElementById('crown-holo-transition-curtain');
     if (!curtain) {
       curtain = pDoc.createElement('div');
@@ -1994,7 +2473,6 @@ STATUS_TRANSITION_SCRIPT = r"""
       curtain.classList.add('dark-on');
     }, 220);
 
-    // Step 3: Trigger Streamlit switch to Hologram behind the dark curtain
     setTimeout(function() {
       pWin.__crownStatusBypass = true;
       let targetBtn = (btn && btn.isConnected) ? btn : null;
@@ -2010,7 +2488,6 @@ STATUS_TRANSITION_SCRIPT = r"""
       if (targetBtn) targetBtn.click();
     }, 820);
 
-    // Safety fallback cleanup if network/rerun stalls
     setTimeout(function() {
       pWin.__crownTransitionRunning = false;
       pDoc.body.classList.remove('crown-entering-holo');
@@ -2360,10 +2837,10 @@ if is_hologram_view:
     if view_plan not in PLAN_LIMITS:
         view_plan = real_plan
 
-    # Floating Glass Top HUD Bar
+    # Floating Glass Top HUD Bar (Tools moved to interactive 3D Features orbit nodes)
     with st.container():
         render_html('<span class="crown-holo-hud-bar"></span>')
-        hb_back, hb_s, hb_r, hb_i, hb_tools = safe_columns([1.8, 2.0, 2.0, 2.2, 2.0], vertical_alignment="center")
+        hb_back, hb_s, hb_r, hb_i = safe_columns([2.2, 2.5, 2.5, 2.8], vertical_alignment="center")
         if hb_back.button(T["back_chat_top"], key="holo_exit_chat_btn", use_container_width=True, type="primary"):
             st.session_state.active_view = "chat"
             st.session_state.holo_preview_tier = None
@@ -2377,19 +2854,36 @@ if is_hologram_view:
                 st.session_state.holo_preview_tier = tier_name
                 st.rerun()
 
-        with hb_tools:
-            holo_pop = st.popover(T["holo_tools_btn"]) if hasattr(st, "popover") else st.expander(T["holo_tools_btn"])
-            with holo_pop:
-                st.markdown(f"**{T['holo_controls_title']}**")
-                st.toggle("Create Image", key="create_image_mode")
-                dr_lbl = "Deep Research (Royal+)" if real_plan == "Standard" else "Deep Research"
-                st.toggle(dr_lbl, key="deep_research")
-                st.toggle("Google Search", key="use_search")
-                st.divider()
-                if st.button(T["open_upgrade_btn"], key="holo_open_upgrade_btn", use_container_width=True, type="primary"):
-                    st.session_state.show_mode_panel = not st.session_state.show_mode_panel
-                    st.rerun()
-                st.selectbox("Language", options=["English", "Việt"], key="ui_language", label_visibility="collapsed")
+    # Hidden Action Bridge for Interactive Hologram Feature Orbit Nodes
+    with st.container():
+        render_html('<span class="crown-holo-actions-anchor"></span>')
+        if st.button("__HOLO_ACT_IMG__", key="holo_act_img_btn"):
+            st.session_state.create_image_mode = not st.session_state.create_image_mode
+            st.rerun()
+        if st.button("__HOLO_ACT_DR__", key="holo_act_dr_btn"):
+            if PLAN_LIMITS[real_plan]["deep_research"]:
+                st.session_state.deep_research = not st.session_state.deep_research
+            else:
+                st.session_state.deep_research = False
+                st.session_state.show_mode_panel = True
+            st.rerun()
+        if st.button("__HOLO_ACT_SEARCH__", key="holo_act_search_btn"):
+            st.session_state.use_search = not st.session_state.use_search
+            st.rerun()
+        if st.button("__HOLO_ACT_UPGRADE__", key="holo_act_upgrade_btn"):
+            st.session_state.show_mode_panel = not st.session_state.show_mode_panel
+            st.rerun()
+        if st.button("__HOLO_ACT_LANG__", key="holo_act_lang_btn"):
+            st.session_state.ui_language = "Việt" if st.session_state.ui_language == "English" else "English"
+            st.rerun()
+        if st.button("__HOLO_ACT_NEWCHAT__", key="holo_act_newchat_btn"):
+            nid = str(uuid.uuid4())
+            st.session_state.chats[nid] = {"title": "New Chat", "messages": []}
+            st.session_state.current_chat_id = nid
+            st.session_state.active_view = "chat"
+            st.session_state.holo_preview_tier = None
+            st.session_state.show_mode_panel = False
+            st.rerun()
 
     if st.session_state.show_mode_panel:
         render_subscription_panel()
@@ -2401,7 +2895,7 @@ if is_hologram_view:
         components.html(holo_html, height=800, scrolling=False)
 else:
     # ==========================================
-    # 10. NORMAL CHAT MODE (SIDEBAR + TOPBAR + CHAT)
+    # 10. NORMAL CHAT MODE (UNCHANGED)
     # ==========================================
     with st.sidebar:
         render_html(f'<div class="sidebar-brand">{crown_img_tag(30)}<span class="sidebar-brand-name">Crown</span></div>')
@@ -2519,7 +3013,7 @@ else:
         typed_prompt = cc.chat_input(T["chat_placeholder"])
         cl.selectbox("Language", options=["English", "Việt"], key="ui_language", label_visibility="collapsed")
 
-    # Mount Status click transition controller in Chat view
+    # Mount Enter & Exit Transition Controller in Chat view
     components.html(STATUS_TRANSITION_SCRIPT, height=0)
 
     # ==========================================
