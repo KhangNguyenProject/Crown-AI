@@ -86,7 +86,7 @@ NEW_CHAT_ICON_URI = _svg_uri(NEW_CHAT_ICON_SVG)
 def crown_img_tag(size: int) -> str:
     return (
         f'<img src="{CROWN_ICON_URI}" width="{size}" height="{size}" alt="Crown" '
-        f'style="display:block;width:{size}px;height:{size}px;object-fit:contain;" />'
+        f'style="display:block;width:{size}px;height:{size}px;object-fit:contain;flex-shrink:0;" />'
     )
 
 
@@ -252,20 +252,20 @@ UI_TEXT = {
             "**Deep Research** is exclusive to **Crown Royal** and **Crown Imperial**. "
             "Toggle off Deep Research or upgrade above."
         ),
-        "holo_preview_note": "Previewing {plan} (Active plan: Crown {real})",
-        "holo_engine_ok": "CLOUDFLARE AI · ONLINE",
-        "holo_engine_warn": "API SECRETS MISSING",
-        "holo_hint": "Drag to orbit 360° • Scroll to zoom • Click any orbiting node to inspect",
-        "holo_hint_features": "Features Mode • Click any orbiting node to toggle or launch it directly",
+        "holo_preview_note": "Preview: {plan} (Active: {real})",
+        "holo_engine_ok": "ONLINE",
+        "holo_engine_warn": "NO API KEY",
+        "holo_hint": "Drag 360° • Scroll/Pinch zoom • Tap node to inspect",
+        "holo_hint_features": "Features Mode • Tap any orbiting node to toggle or launch",
         "holo_features_btn": "⚡ Features",
         "holo_status_btn": "✦ Status",
-        "holo_mode_status": "ORBIT · STATUS",
-        "holo_mode_features": "ORBIT · FEATURES",
+        "holo_mode_status": "STATUS",
+        "holo_mode_features": "FEATURES",
         "holo_pause": "Pause",
-        "holo_resume": "Resume",
+        "holo_resume": "Play",
         "holo_reset": "Reset",
-        "holo_full": "⛶ Fullscreen",
-        "holo_exit_full": "⤫ Exit Full",
+        "holo_full": "⛶",
+        "holo_exit_full": "⤫",
         "holo_unlimited": "Unlimited",
         "holo_ctx_unit": "turns",
         "st_on": "ACTIVE",
@@ -285,14 +285,14 @@ UI_TEXT = {
             "title": ("Auto Topic", "Llama 3.1 8B automatic conversation title generator"),
         },
         "holo_feature_nodes": {
-            "feat_img": ("Create Image", "Toggle AI image generation (Flux / SDXL). Click to switch ON/OFF."),
-            "feat_research": ("Deep Research", "Multi-layered research mode (Royal+). Click to toggle or upgrade."),
-            "feat_search": ("Google Search", "Structured factual synthesis mode. Click to switch ON/OFF."),
+            "feat_img": ("Create Image", "Toggle AI image generation (Flux / SDXL). Tap to switch ON/OFF."),
+            "feat_research": ("Deep Research", "Multi-layered research mode (Royal+). Tap to toggle or upgrade."),
+            "feat_search": ("Google Search", "Structured factual synthesis mode. Tap to switch ON/OFF."),
             "feat_upgrade": ("Upgrade Plan", "Open Crown Royal & Imperial subscription plans and checkout."),
             "feat_lang": ("Language", "Switch interface & default AI language between English and Vietnamese."),
             "feat_newchat": ("New Chat", "Create a fresh conversation and transition smoothly back to Chat."),
         },
-        "feat_lang_switch": "English ⇄ Việt",
+        "feat_lang_switch": "EN ⇄ VI",
         "feat_upgrade_val": "Crown {plan}",
         "feat_newchat_val": "Start Fresh",
         "suggestions": [
@@ -367,20 +367,20 @@ UI_TEXT = {
             "Tính năng **Deep Research** dành riêng cho gói **Crown Royal** và **Crown Imperial**. "
             "Hãy tắt Deep Research hoặc nâng cấp gói ở thanh phía trên."
         ),
-        "holo_preview_note": "Xem trước gói {plan} (Gói đang dùng: Crown {real})",
-        "holo_engine_ok": "CLOUDFLARE AI · ONLINE",
-        "holo_engine_warn": "CHƯA CÓ API SECRETS",
-        "holo_hint": "Kéo chuột xoay 360° • Cuộn thu phóng • Bấm nút quỹ đạo để xem chi tiết",
-        "holo_hint_features": "Chế độ Tính năng • Bấm trực tiếp vào nút quỹ đạo để bật/tắt hoặc mở",
+        "holo_preview_note": "Xem trước: {plan} (Đang dùng: {real})",
+        "holo_engine_ok": "ONLINE",
+        "holo_engine_warn": "THIẾU KEY",
+        "holo_hint": "Vuốt xoay 360° • Cuộn/Chụm zoom • Chạm nút xem chi tiết",
+        "holo_hint_features": "Tính năng • Chạm trực tiếp vào nút quỹ đạo để bật/tắt",
         "holo_features_btn": "⚡ Tính năng",
         "holo_status_btn": "✦ Status",
-        "holo_mode_status": "QUỸ ĐẠO · STATUS",
-        "holo_mode_features": "QUỸ ĐẠO · TÍNH NĂNG",
-        "holo_pause": "Tạm dừng",
-        "holo_resume": "Tiếp tục",
-        "holo_reset": "Đặt lại góc",
-        "holo_full": "⛶ Toàn màn",
-        "holo_exit_full": "⤫ Thu nhỏ",
+        "holo_mode_status": "STATUS",
+        "holo_mode_features": "TÍNH NĂNG",
+        "holo_pause": "Dừng",
+        "holo_resume": "Chạy",
+        "holo_reset": "Góc gốc",
+        "holo_full": "⛶",
+        "holo_exit_full": "⤫",
         "holo_unlimited": "Không giới hạn",
         "holo_ctx_unit": "lượt",
         "st_on": "ĐANG BẬT",
@@ -400,14 +400,14 @@ UI_TEXT = {
             "title": ("Auto Topic", "Llama 3.1 8B tự động đặt tên cuộc trò chuyện"),
         },
         "holo_feature_nodes": {
-            "feat_img": ("Tạo ảnh AI", "Bật/tắt chế độ tạo ảnh AI (Flux / SDXL). Bấm trực tiếp để chuyển đổi."),
-            "feat_research": ("Deep Research", "Nghiên cứu chuyên sâu đa tầng (Royal+). Bấm để bật/tắt hoặc nâng cấp."),
-            "feat_search": ("Google Search", "Tổng hợp thông tin cập nhật & có cấu trúc. Bấm trực tiếp để bật/tắt."),
+            "feat_img": ("Tạo ảnh AI", "Bật/tắt chế độ tạo ảnh AI (Flux / SDXL). Chạm trực tiếp để chuyển đổi."),
+            "feat_research": ("Deep Research", "Nghiên cứu chuyên sâu đa tầng (Royal+). Chạm để bật/tắt hoặc nâng cấp."),
+            "feat_search": ("Google Search", "Tổng hợp thông tin cập nhật & có cấu trúc. Chạm trực tiếp để bật/tắt."),
             "feat_upgrade": ("Nâng cấp gói", "Mở bảng chọn gói Crown Royal / Imperial & thanh toán."),
             "feat_lang": ("Ngôn ngữ", "Chuyển ngôn ngữ giao diện & AI giữa English và Tiếng Việt."),
             "feat_newchat": ("Đoạn chat mới", "Tạo cuộc trò chuyện mới và chuyển mượt về giao diện Chat."),
         },
-        "feat_lang_switch": "Việt ⇄ English",
+        "feat_lang_switch": "VI ⇄ EN",
         "feat_upgrade_val": "Crown {plan}",
         "feat_newchat_val": "Tạo mới",
         "suggestions": [
@@ -426,7 +426,7 @@ st.set_page_config(
     page_title="Crown",
     page_icon=CROWN_ICON_PATH,
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="auto",
 )
 
 just_played_splash = not st.session_state.get("splash_played", False)
@@ -480,7 +480,7 @@ T = UI_TEXT[active_lang]
 is_hologram_view = st.session_state.active_view == "hologram"
 
 # ==========================================
-# 4. CORE & CENTERED FULLSCREEN HOLOGRAM CSS
+# 4. CORE & MOBILE-SAFE RESPONSIVE CSS
 # ==========================================
 CUSTOM_CSS = r"""
 <style>
@@ -490,23 +490,25 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
   background-color:#FFFFFF !important;
   color:#111111 !important;
   font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif !important;
+  overflow-x:hidden !important;
 }
 [data-testid="stHeader"] {
   background-color:rgba(255,255,255,0.92) !important;
   border-bottom:1px solid #F1E9D2 !important;
+  z-index:90 !important;
 }
 .stMainBlockContainer, [data-testid="stAppViewBlockContainer"], .block-container {
   max-width:920px !important;
   margin:0 auto !important;
-  padding-top:1.25rem !important;
+  padding-top:3.1rem !important;
   padding-bottom:1rem !important;
-  min-height:94vh;
+  min-height:94dvh;
   display:flex;
   flex-direction:column;
 }
 
 /* SIDEBAR */
-[data-testid="stSidebar"] { background-color:#FCFBF7 !important; border-right:1px solid #EFE5C8 !important; }
+[data-testid="stSidebar"] { background-color:#FCFBF7 !important; border-right:1px solid #EFE5C8 !important; z-index:200 !important; }
 [data-testid="stSidebar"] p, [data-testid="stSidebar"] span, [data-testid="stSidebar"] label, [data-testid="stSidebar"] button {
   color:#111111 !important; line-height:1.4 !important;
 }
@@ -534,26 +536,53 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
 [data-testid="stSidebar"] div.stButton:not(:first-of-type) > button {
   background-color:transparent !important; border:1px solid transparent !important; border-radius:10px !important;
   color:#1A1A1A !important; text-align:left !important; justify-content:flex-start !important;
-  padding:0.45rem 0.75rem !important; font-size:0.88rem !important; font-weight:400 !important;
+  padding:0.45rem 0.7rem !important; font-size:0.86rem !important; font-weight:400 !important;
 }
 [data-testid="stSidebar"] div.stButton:not(:first-of-type) > button:hover { background-color:#F5E5B2 !important; }
 [data-testid="stSidebar"] div.stButton:not(:first-of-type) > button[kind="primary"] {
   background:linear-gradient(135deg, #EED278 0%, #D4A72C 100%) !important;
   border-color:#B58917 !important; color:#111111 !important; font-weight:600 !important;
 }
+/* Keep Sidebar Chat Title + Delete × on one row even on mobile */
+[data-testid="stSidebar"] [data-testid="stHorizontalBlock"] {
+  flex-direction:row !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  gap:4px !important;
+}
+[data-testid="stSidebar"] [data-testid="stHorizontalBlock"] > [data-testid="column"]:first-child,
+[data-testid="stSidebar"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:first-child {
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  width:auto !important;
+}
+[data-testid="stSidebar"] [data-testid="stHorizontalBlock"] > [data-testid="column"]:last-child,
+[data-testid="stSidebar"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child {
+  flex:0 0 34px !important;
+  width:34px !important;
+  min-width:34px !important;
+}
 
-/* TOP BAR & HOLOGRAPHIC STATUS BUTTON (INNERMOST CONTAINER ONLY) */
-.crown-topbar-divider { border-bottom:1px solid #F2EAD3; margin:0.45rem 0 0.75rem 0; }
+/* TOP BAR & HOLOGRAPHIC STATUS BUTTON */
+.crown-topbar-divider { border-bottom:1px solid #F2EAD3; margin:0.4rem 0 0.7rem 0; }
+.st-key-crown_chat_topbar [data-testid="stHorizontalBlock"],
+div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-topbar-anchor)) [data-testid="stHorizontalBlock"] {
+  flex-direction:row !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  gap:8px !important;
+}
 div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-topbar-anchor)) div.stButton > button {
   background:linear-gradient(135deg, #EDD074 0%, #D4A72C 60%, #C2941D 100%) !important;
   border:1px solid #A87D12 !important;
   border-radius:999px !important;
   color:#111111 !important;
-  font-size:0.82rem !important;
+  font-size:0.8rem !important;
   font-weight:700 !important;
-  padding:0.28rem 0.9rem !important;
-  min-height:35px !important;
-  line-height:1.35 !important;
+  padding:0.24rem 0.78rem !important;
+  min-height:33px !important;
+  line-height:1.25 !important;
+  white-space:nowrap !important;
   box-shadow:0 2px 6px rgba(212,167,44,0.24) !important;
 }
 div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-topbar-anchor)) div[data-testid="column"]:last-of-type div.stButton > button,
@@ -563,7 +592,7 @@ div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor):not(:has(div[da
   animation:holoBtnFlow 4s ease infinite !important;
   border:1.3px solid #B58917 !important;
   color:#111111 !important;
-  box-shadow:0 2px 14px rgba(139,232,255,0.48), 0 0 10px rgba(212,167,44,0.34) !important;
+  box-shadow:0 2px 12px rgba(139,232,255,0.45), 0 0 8px rgba(212,167,44,0.3) !important;
 }
 @keyframes holoBtnFlow {
   0% { background-position:0% 50%; }
@@ -571,43 +600,59 @@ div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor):not(:has(div[da
   100% { background-position:0% 50%; }
 }
 
-/* SUBSCRIPTION DROPDOWN (INNERMOST CONTAINER ONLY) */
+/* SUBSCRIPTION DROPDOWN */
+.st-key-crown_mode_panel_wrap,
 div[data-testid="stVerticalBlock"]:has(span.crown-mode-dropdown-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-mode-dropdown-anchor)) {
   background-color:#FFFFFF !important; border:1.5px solid #D4A72C !important; border-radius:16px !important;
-  padding:1.1rem 1.25rem 1.2rem 1.25rem !important; margin-bottom:1rem !important;
+  padding:1rem 1.15rem 1.1rem 1.15rem !important; margin-bottom:0.9rem !important;
   box-shadow:0 10px 28px rgba(212,167,44,0.16) !important;
   color:#111111 !important;
 }
+.st-key-crown_mode_panel_wrap p, .st-key-crown_mode_panel_wrap label, .st-key-crown_mode_panel_wrap h4,
 div[data-testid="stVerticalBlock"]:has(span.crown-mode-dropdown-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-mode-dropdown-anchor)) p,
 div[data-testid="stVerticalBlock"]:has(span.crown-mode-dropdown-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-mode-dropdown-anchor)) label,
 div[data-testid="stVerticalBlock"]:has(span.crown-mode-dropdown-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-mode-dropdown-anchor)) h4 {
   color:#111111 !important;
 }
+.st-key-crown_panel_header_row [data-testid="stHorizontalBlock"] {
+  flex-direction:row !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  gap:8px !important;
+}
+.st-key-crown_panel_header_row [data-testid="stHorizontalBlock"] > [data-testid="column"]:first-child,
+.st-key-crown_panel_header_row [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:first-child {
+  flex:1 1 auto !important; min-width:0 !important; width:auto !important;
+}
+.st-key-crown_panel_header_row [data-testid="stHorizontalBlock"] > [data-testid="column"]:last-child,
+.st-key-crown_panel_header_row [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child {
+  flex:0 0 auto !important; width:auto !important; min-width:74px !important;
+}
 div[data-testid="stVerticalBlock"]:has(span.crown-tx-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-tx-anchor)) {
   background-color:#FCF9F0 !important; border:1.5px solid #D4A72C !important; border-radius:14px !important;
-  padding:1rem 1.15rem !important; margin-top:0.75rem !important;
+  padding:0.9rem 1rem !important; margin-top:0.7rem !important;
 }
-.sub-card { background-color:#FCF9F0; border:1.2px solid #E4CD88; border-radius:14px; padding:1rem 1.15rem; margin-bottom:0.65rem; min-height:225px; }
+.sub-card { background-color:#FCF9F0; border:1.2px solid #E4CD88; border-radius:14px; padding:0.95rem 1.05rem; margin-bottom:0.6rem; min-height:215px; }
 .sub-card-imperial {
   background:linear-gradient(155deg, #FFFDF6 0%, #F9E9B8 100%);
-  border:2px solid #B58917; border-radius:14px; padding:1rem 1.15rem; margin-bottom:0.65rem; min-height:225px;
+  border:2px solid #B58917; border-radius:14px; padding:0.95rem 1.05rem; margin-bottom:0.6rem; min-height:215px;
   box-shadow:0 6px 18px rgba(212,167,44,0.2);
 }
 .imperial-tag {
-  display:inline-block; font-size:0.68rem; font-weight:700; letter-spacing:0.6px; color:#111111;
+  display:inline-block; font-size:0.66rem; font-weight:700; letter-spacing:0.6px; color:#111111;
   background:linear-gradient(135deg, #F3D574 0%, #D4A72C 100%); border:1px solid #9E740D;
-  border-radius:999px; padding:2px 9px; margin-left:6px; vertical-align:middle;
+  border-radius:999px; padding:2px 8px; margin-left:6px; vertical-align:middle;
 }
-.sub-title { font-size:1.12rem; font-weight:700; color:#111111; margin-bottom:0.15rem; }
-.sub-price { font-size:1.3rem; font-weight:700; color:#9A740E; margin-bottom:0.45rem; }
-.sub-desc { font-size:0.87rem; color:#222222; line-height:1.55; }
-.quota-strip { font-size:0.8rem; color:#4A4228; background:#FCF9F0; border:1px solid #EAD8A4; border-radius:10px; padding:6px 12px; margin-bottom:0.75rem; }
+.sub-title { font-size:1.06rem; font-weight:700; color:#111111; margin-bottom:0.15rem; }
+.sub-price { font-size:1.22rem; font-weight:700; color:#9A740E; margin-bottom:0.4rem; }
+.sub-desc { font-size:0.85rem; color:#222222; line-height:1.5; }
+.quota-strip { font-size:0.78rem; color:#4A4228; background:#FCF9F0; border:1px solid #EAD8A4; border-radius:10px; padding:6px 10px; margin-bottom:0.7rem; }
 
 /* MAIN BUTTONS & CHAT */
 .stMainBlockContainer div.stButton > button {
   background:linear-gradient(135deg, #F4DF95 0%, #E4BE53 60%, #D4A72C 100%) !important;
   color:#111111 !important; border:1px solid #B88B18 !important; border-radius:12px !important;
-  font-weight:600 !important; line-height:1.45 !important; box-shadow:0 2px 6px rgba(212,167,44,0.18) !important;
+  font-weight:600 !important; line-height:1.4 !important; box-shadow:0 2px 6px rgba(212,167,44,0.18) !important;
 }
 .stMainBlockContainer div.stButton > button:hover {
   background:linear-gradient(135deg, #F8E8AE 0%, #EBC864 60%, #DCB135 100%) !important;
@@ -618,49 +663,140 @@ div[data-testid="stVerticalBlock"]:has(span.crown-tx-anchor):not(:has(div[data-t
   border:1px solid #9E740D !important; color:#111111 !important; font-weight:700 !important;
   box-shadow:0 3px 10px rgba(212,167,44,0.34) !important;
 }
-.crown-welcome { text-align:center; padding:2.6rem 1rem 1.4rem 1rem; }
-.crown-welcome-slot { width:74px; height:74px; margin:0 auto 0.85rem auto; display:flex; justify-content:center; align-items:center; }
+.crown-welcome { text-align:center; padding:2rem 0.75rem 1.2rem 0.75rem; }
+.crown-welcome-slot { width:74px; height:74px; margin:0 auto 0.8rem auto; display:flex; justify-content:center; align-items:center; }
 @keyframes crownSlotFallbackReveal { to { opacity: 1; } }
 .crown-welcome-slot-delayed { opacity:0; animation:crownSlotFallbackReveal 0.12s linear 3.85s forwards; }
-.crown-welcome-sub { font-size:1rem; color:#4A4A4A; margin-bottom:1.4rem; line-height:1.5; }
-[data-testid="stChatMessage"] { background-color:#FFFFFF !important; color:#111111 !important; border:none !important; padding:0.85rem 0.25rem !important; line-height:1.6 !important; }
+.crown-welcome-sub { font-size:0.98rem; color:#4A4A4A; margin-bottom:1.2rem; line-height:1.5; }
+[data-testid="stChatMessage"] { background-color:#FFFFFF !important; color:#111111 !important; border:none !important; padding:0.75rem 0.25rem !important; line-height:1.6 !important; }
 [data-testid="stChatMessage"] p, [data-testid="stChatMessage"] li, [data-testid="stChatMessage"] span, [data-testid="stChatMessage"] h1, [data-testid="stChatMessage"] h2, [data-testid="stChatMessage"] h3 { color:#111111 !important; line-height:1.6 !important; }
-[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) { background-color:#FCF9F0 !important; border:1px solid #EFE4C4 !important; border-radius:16px !important; padding:0.85rem 1.15rem !important; margin:0.45rem 0 !important; }
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) { background-color:#FCF9F0 !important; border:1px solid #EFE4C4 !important; border-radius:16px !important; padding:0.8rem 1.05rem !important; margin:0.4rem 0 !important; }
 [data-testid="stChatMessageAvatarAssistant"] img, [data-testid="stChatMessageAvatarUser"] img { object-fit:contain !important; border-radius:50% !important; }
 
-/* BOTTOM COMPOSER (INNERMOST CONTAINER ONLY) */
+/* BOTTOM COMPOSER (SINGLE HORIZONTAL ROW ON ALL SCREENS) */
 div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-bottom-anchor)) {
   position:sticky !important; bottom:0 !important; background-color:#FFFFFF !important;
-  border-top:1px solid #F3ECD8 !important; padding:0.85rem 0 !important; margin-top:auto !important; z-index:99 !important;
+  border-top:1px solid #F3ECD8 !important; padding:0.7rem 0 calc(0.65rem + env(safe-area-inset-bottom, 0px)) 0 !important;
+  margin-top:auto !important; z-index:85 !important;
+}
+.st-key-crown_composer_row [data-testid="stHorizontalBlock"],
+div[data-testid="stVerticalBlock"]:has(span.crown-composer-row-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-composer-row-anchor)) [data-testid="stHorizontalBlock"] {
+  flex-direction:row !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  gap:6px !important;
+}
+.st-key-crown_composer_row [data-testid="stHorizontalBlock"] > [data-testid="column"]:nth-child(1),
+.st-key-crown_composer_row [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(1),
+div[data-testid="stVerticalBlock"]:has(span.crown-composer-row-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-composer-row-anchor)) [data-testid="stHorizontalBlock"] > [data-testid="column"]:nth-child(1),
+div[data-testid="stVerticalBlock"]:has(span.crown-composer-row-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-composer-row-anchor)) [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(1) {
+  flex:0 0 42px !important;
+  width:42px !important;
+  min-width:42px !important;
+}
+.st-key-crown_composer_row [data-testid="stHorizontalBlock"] > [data-testid="column"]:nth-child(2),
+.st-key-crown_composer_row [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2),
+div[data-testid="stVerticalBlock"]:has(span.crown-composer-row-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-composer-row-anchor)) [data-testid="stHorizontalBlock"] > [data-testid="column"]:nth-child(2),
+div[data-testid="stVerticalBlock"]:has(span.crown-composer-row-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-composer-row-anchor)) [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) {
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  width:auto !important;
+}
+.st-key-crown_composer_row [data-testid="stHorizontalBlock"] > [data-testid="column"]:nth-child(3),
+.st-key-crown_composer_row [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(3),
+div[data-testid="stVerticalBlock"]:has(span.crown-composer-row-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-composer-row-anchor)) [data-testid="stHorizontalBlock"] > [data-testid="column"]:nth-child(3),
+div[data-testid="stVerticalBlock"]:has(span.crown-composer-row-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-composer-row-anchor)) [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(3) {
+  flex:0 0 92px !important;
+  width:92px !important;
+  min-width:84px !important;
 }
 div[data-testid="stPopover"] > button {
-  width:44px !important; height:44px !important; min-height:44px !important; border-radius:12px !important;
+  width:42px !important; height:42px !important; min-height:42px !important; border-radius:12px !important;
   background:linear-gradient(135deg, #EDD074 0%, #D4A72C 60%, #C1921B 100%) !important;
-  border:1px solid #A87D12 !important; color:#111111 !important; font-size:1.1rem !important; font-weight:700 !important;
+  border:1px solid #A87D12 !important; color:#111111 !important; font-size:1.05rem !important; font-weight:700 !important;
   padding:0 !important; display:flex !important; align-items:center !important; justify-content:center !important;
 }
 div[data-testid="stPopover"] > button svg { display:none !important; }
 div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-bottom-anchor)) div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
   background:linear-gradient(135deg, #EDD074 0%, #D4A72C 60%, #C1921B 100%) !important;
-  border:1px solid #A87D12 !important; border-radius:12px !important; min-height:46px !important;
-  color:#111111 !important; font-weight:700 !important;
+  border:1px solid #A87D12 !important; border-radius:12px !important; min-height:42px !important;
+  color:#111111 !important; font-weight:700 !important; font-size:0.82rem !important;
 }
 div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-bottom-anchor)) div[data-testid="stSelectbox"] span,
 div[data-testid="stVerticalBlock"]:has(span.crown-bottom-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-bottom-anchor)) div[data-testid="stSelectbox"] svg { color:#111111 !important; fill:#111111 !important; }
-[data-testid="stPopoverBody"], div[data-baseweb="popover"] { z-index:99999 !important; }
+[data-testid="stPopoverBody"], div[data-baseweb="popover"] { z-index:99999 !important; max-width:92vw !important; }
 [data-testid="stPopoverBody"] {
-  background-color:#FFFFFF !important; border:1px solid #D4A72C !important; border-radius:14px !important; color:#111111 !important;
+  background-color:#FFFFFF !important; border:1px solid #D4A72C !important; border-radius:14px !important;
+  color:#111111 !important; max-height:70dvh !important; overflow-y:auto !important;
 }
 [data-testid="stPopoverBody"] p, [data-testid="stPopoverBody"] span, [data-testid="stPopoverBody"] label { color:#111111 !important; }
 [data-testid="stChatInput"] { background-color:#FFFFFF !important; border:1.5px solid #D4A72C !important; border-radius:14px !important; }
-[data-testid="stChatInput"] textarea { color:#111111 !important; background-color:#FFFFFF !important; }
+[data-testid="stChatInput"] textarea { color:#111111 !important; background-color:#FFFFFF !important; font-size:0.94rem !important; }
 [data-testid="stChatInputSubmitButton"] { background:linear-gradient(135deg, #EDD074 0%, #D4A72C 60%, #BE8F17 100%) !important; border:1px solid #A87D12 !important; border-radius:10px !important; }
 [data-testid="stChatInputSubmitButton"] svg { fill:#111111 !important; color:#111111 !important; }
-.attach-badge { display:inline-block; background:linear-gradient(135deg, #F5E2A1 0%, #E6C35A 100%); border:1px solid #C4961E; color:#111111; border-radius:8px; padding:4px 10px; font-size:0.82rem; font-weight:600; margin-bottom:6px; }
+.attach-badge { display:inline-block; background:linear-gradient(135deg, #F5E2A1 0%, #E6C35A 100%); border:1px solid #C4961E; color:#111111; border-radius:8px; padding:4px 10px; font-size:0.8rem; font-weight:600; margin-bottom:6px; }
 
-/* SPLASH OVERLAY */
-.crown-splash-bg { position:fixed; inset:0; background:#FFFFFF !important; z-index:9999998; pointer-events:none; will-change:opacity; }
-.crown-splash-anchor { position:fixed; left:50vw; top:50vh; width:74px; height:74px; margin-left:-37px; margin-top:-37px; z-index:9999999; pointer-events:none; will-change:transform; }
+/* MOBILE CHAT ADAPTATIONS */
+@media (max-width: 768px) {
+  .stMainBlockContainer, [data-testid="stAppViewBlockContainer"], .block-container {
+    padding-top:3.35rem !important;
+    padding-left:0.65rem !important;
+    padding-right:0.65rem !important;
+    padding-bottom:0.65rem !important;
+  }
+  /* Hide empty spacer column in Top Bar so Logo + Mode + Status fit cleanly on 1 row */
+  .st-key-crown_chat_topbar [data-testid="stHorizontalBlock"] > [data-testid="column"]:nth-child(3),
+  .st-key-crown_chat_topbar [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(3),
+  div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-topbar-anchor)) [data-testid="stHorizontalBlock"] > [data-testid="column"]:nth-child(3),
+  div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-topbar-anchor)) [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(3) {
+    display:none !important;
+  }
+  .st-key-crown_chat_topbar [data-testid="stHorizontalBlock"] > [data-testid="column"]:nth-child(1),
+  .st-key-crown_chat_topbar [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(1),
+  div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-topbar-anchor)) [data-testid="stHorizontalBlock"] > [data-testid="column"]:nth-child(1),
+  div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-topbar-anchor)) [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(1) {
+    flex:0 0 auto !important; width:auto !important; min-width:0 !important;
+  }
+  .st-key-crown_chat_topbar [data-testid="stHorizontalBlock"] > [data-testid="column"]:nth-child(2),
+  .st-key-crown_chat_topbar [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2),
+  div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-topbar-anchor)) [data-testid="stHorizontalBlock"] > [data-testid="column"]:nth-child(2),
+  div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-topbar-anchor)) [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) {
+    flex:1 1 auto !important; width:auto !important; min-width:0 !important;
+  }
+  .st-key-crown_chat_topbar [data-testid="stHorizontalBlock"] > [data-testid="column"]:nth-child(4),
+  .st-key-crown_chat_topbar [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(4),
+  div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-topbar-anchor)) [data-testid="stHorizontalBlock"] > [data-testid="column"]:nth-child(4),
+  div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-topbar-anchor)) [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(4) {
+    flex:0 0 auto !important; width:auto !important; min-width:82px !important;
+  }
+  div[data-testid="stVerticalBlock"]:has(span.crown-topbar-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-topbar-anchor)) div.stButton > button {
+    font-size:0.72rem !important;
+    padding:0.18rem 0.55rem !important;
+    min-height:30px !important;
+  }
+  .st-key-crown_composer_row [data-testid="stHorizontalBlock"] > [data-testid="column"]:nth-child(3),
+  .st-key-crown_composer_row [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(3),
+  div[data-testid="stVerticalBlock"]:has(span.crown-composer-row-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-composer-row-anchor)) [data-testid="stHorizontalBlock"] > [data-testid="column"]:nth-child(3),
+  div[data-testid="stVerticalBlock"]:has(span.crown-composer-row-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-composer-row-anchor)) [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(3) {
+    flex:0 0 78px !important;
+    width:78px !important;
+    min-width:74px !important;
+  }
+  .crown-welcome { padding:1.2rem 0.35rem 0.85rem 0.35rem; }
+  .sub-card, .sub-card-imperial { min-height:auto !important; }
+}
+
+/* SPLASH OVERLAY WITH MOBILE FAIL-SAFE */
+@keyframes crownSplashHardHide { to { opacity:0; visibility:hidden; pointer-events:none; } }
+.crown-splash-bg {
+  position:fixed; inset:0; background:#FFFFFF !important; z-index:9999998; pointer-events:none; will-change:opacity;
+  animation:crownSplashHardHide 0.25s ease 4.1s forwards;
+}
+.crown-splash-anchor {
+  position:fixed; left:50vw; top:50vh; width:74px; height:74px; margin-left:-37px; margin-top:-37px;
+  z-index:9999999; pointer-events:none; will-change:transform;
+  animation:crownSplashHardHide 0.25s ease 4.1s forwards;
+}
 .crown-splash-icon { position:relative; z-index:2; width:74px; height:74px; background:#FFFFFF; display:flex; align-items:center; justify-content:center; will-change:transform,opacity; }
 .crown-splash-glint-mask {
   position:absolute; inset:0; pointer-events:none; overflow:hidden;
@@ -704,6 +840,7 @@ if is_hologram_view:
       padding:0 !important;
       width:100vw !important;
       height:100vh !important;
+      height:100dvh !important;
     }
     #root, .stApp,
     [data-testid="stApp"],
@@ -719,6 +856,7 @@ if is_hologram_view:
       max-width:100vw !important;
       min-width:100vw !important;
       height:100vh !important;
+      height:100dvh !important;
       transform:none !important;
       filter:none !important;
       perspective:none !important;
@@ -745,6 +883,7 @@ if is_hologram_view:
       min-width:100vw !important;
       width:100vw !important;
       min-height:100vh !important;
+      min-height:100dvh !important;
       padding:0 !important;
       margin:0 !important;
       left:0 !important;
@@ -752,7 +891,7 @@ if is_hologram_view:
       contain:none !important;
     }
 
-    /* Guaranteed Full-Viewport 3D Hologram Iframe */
+    /* Full-Viewport 3D Hologram Iframe */
     [data-testid="stCustomComponentV1"] iframe:not([height="0"]),
     [data-testid="stIFrame"] iframe:not([height="0"]),
     iframe[title="st.iframe"]:not([height="0"]),
@@ -767,8 +906,9 @@ if is_hologram_view:
       min-width:100vw !important;
       max-width:100vw !important;
       height:100vh !important;
-      min-height:100vh !important;
-      max-height:100vh !important;
+      height:100dvh !important;
+      min-height:100dvh !important;
+      max-height:100dvh !important;
       border:0 !important;
       margin:0 !important;
       padding:0 !important;
@@ -779,7 +919,7 @@ if is_hologram_view:
       visibility:visible !important;
     }
 
-    /* Surgically Hide ONLY the 6 Feature Action Bridge Buttons (Never Parent Blocks) */
+    /* Surgically Hide ONLY the 6 Bridge Buttons (Never Parent Blocks) */
     .st-key-holo_act_img_btn,
     .st-key-holo_act_dr_btn,
     .st-key-holo_act_search_btn,
@@ -796,43 +936,86 @@ if is_hologram_view:
       pointer-events:none !important;
     }
 
-    /* Floating Glass Top HUD Bar Centered Over Hologram */
+    /* Compact Slim Glass Top Tier Bar — ALWAYS 1 Horizontal Row (Desktop & Mobile) */
     @keyframes holoHudDropIn {
-      from { opacity:0; transform:translate3d(-50%, -24px, 0); }
+      from { opacity:0; transform:translate3d(-50%, -18px, 0); }
       to { opacity:1; transform:translate3d(-50%, 0, 0); }
     }
     .st-key-crown_holo_hud_wrap,
     div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar):not(:has(div[data-testid="stVerticalBlock"] span.crown-holo-hud-bar)) {
       position:fixed !important;
-      top:14px !important;
+      top:calc(8px + env(safe-area-inset-top, 0px)) !important;
       left:50% !important;
       right:auto !important;
       transform:translate3d(-50%, 0, 0) !important;
       margin:0 !important;
       z-index:500 !important;
-      width:min(92vw, 620px) !important;
-      background:rgba(8, 14, 28, 0.78) !important;
-      backdrop-filter:blur(14px) !important;
-      -webkit-backdrop-filter:blur(14px) !important;
-      border:1px solid rgba(244, 212, 110, 0.5) !important;
+      width:min(94vw, 390px) !important;
+      background:rgba(8, 14, 28, 0.72) !important;
+      backdrop-filter:blur(12px) !important;
+      -webkit-backdrop-filter:blur(12px) !important;
+      border:1px solid rgba(244, 212, 110, 0.42) !important;
       border-radius:999px !important;
-      padding:6px 12px !important;
-      box-shadow:0 8px 30px rgba(0, 0, 0, 0.45), 0 0 18px rgba(116, 224, 255, 0.16) !important;
-      animation:holoHudDropIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+      padding:3px 6px !important;
+      gap:0 !important;
+      box-shadow:0 4px 18px rgba(0, 0, 0, 0.42), 0 0 12px rgba(116, 224, 255, 0.14) !important;
+      animation:holoHudDropIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+    }
+    .st-key-crown_holo_hud_wrap [data-testid="stElementContainer"],
+    div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar):not(:has(div[data-testid="stVerticalBlock"] span.crown-holo-hud-bar)) [data-testid="stElementContainer"] {
+      margin:0 !important;
+      padding:0 !important;
+    }
+    .st-key-crown_holo_hud_wrap [data-testid="stMarkdownContainer"],
+    div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar):not(:has(div[data-testid="stVerticalBlock"] span.crown-holo-hud-bar)) [data-testid="stMarkdownContainer"] {
+      height:0 !important;
+      overflow:hidden !important;
+      margin:0 !important;
+      padding:0 !important;
+    }
+    .st-key-crown_holo_hud_wrap [data-testid="stHorizontalBlock"],
+    div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar):not(:has(div[data-testid="stVerticalBlock"] span.crown-holo-hud-bar)) [data-testid="stHorizontalBlock"] {
+      display:flex !important;
+      flex-direction:row !important;
+      flex-wrap:nowrap !important;
+      align-items:center !important;
+      gap:4px !important;
+      width:100% !important;
+    }
+    .st-key-crown_holo_hud_wrap [data-testid="stHorizontalBlock"] > [data-testid="column"],
+    .st-key-crown_holo_hud_wrap [data-testid="stHorizontalBlock"] > [data-testid="stColumn"],
+    div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar):not(:has(div[data-testid="stVerticalBlock"] span.crown-holo-hud-bar)) [data-testid="stHorizontalBlock"] > [data-testid="column"],
+    div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar):not(:has(div[data-testid="stVerticalBlock"] span.crown-holo-hud-bar)) [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+      width:auto !important;
+      min-width:0 !important;
+      max-width:none !important;
+      flex:1 1 0% !important;
     }
     .st-key-crown_holo_hud_wrap div.stButton > button,
     div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar):not(:has(div[data-testid="stVerticalBlock"] span.crown-holo-hud-bar)) div.stButton > button {
       border-radius:999px !important;
-      min-height:36px !important;
-      padding:0.25rem 0.75rem !important;
-      font-size:0.82rem !important;
+      min-height:26px !important;
+      height:26px !important;
+      padding:0 6px !important;
+      font-size:0.7rem !important;
       font-weight:700 !important;
+      line-height:1 !important;
+      white-space:nowrap !important;
+      overflow:hidden !important;
+      text-overflow:ellipsis !important;
+    }
+    .st-key-crown_holo_hud_wrap div.stButton > button p,
+    div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar):not(:has(div[data-testid="stVerticalBlock"] span.crown-holo-hud-bar)) div.stButton > button p {
+      font-size:0.7rem !important;
+      line-height:1 !important;
+      margin:0 !important;
+      white-space:nowrap !important;
     }
     .st-key-crown_holo_hud_wrap div.stButton > button[kind="secondary"],
     div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar):not(:has(div[data-testid="stVerticalBlock"] span.crown-holo-hud-bar)) div.stButton > button[kind="secondary"] {
-      background:rgba(16, 26, 48, 0.78) !important;
+      background:rgba(16, 26, 48, 0.72) !important;
       color:#EAF6FF !important;
-      border:1px solid rgba(132, 232, 255, 0.45) !important;
+      border:1px solid rgba(132, 232, 255, 0.36) !important;
       box-shadow:none !important;
     }
     .st-key-crown_holo_hud_wrap div.stButton > button[kind="secondary"]:hover,
@@ -842,16 +1025,34 @@ if is_hologram_view:
       color:#FFFFFF !important;
     }
 
-    /* Floating Upgrade Modal Over Fullscreen Hologram */
+    @media (max-width: 480px) {
+      .st-key-crown_holo_hud_wrap,
+      div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar):not(:has(div[data-testid="stVerticalBlock"] span.crown-holo-hud-bar)) {
+        width:min(96vw, 355px) !important;
+        padding:3px 5px !important;
+      }
+      .st-key-crown_holo_hud_wrap div.stButton > button,
+      .st-key-crown_holo_hud_wrap div.stButton > button p,
+      div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar):not(:has(div[data-testid="stVerticalBlock"] span.crown-holo-hud-bar)) div.stButton > button,
+      div[data-testid="stVerticalBlock"]:has(span.crown-holo-hud-bar):not(:has(div[data-testid="stVerticalBlock"] span.crown-holo-hud-bar)) div.stButton > button p {
+        font-size:0.64rem !important;
+        min-height:24px !important;
+        height:24px !important;
+        padding:0 4px !important;
+      }
+    }
+
+    /* Floating Upgrade Modal Over Fullscreen Hologram (Mobile Safe) */
     .st-key-crown_mode_panel_wrap,
     div[data-testid="stVerticalBlock"]:has(span.crown-mode-dropdown-anchor):not(:has(div[data-testid="stVerticalBlock"] span.crown-mode-dropdown-anchor)) {
       position:fixed !important;
-      top:76px !important;
+      top:calc(48px + env(safe-area-inset-top, 0px)) !important;
       left:50% !important;
       transform:translateX(-50%) !important;
-      width:min(94vw, 840px) !important;
-      max-height:calc(100vh - 96px) !important;
+      width:min(94vw, 800px) !important;
+      max-height:calc(100dvh - 64px) !important;
       overflow-y:auto !important;
+      -webkit-overflow-scrolling:touch !important;
       z-index:650 !important;
       box-shadow:0 18px 50px rgba(0, 0, 0, 0.65) !important;
     }
@@ -867,7 +1068,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no" />
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&subset=vietnamese&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
@@ -890,7 +1091,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
     touch-action: none;
     opacity: 1;
     transform: scale(1);
-    animation: holoStageReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: holoStageReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   #holo-root.holo-instant {
     animation: none !important;
@@ -902,7 +1103,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
     opacity: 0 !important;
     transform: scale(0.84) !important;
     filter: blur(5px) !important;
-    transition: opacity 0.48s cubic-bezier(0.4, 0, 0.2, 1), transform 0.52s cubic-bezier(0.4, 0, 0.2, 1), filter 0.48s ease !important;
+    transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1), transform 0.48s cubic-bezier(0.4, 0, 0.2, 1), filter 0.45s ease !important;
   }
   #holo-root:active { cursor: grabbing; }
 
@@ -920,16 +1121,16 @@ HOLOGRAM_3D_TEMPLATE = r"""
     position: absolute; inset: 0; z-index: 2; pointer-events: none;
     background: repeating-linear-gradient(
       180deg,
-      rgba(255,255,255,0.025) 0px,
-      rgba(255,255,255,0.025) 1px,
+      rgba(255,255,255,0.022) 0px,
+      rgba(255,255,255,0.022) 1px,
       transparent 2px,
       transparent 4px
     );
   }
   .holo-laser {
-    position: absolute; left: 0; right: 0; height: 110px; top: -120px; z-index: 3; pointer-events: none;
-    background: linear-gradient(180deg, transparent 0%, rgba(124,232,255,0.12) 48%, rgba(255,224,130,0.2) 52%, transparent 100%);
-    animation: laserSweep 5.8s linear infinite;
+    position: absolute; left: 0; right: 0; height: 96px; top: -110px; z-index: 3; pointer-events: none;
+    background: linear-gradient(180deg, transparent 0%, rgba(124,232,255,0.1) 48%, rgba(255,224,130,0.16) 52%, transparent 100%);
+    animation: laserSweep 6s linear infinite;
   }
   @keyframes laserSweep {
     0% { transform: translateY(0); opacity: 0; }
@@ -955,127 +1156,174 @@ HOLOGRAM_3D_TEMPLATE = r"""
     cursor: pointer;
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 7px 13px 7px 10px;
+    gap: 6px;
+    padding: 5px 10px 5px 8px;
     border-radius: 999px;
-    background: rgba(10, 18, 34, 0.76);
-    border: 1.2px solid rgba(128, 232, 255, 0.58);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(10, 18, 34, 0.72);
+    border: 1.1px solid rgba(128, 232, 255, 0.54);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
     color: #F6FAFF;
     white-space: nowrap;
-    box-shadow: 0 0 18px rgba(96, 220, 255, 0.25), inset 0 0 12px rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 14px rgba(96, 220, 255, 0.22), inset 0 0 8px rgba(255, 255, 255, 0.05);
     transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     will-change: transform, opacity;
   }
   .holo-node.feature-node {
-    background: rgba(16, 24, 46, 0.84);
-    border-width: 1.45px;
-    padding: 8px 15px 8px 11px;
+    background: rgba(16, 24, 46, 0.8);
+    border-width: 1.3px;
+    padding: 6px 11px 6px 9px;
   }
   .holo-node:hover, .holo-node.selected {
     border-color: #FFE082;
-    box-shadow: 0 0 26px rgba(255, 218, 102, 0.65), inset 0 0 14px rgba(255, 224, 130, 0.22);
+    box-shadow: 0 0 22px rgba(255, 218, 102, 0.6), inset 0 0 10px rgba(255, 224, 130, 0.2);
   }
-  .holo-node.state-on { border-color: rgba(246, 212, 104, 0.9); }
-  .holo-node.state-ready { border-color: rgba(114, 230, 255, 0.8); }
-  .holo-node.state-off { border-color: rgba(148, 163, 184, 0.55); background: rgba(14, 18, 30, 0.72); }
-  .holo-node.state-locked { border-color: rgba(175, 184, 200, 0.48); background: rgba(16, 18, 26, 0.7); }
+  .holo-node.state-on { border-color: rgba(246, 212, 104, 0.88); }
+  .holo-node.state-ready { border-color: rgba(114, 230, 255, 0.76); }
+  .holo-node.state-off { border-color: rgba(148, 163, 184, 0.52); background: rgba(14, 18, 30, 0.68); }
+  .holo-node.state-locked { border-color: rgba(175, 184, 200, 0.45); background: rgba(16, 18, 26, 0.68); }
 
-  .node-orb { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-  .state-on .node-orb { background: #FFD86B; box-shadow: 0 0 10px #FFD86B, 0 0 16px #FFAE00; }
-  .state-ready .node-orb { background: #6EEBFF; box-shadow: 0 0 10px #6EEBFF; }
-  .state-off .node-orb { background: #64748B; box-shadow: 0 0 6px rgba(148,163,184,0.5); }
-  .state-locked .node-orb { background: #94A3B8; box-shadow: 0 0 6px #94A3B8; }
+  .node-orb { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .state-on .node-orb { background: #FFD86B; box-shadow: 0 0 8px #FFD86B, 0 0 14px #FFAE00; }
+  .state-ready .node-orb { background: #6EEBFF; box-shadow: 0 0 8px #6EEBFF; }
+  .state-off .node-orb { background: #64748B; box-shadow: 0 0 5px rgba(148,163,184,0.45); }
+  .state-locked .node-orb { background: #94A3B8; box-shadow: 0 0 5px #94A3B8; }
 
-  .node-text { display: flex; flex-direction: column; line-height: 1.15; }
-  .node-title { font-size: 12px; font-weight: 700; letter-spacing: 0.2px; color: #FFFFFF; }
-  .node-val { font-size: 11px; font-weight: 600; color: #9DEFFF; margin-top: 1px; }
+  .node-text { display: flex; flex-direction: column; line-height: 1.12; }
+  .node-title { font-size: 11px; font-weight: 700; letter-spacing: 0.15px; color: #FFFFFF; }
+  .node-val { font-size: 10px; font-weight: 600; color: #9DEFFF; margin-top: 1px; }
   .state-on .node-val { color: #FFE184; }
   .state-off .node-val { color: #94A3B8; }
   .state-locked .node-val { color: #CBD5E1; }
 
+  /* Compact Non-Intrusive HUD */
   .hud-preview-banner {
-    position: absolute; top: 76px; left: 50%; transform: translateX(-50%);
+    position: absolute; top: 46px; left: 50%; transform: translateX(-50%);
     z-index: 30; pointer-events: none;
-    font-size: 11.5px; font-weight: 600; color: #FFE699;
-    background: rgba(14, 20, 38, 0.74);
-    border: 1px solid rgba(246, 212, 104, 0.55);
-    padding: 5px 14px; border-radius: 999px; backdrop-filter: blur(8px);
+    font-size: 10.5px; font-weight: 600; color: #FFE699;
+    background: rgba(14, 20, 38, 0.68);
+    border: 1px solid rgba(246, 212, 104, 0.45);
+    padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(6px);
+    white-space: nowrap;
     display: none;
   }
   .hud-preview-banner.show { display: block; }
 
   .hud-top-left {
-    position: absolute; top: 76px; left: 20px; z-index: 30; pointer-events: none;
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    position: absolute; top: 12px; left: 14px; z-index: 30; pointer-events: none;
+    display: flex; align-items: center; gap: 6px;
   }
   .hud-pill {
-    font-size: 11px; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase;
-    padding: 5px 12px; border-radius: 999px;
-    color: #FFF7DC; background: rgba(8, 12, 22, 0.66);
-    border: 1px solid rgba(244, 212, 110, 0.55);
-    backdrop-filter: blur(8px);
-    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase;
+    padding: 4px 9px; border-radius: 999px;
+    color: #FFF7DC; background: rgba(8, 12, 22, 0.62);
+    border: 1px solid rgba(244, 212, 110, 0.42);
+    backdrop-filter: blur(6px);
+    display: inline-flex; align-items: center; gap: 5px;
+    white-space: nowrap;
   }
   .hud-pill.mode-features {
-    border-color: rgba(114, 234, 255, 0.88);
+    border-color: rgba(114, 234, 255, 0.82);
     color: #C7F8FF;
-    box-shadow: 0 0 14px rgba(114, 234, 255, 0.3);
+    box-shadow: 0 0 10px rgba(114, 234, 255, 0.25);
   }
   .live-dot {
-    width: 7px; height: 7px; border-radius: 50%; background: #42F5A4;
-    box-shadow: 0 0 10px #42F5A4;
+    width: 6px; height: 6px; border-radius: 50%; background: #42F5A4;
+    box-shadow: 0 0 8px #42F5A4; flex-shrink: 0;
   }
-  .live-dot.warn { background: #FF8A65; box-shadow: 0 0 10px #FF8A65; }
+  .live-dot.warn { background: #FF8A65; box-shadow: 0 0 8px #FF8A65; }
 
-  .hud-top-right {
-    position: absolute; top: 76px; right: 20px; z-index: 30;
-    display: flex; gap: 7px; flex-wrap: wrap; justify-content: flex-end;
+  .hud-controls {
+    position: absolute; top: 10px; right: 14px; z-index: 34;
+    display: flex; gap: 5px; align-items: center; flex-wrap: nowrap;
   }
   .hud-btn {
-    cursor: pointer; font-family: inherit; font-size: 11.5px; font-weight: 700;
-    padding: 6px 13px; border-radius: 999px;
-    color: #FFF8E1; background: rgba(12, 18, 32, 0.78);
-    border: 1px solid rgba(132, 232, 255, 0.54);
+    cursor: pointer; font-family: inherit; font-size: 10.5px; font-weight: 700;
+    padding: 5px 10px; border-radius: 999px;
+    color: #FFF8E1; background: rgba(12, 18, 32, 0.72);
+    border: 1px solid rgba(132, 232, 255, 0.45);
     backdrop-filter: blur(8px);
+    white-space: nowrap;
     transition: all 0.2s ease;
   }
   .hud-btn:hover { border-color: #FFE082; background: rgba(212, 167, 44, 0.28); }
   .hud-btn.btn-features-active {
-    background: linear-gradient(125deg, rgba(246, 212, 104, 0.94) 0%, rgba(122, 234, 255, 0.9) 100%);
+    background: linear-gradient(125deg, rgba(246, 212, 104, 0.92) 0%, rgba(122, 234, 255, 0.88) 100%);
     border-color: #FFF3B0;
     color: #0B1120;
-    box-shadow: 0 0 18px rgba(122, 234, 255, 0.55), 0 0 12px rgba(246, 212, 104, 0.45);
+    box-shadow: 0 0 14px rgba(122, 234, 255, 0.45), 0 0 10px rgba(246, 212, 104, 0.35);
   }
 
   .hud-bottom-left {
-    position: absolute; bottom: 18px; left: 20px; z-index: 30; pointer-events: none;
-    font-size: 11.5px; color: rgba(226, 242, 255, 0.84);
-    background: rgba(8, 12, 22, 0.62);
-    border: 1px solid rgba(130, 225, 255, 0.34);
-    padding: 6px 14px; border-radius: 999px; backdrop-filter: blur(6px);
+    position: absolute; bottom: 12px; left: 14px; z-index: 30; pointer-events: none;
+    font-size: 10.5px; color: rgba(226, 242, 255, 0.78);
+    background: rgba(8, 12, 22, 0.56);
+    border: 1px solid rgba(130, 225, 255, 0.28);
+    padding: 4px 11px; border-radius: 999px; backdrop-filter: blur(6px);
   }
 
   .hud-inspector {
-    position: absolute; bottom: 18px; right: 20px; z-index: 32;
-    max-width: 320px; padding: 12px 15px; border-radius: 15px;
+    position: absolute; bottom: 14px; right: 14px; z-index: 36;
+    max-width: 285px; padding: 10px 13px; border-radius: 14px;
     background: rgba(8, 13, 25, 0.88);
-    border: 1.3px solid rgba(244, 212, 110, 0.78);
+    border: 1.2px solid rgba(244, 212, 110, 0.72);
     backdrop-filter: blur(12px);
     color: #FFFFFF;
-    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.48);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
     display: none;
   }
   .hud-inspector.show { display: block; }
-  .insp-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 4px; }
-  .insp-title { font-size: 13.5px; font-weight: 800; color: #FFE184; }
+  .insp-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 3px; }
+  .insp-title { font-size: 12.5px; font-weight: 800; color: #FFE184; }
+  .insp-right { display: flex; align-items: center; gap: 6px; }
   .insp-badge {
-    font-size: 9.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
-    background: rgba(124, 232, 255, 0.2); border: 1px solid rgba(124, 232, 255, 0.65); color: #C9F7FF;
+    font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+    background: rgba(124, 232, 255, 0.2); border: 1px solid rgba(124, 232, 255, 0.6); color: #C9F7FF;
   }
-  .insp-val { font-size: 12.5px; font-weight: 700; color: #FFFFFF; margin-bottom: 3px; }
-  .insp-desc { font-size: 11.5px; color: rgba(232, 240, 255, 0.84); line-height: 1.45; }
+  .insp-close {
+    cursor: pointer; background: transparent; border: none; color: #CBD5E1;
+    font-size: 14px; line-height: 1; padding: 0 2px; font-weight: 700;
+  }
+  .insp-close:hover { color: #FFFFFF; }
+  .insp-val { font-size: 11.5px; font-weight: 700; color: #FFFFFF; margin-bottom: 2px; }
+  .insp-desc { font-size: 10.5px; color: rgba(232, 240, 255, 0.84); line-height: 1.4; }
+
+  /* MOBILE & TABLET LAYOUT — ZERO OVERLAP, MAX HOLOGRAM VISIBILITY */
+  @media (max-width: 820px) {
+    .hud-top-left {
+      top: 44px; left: 50%; transform: translateX(-50%);
+      justify-content: center; gap: 5px;
+    }
+    .hud-pill { font-size: 9px; padding: 3px 8px; }
+    .hud-preview-banner { top: 70px; font-size: 9.5px; padding: 2px 8px; }
+
+    /* Move action controls to a sleek bottom dock for thumb reach & clear center */
+    .hud-controls {
+      top: auto; right: auto;
+      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      left: 50%; transform: translateX(-50%);
+      background: rgba(8, 14, 28, 0.72);
+      border: 1px solid rgba(132, 232, 255, 0.34);
+      padding: 4px 6px; border-radius: 999px;
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      gap: 4px; max-width: 96vw;
+    }
+    .hud-btn { font-size: 10px; padding: 4px 8px; border-color: rgba(132, 232, 255, 0.35); }
+    .hud-bottom-left { display: none; }
+
+    .hud-inspector {
+      bottom: calc(52px + env(safe-area-inset-bottom, 0px));
+      right: auto; left: 50%; transform: translateX(-50%);
+      width: min(92vw, 310px); max-width: 92vw;
+      padding: 9px 12px;
+    }
+
+    .holo-node { padding: 4px 7px 4px 6px; gap: 5px; }
+    .holo-node.feature-node { padding: 4px 8px 4px 6px; }
+    .node-orb { width: 6.5px; height: 6.5px; }
+    .node-title { font-size: 9.5px; }
+    .node-val { font-size: 8.5px; }
+  }
 </style>
 </head>
 <body>
@@ -1092,10 +1340,9 @@ HOLOGRAM_3D_TEMPLATE = r"""
 
   <div class="hud-top-left">
     <div class="hud-pill"><span id="hud-dot" class="live-dot"></span><span id="hud-engine"></span></div>
-    <div class="hud-pill" id="hud-tier"></div>
     <div class="hud-pill" id="hud-orbit-mode"></div>
   </div>
-  <div class="hud-top-right">
+  <div class="hud-controls">
     <button type="button" class="hud-btn" id="btn-features"></button>
     <button type="button" class="hud-btn" id="btn-pause"></button>
     <button type="button" class="hud-btn" id="btn-reset"></button>
@@ -1106,7 +1353,10 @@ HOLOGRAM_3D_TEMPLATE = r"""
   <div class="hud-inspector" id="hud-inspector">
     <div class="insp-head">
       <span class="insp-title" id="insp-title"></span>
-      <span class="insp-badge" id="insp-badge"></span>
+      <div class="insp-right">
+        <span class="insp-badge" id="insp-badge"></span>
+        <button type="button" class="insp-close" id="insp-close" aria-label="Close">×</button>
+      </div>
     </div>
     <div class="insp-val" id="insp-val"></div>
     <div class="insp-desc" id="insp-desc"></div>
@@ -1127,7 +1377,6 @@ HOLOGRAM_3D_TEMPLATE = r"""
     pDoc = pWin && pWin.document ? pWin.document : null;
   } catch (e) {}
 
-  // Restore persisted hologram state across Streamlit reruns (keeps Features mode & camera angle)
   let persisted = null;
   try {
     if (pWin && pWin.__crownHoloState && pWin.__crownHoloState.initialized) {
@@ -1142,10 +1391,10 @@ HOLOGRAM_3D_TEMPLATE = r"""
   let orbitMode = (persisted && persisted.orbitMode === 'features') ? 'features' : 'status';
   let camYaw = persisted ? persisted.camYaw : -0.32;
   let camPitch = persisted ? persisted.camPitch : -0.22;
-  let velYaw = persisted ? 0 : 0.022;
+  let velYaw = persisted ? 0 : 0.02;
   let velPitch = 0;
-  let camDist = persisted ? persisted.targetDist : 760;
-  let targetDist = persisted ? persisted.targetDist : 560;
+  let camDist = persisted ? persisted.targetDist : 740;
+  let targetDist = persisted ? persisted.targetDist : 570;
   let paused = persisted ? !!persisted.paused : false;
   let selectedId = persisted ? persisted.selectedId : null;
   let introReveal = persisted ? 1 : 0;
@@ -1168,7 +1417,6 @@ HOLOGRAM_3D_TEMPLATE = r"""
   }
   saveState();
 
-  // Safely hide ONLY the 6 hidden action bridge buttons in parent DOM (fallback for older Streamlit)
   function hideBridgeButtons() {
     try {
       if (!pDoc) return;
@@ -1190,12 +1438,28 @@ HOLOGRAM_3D_TEMPLATE = r"""
     } catch (e) {}
   }
 
+  function getParentViewport() {
+    let vw = window.innerWidth || 1200;
+    let vh = window.innerHeight || 800;
+    try {
+      if (pWin) {
+        if (pWin.visualViewport) {
+          vw = pWin.visualViewport.width || pWin.innerWidth || vw;
+          vh = pWin.visualViewport.height || pWin.innerHeight || vh;
+        } else {
+          vw = pWin.innerWidth || (pDoc && pDoc.documentElement ? pDoc.documentElement.clientWidth : vw);
+          vh = pWin.innerHeight || (pDoc && pDoc.documentElement ? pDoc.documentElement.clientHeight : vh);
+        }
+      }
+    } catch (e) {}
+    return { vw: Math.max(300, Math.round(vw)), vh: Math.max(320, Math.round(vh)) };
+  }
+
   function pinIframeToViewport() {
     try {
       const fe = window.frameElement;
       if (!fe || !pWin || !pDoc) return;
-      const vw = Math.max(320, Math.round(pWin.innerWidth || pDoc.documentElement.clientWidth || 1200));
-      const vh = Math.max(320, Math.round(pWin.innerHeight || pDoc.documentElement.clientHeight || 800));
+      const vp = getParentViewport();
 
       let p = fe.parentElement;
       while (p && p !== pDoc.body) {
@@ -1212,12 +1476,12 @@ HOLOGRAM_3D_TEMPLATE = r"""
       fe.style.setProperty('left', '0px', 'important');
       fe.style.setProperty('right', '0px', 'important');
       fe.style.setProperty('bottom', '0px', 'important');
-      fe.style.setProperty('width', vw + 'px', 'important');
-      fe.style.setProperty('min-width', vw + 'px', 'important');
-      fe.style.setProperty('max-width', vw + 'px', 'important');
-      fe.style.setProperty('height', vh + 'px', 'important');
-      fe.style.setProperty('min-height', vh + 'px', 'important');
-      fe.style.setProperty('max-height', vh + 'px', 'important');
+      fe.style.setProperty('width', vp.vw + 'px', 'important');
+      fe.style.setProperty('min-width', vp.vw + 'px', 'important');
+      fe.style.setProperty('max-width', vp.vw + 'px', 'important');
+      fe.style.setProperty('height', vp.vh + 'px', 'important');
+      fe.style.setProperty('min-height', vp.vh + 'px', 'important');
+      fe.style.setProperty('max-height', vp.vh + 'px', 'important');
       fe.style.setProperty('margin', '0px', 'important');
       fe.style.setProperty('padding', '0px', 'important');
       fe.style.setProperty('border', '0px', 'important');
@@ -1245,7 +1509,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
           curtain.classList.add('fade-out');
           setTimeout(function() {
             if (curtain.parentNode) curtain.parentNode.removeChild(curtain);
-          }, 680);
+          }, 620);
         }
       }
     } catch (e) {}
@@ -1261,7 +1525,6 @@ HOLOGRAM_3D_TEMPLATE = r"""
     return null;
   }
 
-  // Smooth Exit Hologram -> Chat Transition
   function runExitTransition(triggerBtnOrMarker) {
     if (!pWin || !pDoc) return;
     if (pWin.__crownExitRunning) return;
@@ -1286,13 +1549,13 @@ HOLOGRAM_3D_TEMPLATE = r"""
       exitStyle.textContent =
         '#crown-holo-exit-curtain {' +
           'position:fixed !important; inset:0 !important; top:0 !important; left:0 !important;' +
-          'width:100vw !important; height:100vh !important; z-index:9999992 !important;' +
+          'width:100vw !important; height:100dvh !important; z-index:9999992 !important;' +
           'pointer-events:all !important;' +
           'background:radial-gradient(circle at 50% 48%, #FFFDF6 0%, #FFFFFF 65%, #FAF5E4 100%) !important;' +
-          'opacity:0; transition:opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;' +
+          'opacity:0; transition:opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;' +
         '}' +
         '#crown-holo-exit-curtain.light-on { opacity:1 !important; }' +
-        '#crown-holo-exit-curtain.fade-out { opacity:0 !important; pointer-events:none !important; transition:opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important; }';
+        '#crown-holo-exit-curtain.fade-out { opacity:0 !important; pointer-events:none !important; transition:opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1) !important; }';
 
       root.classList.add('holo-exiting');
 
@@ -1303,9 +1566,9 @@ HOLOGRAM_3D_TEMPLATE = r"""
         hudBar.animate(
           [
             { transform: 'translate3d(-50%, 0, 0)', opacity: 1 },
-            { transform: 'translate3d(-50%, -86px, 0)', opacity: 0 }
+            { transform: 'translate3d(-50%, -70px, 0)', opacity: 0 }
           ],
-          { duration: 400, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
+          { duration: 380, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
         );
       }
       const modalBox =
@@ -1317,7 +1580,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
             { transform: 'translate3d(-50%, 0, 0)', opacity: 1 },
             { transform: 'translate3d(-50%, -40px, 0)', opacity: 0 }
           ],
-          { duration: 350, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
+          { duration: 320, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
         );
       }
 
@@ -1327,7 +1590,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
         curtain.id = 'crown-holo-exit-curtain';
         pDoc.body.appendChild(curtain);
       }
-      setTimeout(function() { curtain.classList.add('light-on'); }, 140);
+      setTimeout(function() { curtain.classList.add('light-on'); }, 120);
 
       setTimeout(function() {
         pWin.__crownExitBypass = true;
@@ -1340,22 +1603,21 @@ HOLOGRAM_3D_TEMPLATE = r"""
           btn = findParentButtonByText('← Chat');
         }
         if (btn) btn.click();
-      }, 560);
+      }, 520);
 
       setTimeout(function() {
         if (pWin) pWin.__crownExitRunning = false;
         const c = pDoc ? pDoc.getElementById('crown-holo-exit-curtain') : null;
         if (c) {
           c.classList.add('fade-out');
-          setTimeout(function() { if (c.parentNode) c.parentNode.removeChild(c); }, 600);
+          setTimeout(function() { if (c.parentNode) c.parentNode.removeChild(c); }, 550);
         }
-      }, 4500);
+      }, 4200);
     } catch (e) {
       if (pWin) pWin.__crownExitRunning = false;
     }
   }
 
-  // Intercept "← Chat" click for smooth exit choreography
   try {
     if (pWin && pDoc) {
       if (pWin.__crownExitClickHandler) {
@@ -1386,7 +1648,6 @@ HOLOGRAM_3D_TEMPLATE = r"""
 
   const hudEngine = document.getElementById('hud-engine');
   const hudDot = document.getElementById('hud-dot');
-  const hudTier = document.getElementById('hud-tier');
   const hudOrbitMode = document.getElementById('hud-orbit-mode');
   const hudHint = document.getElementById('hud-hint');
   const hudPreview = document.getElementById('hud-preview');
@@ -1395,9 +1656,8 @@ HOLOGRAM_3D_TEMPLATE = r"""
   const btnReset = document.getElementById('btn-reset');
   const btnFull = document.getElementById('btn-full');
 
-  hudEngine.textContent = DATA.engineLabel;
+  hudEngine.textContent = DATA.engineLabel + ' · ' + String(DATA.tier || 'STANDARD').toUpperCase();
   if (!DATA.engineOk) hudDot.classList.add('warn');
-  hudTier.textContent = 'TIER · ' + String(DATA.tier || 'STANDARD').toUpperCase();
   btnPause.textContent = paused ? DATA.resumeLabel : DATA.pauseLabel;
   btnReset.textContent = DATA.resetLabel;
   btnFull.textContent = DATA.fullLabel;
@@ -1421,13 +1681,24 @@ HOLOGRAM_3D_TEMPLATE = r"""
   const inspBadge = document.getElementById('insp-badge');
   const inspVal = document.getElementById('insp-val');
   const inspDesc = document.getElementById('insp-desc');
+  const inspClose = document.getElementById('insp-close');
+
+  if (inspClose) {
+    inspClose.addEventListener('click', function(e) {
+      e.stopPropagation();
+      selectedId = null;
+      inspector.classList.remove('show');
+      nodeEls.forEach(function(item) { item.classList.remove('selected'); });
+      saveState();
+    });
+  }
 
   const PALETTES = {
     standard: {
       orbit: 'rgba(116, 228, 255, 0.34)',
       orbitFront: 'rgba(130, 236, 255, 0.62)',
-      bond: 'rgba(124, 232, 255, 0.36)',
-      beam: 'rgba(244, 212, 110, 0.28)',
+      bond: 'rgba(124, 232, 255, 0.34)',
+      beam: 'rgba(244, 212, 110, 0.26)',
       wire: 'rgba(142, 240, 255, 0.85)',
       glowA: 'rgba(110, 228, 255, 0.38)',
       glowB: 'rgba(244, 206, 92, 0.24)',
@@ -1439,8 +1710,8 @@ HOLOGRAM_3D_TEMPLATE = r"""
     royal: {
       orbit: 'rgba(164, 134, 255, 0.36)',
       orbitFront: 'rgba(244, 212, 110, 0.68)',
-      bond: 'rgba(176, 146, 255, 0.42)',
-      beam: 'rgba(246, 212, 108, 0.32)',
+      bond: 'rgba(176, 146, 255, 0.4)',
+      beam: 'rgba(246, 212, 108, 0.3)',
       wire: 'rgba(246, 216, 120, 0.9)',
       glowA: 'rgba(156, 112, 255, 0.42)',
       glowB: 'rgba(246, 208, 92, 0.32)',
@@ -1452,8 +1723,8 @@ HOLOGRAM_3D_TEMPLATE = r"""
     imperial: {
       orbit: 'rgba(244, 204, 86, 0.36)',
       orbitFront: 'rgba(255, 224, 124, 0.76)',
-      bond: 'rgba(248, 212, 102, 0.44)',
-      beam: 'rgba(128, 234, 255, 0.32)',
+      bond: 'rgba(248, 212, 102, 0.42)',
+      beam: 'rgba(128, 234, 255, 0.3)',
       wire: 'rgba(255, 238, 172, 0.95)',
       glowA: 'rgba(252, 210, 84, 0.44)',
       glowB: 'rgba(116, 232, 255, 0.26)',
@@ -1473,7 +1744,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
     pinIframeToViewport();
     hideBridgeButtons();
     const r = root.getBoundingClientRect();
-    W = Math.max(320, Math.round(r.width || window.innerWidth || 1200));
+    W = Math.max(300, Math.round(r.width || window.innerWidth || 1200));
     H = Math.max(320, Math.round(r.height || window.innerHeight || 800));
     [cvBack, cvCrown, cvFront].forEach(function(c) {
       c.width = Math.round(W * DPR);
@@ -1487,24 +1758,52 @@ HOLOGRAM_3D_TEMPLATE = r"""
   setTimeout(resize, 160);
   setTimeout(resize, 450);
   window.addEventListener('resize', resize);
-  try { if (pWin) pWin.addEventListener('resize', resize); } catch (e) {}
+  try {
+    if (pWin) {
+      pWin.addEventListener('resize', resize);
+      if (pWin.visualViewport) pWin.visualViewport.addEventListener('resize', resize);
+    }
+  } catch (e) {}
   if (typeof ResizeObserver !== 'undefined') {
     new ResizeObserver(resize).observe(root);
   }
 
+  // Pointer Drag + 2-Finger Pinch Zoom for Mobile
+  const activePointers = new Map();
   let isDragging = false;
   let lastX = 0;
   let lastY = 0;
+  let lastPinchDist = 0;
 
   root.addEventListener('pointerdown', function(e) {
     if (e.target.closest('.hud-btn') || e.target.closest('.hud-inspector') || e.target.closest('.holo-node')) return;
-    isDragging = true;
-    lastX = e.clientX;
-    lastY = e.clientY;
-    velYaw = 0;
-    velPitch = 0;
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (activePointers.size === 1) {
+      isDragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      velYaw = 0;
+      velPitch = 0;
+    } else if (activePointers.size === 2) {
+      isDragging = false;
+      const pts = Array.from(activePointers.values());
+      lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    }
   });
   window.addEventListener('pointermove', function(e) {
+    if (!activePointers.has(e.pointerId)) return;
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (activePointers.size === 2) {
+      const pts = Array.from(activePointers.values());
+      const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      if (lastPinchDist > 0) {
+        targetDist = Math.max(360, Math.min(880, targetDist - (dist - lastPinchDist) * 1.4));
+        saveState();
+      }
+      lastPinchDist = dist;
+      return;
+    }
     if (!isDragging) return;
     const dx = e.clientX - lastX;
     const dy = e.clientY - lastY;
@@ -1516,17 +1815,22 @@ HOLOGRAM_3D_TEMPLATE = r"""
     camPitch = Math.max(-1.42, Math.min(1.42, camPitch + velPitch));
     saveState();
   });
-  function stopDrag() {
-    if (isDragging) saveState();
-    isDragging = false;
+  function stopPointer(e) {
+    if (e && e.pointerId !== undefined) activePointers.delete(e.pointerId);
+    else activePointers.clear();
+    if (activePointers.size < 2) lastPinchDist = 0;
+    if (activePointers.size === 0) {
+      if (isDragging) saveState();
+      isDragging = false;
+    }
   }
-  window.addEventListener('pointerup', stopDrag);
-  window.addEventListener('pointercancel', stopDrag);
-  window.addEventListener('blur', stopDrag);
+  window.addEventListener('pointerup', stopPointer);
+  window.addEventListener('pointercancel', stopPointer);
+  window.addEventListener('blur', function() { stopPointer(); });
 
   root.addEventListener('wheel', function(e) {
     e.preventDefault();
-    targetDist = Math.max(340, Math.min(860, targetDist + e.deltaY * 0.35));
+    targetDist = Math.max(360, Math.min(880, targetDist + e.deltaY * 0.35));
     saveState();
   }, { passive: false });
 
@@ -1543,7 +1847,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
     camPitch = -0.22;
     velYaw = 0;
     velPitch = 0;
-    targetDist = 560;
+    targetDist = 570;
     selectedId = null;
     inspector.classList.remove('show');
     nodeEls.forEach(function(el) { el.classList.remove('selected'); });
@@ -1611,13 +1915,14 @@ HOLOGRAM_3D_TEMPLATE = r"""
   }
 
   function project(cp) {
-    const fov = Math.min(W * 0.96, H * 1.1);
+    const isNarrow = W < 680;
+    const fov = isNarrow ? Math.min(W * 1.06, H * 0.92) : Math.min(W * 0.96, H * 1.08);
     const depth = camDist + cp.z;
     if (depth < 40) return null;
     const scale = fov / depth;
     return {
       x: W * 0.5 + cp.x * scale,
-      y: H * 0.52 + cp.y * scale,
+      y: H * (isNarrow ? 0.50 : 0.51) + cp.y * scale,
       z: cp.z,
       scale: scale
     };
@@ -1688,12 +1993,12 @@ HOLOGRAM_3D_TEMPLATE = r"""
     });
   });
 
-  // Multi-Directional Atomic Orbits & Dynamic Status <-> Features Node Switcher
+  // Multi-Directional Atomic Orbits & Status <-> Features Node Switcher
   const ORBITS = [
-    { rx: 228, ry: 212, tiltX: 0.42, tiltY: 0.22, tiltZ: 0.18, speed: 0.0052 },
-    { rx: 242, ry: 218, tiltX: -0.58, tiltY: 0.88, tiltZ: -0.35, speed: -0.0046 },
-    { rx: 220, ry: 234, tiltX: 1.05, tiltY: -0.48, tiltZ: 0.55, speed: 0.0049 },
-    { rx: 250, ry: 202, tiltX: -0.92, tiltY: -0.78, tiltZ: 0.28, speed: -0.0042 }
+    { rx: 224, ry: 208, tiltX: 0.42, tiltY: 0.22, tiltZ: 0.18, speed: 0.0052 },
+    { rx: 238, ry: 214, tiltX: -0.58, tiltY: 0.88, tiltZ: -0.35, speed: -0.0046 },
+    { rx: 216, ry: 230, tiltX: 1.05, tiltY: -0.48, tiltZ: 0.55, speed: 0.0049 },
+    { rx: 244, ry: 198, tiltX: -0.92, tiltY: -0.78, tiltZ: 0.28, speed: -0.0042 }
   ];
 
   let nodeEls = [];
@@ -1827,17 +2132,17 @@ HOLOGRAM_3D_TEMPLATE = r"""
   });
 
   const PARTICLES = [];
-  for (let i = 0; i < 84; i++) {
+  for (let i = 0; i < 76; i++) {
     const u = Math.random();
     const v = Math.random();
     const theta = u * 2 * Math.PI;
     const phi = Math.acos(2 * v - 1);
-    const rad = 115 + Math.random() * 235;
+    const rad = 110 + Math.random() * 220;
     PARTICLES.push({
       x: rad * Math.sin(phi) * Math.cos(theta),
       y: rad * Math.sin(phi) * Math.sin(theta),
       z: rad * Math.cos(phi),
-      size: 1.1 + Math.random() * 2.0,
+      size: 1.0 + Math.random() * 1.8,
       phase: i * 0.4
     });
   }
@@ -1877,11 +2182,14 @@ HOLOGRAM_3D_TEMPLATE = r"""
         exitScale = Math.max(0.08, exitScale - 0.045);
       }
 
-      const totalSpread = Math.max(0.05, easeIntro * exitScale);
+      const isMobile = W < 640;
+      const fitScale = isMobile ? Math.max(0.68, Math.min(0.84, W / 490)) : 1.0;
+      const totalSpread = Math.max(0.05, easeIntro * exitScale * fitScale);
       const nodeSpread = totalSpread * (0.2 + 0.8 * morphScale);
+      const crownScale = isMobile ? 0.9 : 1.0;
       camDist += (targetDist - camDist) * 0.085;
 
-      if (!isDragging) {
+      if (!isDragging && activePointers.size < 2) {
         camYaw += velYaw;
         camPitch = Math.max(-1.42, Math.min(1.42, camPitch + velPitch));
         velYaw *= 0.94;
@@ -1901,10 +2209,10 @@ HOLOGRAM_3D_TEMPLATE = r"""
       });
 
       const cx = W * 0.5;
-      const cy = H * 0.52;
+      const cy = H * (isMobile ? 0.50 : 0.51);
 
       // 1. Background Core Aura & Holographic Floor Rings
-      const auraR = Math.max(24, Math.min(W, H) * 0.48 * totalSpread);
+      const auraR = Math.max(24, Math.min(W, H) * 0.46 * Math.min(1, totalSpread / fitScale));
       const aura = ctxBack.createRadialGradient(cx, cy, 8, cx, cy, auraR);
       aura.addColorStop(0, PAL.glowA);
       aura.addColorStop(0.45, PAL.glowB);
@@ -1915,17 +2223,17 @@ HOLOGRAM_3D_TEMPLATE = r"""
       ctxBack.save();
       ctxBack.strokeStyle = PAL.orbit;
       ctxBack.lineWidth = 1;
-      for (let r = 110; r <= 260; r += 75) {
+      for (let r = 105; r <= 245; r += 70) {
         ctxBack.beginPath();
         let started = false;
         for (let a = 0; a <= 64; a++) {
           const ang = (a / 64) * Math.PI * 2;
-          const pr = project(toCamera({ x: Math.cos(ang) * r * totalSpread, y: 138, z: Math.sin(ang) * r * totalSpread }));
+          const pr = project(toCamera({ x: Math.cos(ang) * r * totalSpread, y: 132 * fitScale, z: Math.sin(ang) * r * totalSpread }));
           if (!pr) continue;
           if (!started) { ctxBack.moveTo(pr.x, pr.y); started = true; }
           else ctxBack.lineTo(pr.x, pr.y);
         }
-        ctxBack.globalAlpha = 0.24 * totalSpread;
+        ctxBack.globalAlpha = 0.22 * easeIntro * exitScale;
         ctxBack.stroke();
       }
       ctxBack.restore();
@@ -1957,7 +2265,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
           tCtx.moveTo(p0.x, p0.y);
           tCtx.lineTo(p1.x, p1.y);
           tCtx.strokeStyle = midZ > 0 ? PAL.orbit : PAL.orbitFront;
-          tCtx.lineWidth = midZ > 0 ? 1.15 : 1.75;
+          tCtx.lineWidth = midZ > 0 ? 1.1 : 1.65;
           tCtx.stroke();
         }
 
@@ -1968,10 +2276,10 @@ HOLOGRAM_3D_TEMPLATE = r"""
         if (pp) {
           const tCtx = pc.z > 0 ? ctxBack : ctxFront;
           tCtx.beginPath();
-          tCtx.arc(pp.x, pp.y, Math.max(2, 3.2 * pp.scale), 0, Math.PI * 2);
+          tCtx.arc(pp.x, pp.y, Math.max(1.8, 3.0 * pp.scale), 0, Math.PI * 2);
           tCtx.fillStyle = '#FFFFFF';
           tCtx.shadowColor = PAL.wire;
-          tCtx.shadowBlur = 12;
+          tCtx.shadowBlur = 10;
           tCtx.fill();
           tCtx.shadowBlur = 0;
         }
@@ -1992,7 +2300,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
           tCtx.moveTo(centerProj.x, centerProj.y);
           tCtx.lineTo(a.proj.x, a.proj.y);
           tCtx.strokeStyle = PAL.beam;
-          tCtx.lineWidth = (selectedId === a.data.id) ? 2.1 : 0.95;
+          tCtx.lineWidth = (selectedId === a.data.id) ? 2.0 : 0.9;
           tCtx.setLineDash([4, 6]);
           tCtx.lineDashOffset = -tick * 24;
           tCtx.stroke();
@@ -2011,14 +2319,14 @@ HOLOGRAM_3D_TEMPLATE = r"""
           tCtx.moveTo(a.proj.x, a.proj.y);
           tCtx.lineTo(b.proj.x, b.proj.y);
           tCtx.strokeStyle = PAL.bond;
-          tCtx.lineWidth = 1.05;
+          tCtx.lineWidth = 1.0;
           tCtx.stroke();
 
           const u = (tick * 0.35 + i * 0.27 + step * 0.4) % 1;
           const sx = a.proj.x + (b.proj.x - a.proj.x) * u;
           const sy = a.proj.y + (b.proj.y - a.proj.y) * u;
           tCtx.beginPath();
-          tCtx.arc(sx, sy, 2.0, 0, Math.PI * 2);
+          tCtx.arc(sx, sy, 1.8, 0, Math.PI * 2);
           tCtx.fillStyle = PAL.wire;
           tCtx.fill();
           tCtx.restore();
@@ -2027,7 +2335,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
 
       // 5. Ambient 3D Particles
       PARTICLES.forEach(function(pt) {
-        const cp = toCamera(pt);
+        const cp = toCamera({ x: pt.x * fitScale, y: pt.y * fitScale, z: pt.z * fitScale });
         const pr = project(cp);
         if (!pr) return;
         const tCtx = cp.z > 0 ? ctxBack : ctxFront;
@@ -2035,18 +2343,18 @@ HOLOGRAM_3D_TEMPLATE = r"""
         tCtx.beginPath();
         tCtx.arc(pr.x, pr.y, Math.max(0.8, pt.size * pr.scale), 0, Math.PI * 2);
         tCtx.fillStyle = PAL.particle;
-        tCtx.globalAlpha = pulse * (cp.z > 0 ? 0.55 : 0.9) * totalSpread;
+        tCtx.globalAlpha = pulse * (cp.z > 0 ? 0.5 : 0.85) * easeIntro * exitScale;
         tCtx.fill();
         tCtx.globalAlpha = 1;
       });
 
       // 6. Volumetric 3D Crown Logo at Center (0, 0, 0)
-      const floatY = Math.sin(tick * 2.1) * 5.5;
+      const floatY = Math.sin(tick * 2.1) * 5.0;
       const crownItems = [];
 
       CROWN_FACES.forEach(function(face) {
         const camVerts = face.verts.map(function(v) {
-          return toCamera({ x: v.x, y: v.y + floatY, z: v.z });
+          return toCamera({ x: v.x * crownScale, y: v.y * crownScale + floatY, z: v.z * crownScale });
         });
         const projVerts = camVerts.map(project);
         if (projVerts.some(function(v) { return !v; })) return;
@@ -2070,15 +2378,15 @@ HOLOGRAM_3D_TEMPLATE = r"""
       });
 
       CROWN_ORBS.forEach(function(orb) {
-        const cp = toCamera({ x: orb.x, y: orb.y + floatY, z: orb.z });
+        const cp = toCamera({ x: orb.x * crownScale, y: orb.y * crownScale + floatY, z: orb.z * crownScale });
         const pr = project(cp);
-        if (pr) crownItems.push({ type: 'orb', z: cp.z, pr: pr, r: orb.r * pr.scale });
+        if (pr) crownItems.push({ type: 'orb', z: cp.z, pr: pr, r: orb.r * crownScale * pr.scale });
       });
 
       crownItems.sort(function(a, b) { return b.z - a.z; });
 
       if (centerProj) {
-        const haloR = Math.max(20, (96 + (1 - morphScale) * 42) * centerProj.scale);
+        const haloR = Math.max(20, (92 + (1 - morphScale) * 38) * crownScale * centerProj.scale);
         const hy = centerProj.y + floatY * centerProj.scale;
         const gHalo = ctxCrown.createRadialGradient(centerProj.x, hy, 6, centerProj.x, hy, haloR);
         gHalo.addColorStop(0, PAL.glowA);
@@ -2122,7 +2430,7 @@ HOLOGRAM_3D_TEMPLATE = r"""
         } else if (item.type === 'orb') {
           const x = item.pr.x;
           const y = item.pr.y;
-          const rad = Math.max(3, item.r);
+          const rad = Math.max(2.6, item.r);
           const og = ctxCrown.createRadialGradient(x - rad * 0.32, y - rad * 0.32, rad * 0.1, x, y, rad);
           og.addColorStop(0, '#FFFFFF');
           og.addColorStop(0.45, '#FFE07D');
@@ -2131,21 +2439,22 @@ HOLOGRAM_3D_TEMPLATE = r"""
           ctxCrown.arc(x, y, rad, 0, Math.PI * 2);
           ctxCrown.fillStyle = og;
           ctxCrown.shadowColor = PAL.wire;
-          ctxCrown.shadowBlur = 10;
+          ctxCrown.shadowBlur = 9;
           ctxCrown.fill();
           ctxCrown.shadowBlur = 0;
         }
       });
 
-      // 7. Position Orbiting Nodes with True Depth Occlusion & Morph Scale
+      // 7. Position Orbiting Nodes with Depth Occlusion & Mobile-Safe Sizing
       nodeStates.forEach(function(ns) {
         if (!ns.proj) {
           ns.el.style.opacity = '0';
           return;
         }
-        const depthScale = Math.max(0.68, Math.min(1.18, ns.proj.scale * 0.86)) * (0.35 + 0.65 * morphScale) * (0.7 + 0.3 * totalSpread);
+        const baseNodeScale = isMobile ? 0.82 : 0.88;
+        const depthScale = Math.max(0.62, Math.min(1.08, ns.proj.scale * baseNodeScale)) * (0.35 + 0.65 * morphScale) * (0.72 + 0.28 * easeIntro * exitScale);
         const isBehind = ns.cam.z > 0;
-        const alpha = (isBehind ? Math.max(0.42, 0.84 - (ns.cam.z / 420)) : 1.0) * morphScale * totalSpread;
+        const alpha = (isBehind ? Math.max(0.38, 0.82 - (ns.cam.z / 420)) : 1.0) * morphScale * easeIntro * exitScale;
 
         ns.el.style.transform =
           'translate3d(' + ns.proj.x.toFixed(1) + 'px,' + ns.proj.y.toFixed(1) + 'px,0) translate(-50%,-50%) scale(' + depthScale.toFixed(3) + ')';
@@ -2175,7 +2484,7 @@ def build_hologram_3d_html(view_plan: str, real_plan: str, T: dict, engine_ok: b
     img_used = int(st.session_state.get("img_used", 0))
 
     msg_val = (
-        f"{msg_used} / ∞ ({T['holo_unlimited']})"
+        f"{msg_used} / ∞"
         if safe_plan == "Imperial"
         else f"{msg_used} / {limits['msg']}"
     )
@@ -2194,7 +2503,6 @@ def build_hologram_3d_html(view_plan: str, real_plan: str, T: dict, engine_ok: b
     n_meta = T["holo_nodes"]
     f_meta = T["holo_feature_nodes"]
 
-    # Orbit Set 1: System Status Nodes
     status_nodes = [
         {"id": "msg", "title": n_meta["msg"][0], "value": msg_val, "desc": n_meta["msg"][1], "state": "on", "badge": T["st_on"]},
         {"id": "img", "title": n_meta["img"][0], "value": img_val, "desc": n_meta["img"][1], "state": img_state, "badge": badge_map[img_state]},
@@ -2206,7 +2514,6 @@ def build_hologram_3d_html(view_plan: str, real_plan: str, T: dict, engine_ok: b
         {"id": "title", "title": n_meta["title"][0], "value": "Llama 3.1", "desc": n_meta["title"][1], "state": "on", "badge": T["st_on"]},
     ]
 
-    # Orbit Set 2: Interactive Features Replacing Tools Menu (Only in Hologram)
     feat_img_state = "on" if st.session_state.get("create_image_mode", False) else "off"
     feat_dr_state = (
         "locked"
@@ -2364,7 +2671,6 @@ STATUS_TRANSITION_SCRIPT = r"""
     } catch (err) {}
   }
 
-  // Smooth Chat Entrance After Exiting Hologram
   const exitCurtain = pDoc.getElementById('crown-holo-exit-curtain');
   if (pWin.__crownJustExitedHolo || exitCurtain) {
     pWin.__crownJustExitedHolo = false;
@@ -2374,12 +2680,12 @@ STATUS_TRANSITION_SCRIPT = r"""
     const welcomeEl = pDoc.querySelector('.crown-welcome');
     const chatMsgs = pDoc.querySelectorAll('[data-testid="stChatMessage"]');
 
-    animateIn(sidebar, '-42px', '0', 480, 40);
-    animateIn(topBar, '0', '-32px', 440, 40);
-    animateIn(bottomBar, '0', '38px', 480, 60);
-    if (welcomeEl) animateIn(welcomeEl, '0', '20px', 500, 70);
+    animateIn(sidebar, '-42px', '0', 460, 40);
+    animateIn(topBar, '0', '-28px', 420, 40);
+    animateIn(bottomBar, '0', '34px', 460, 60);
+    if (welcomeEl) animateIn(welcomeEl, '0', '18px', 480, 60);
     chatMsgs.forEach(function(el, idx) {
-      animateIn(el, '0', '18px', 460, Math.min(70 + idx * 30, 220));
+      animateIn(el, '0', '16px', 440, Math.min(60 + idx * 28, 200));
     });
 
     if (exitCurtain) {
@@ -2387,7 +2693,7 @@ STATUS_TRANSITION_SCRIPT = r"""
         exitCurtain.classList.add('fade-out');
         setTimeout(function() {
           if (exitCurtain.parentNode) exitCurtain.parentNode.removeChild(exitCurtain);
-        }, 620);
+        }, 580);
       });
     }
   }
@@ -2402,13 +2708,13 @@ STATUS_TRANSITION_SCRIPT = r"""
     'body.crown-entering-holo { overflow: hidden !important; }' +
     '#crown-holo-transition-curtain {' +
       'position:fixed !important; inset:0 !important; top:0 !important; left:0 !important;' +
-      'width:100vw !important; height:100vh !important; z-index:9999990 !important;' +
+      'width:100vw !important; height:100dvh !important; z-index:9999990 !important;' +
       'pointer-events:all !important;' +
       'background:radial-gradient(circle at 50% 50%, #09172B 0%, #030812 68%, #010308 100%) !important;' +
-      'opacity:0; transition:opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1) !important;' +
+      'opacity:0; transition:opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1) !important;' +
     '}' +
     '#crown-holo-transition-curtain.dark-on { opacity:1 !important; }' +
-    '#crown-holo-transition-curtain.fade-out { opacity:0 !important; pointer-events:none !important; transition:opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) !important; }';
+    '#crown-holo-transition-curtain.fade-out { opacity:0 !important; pointer-events:none !important; transition:opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1) !important; }';
 
   if (pWin.__crownStatusClickHandler) {
     pDoc.removeEventListener('click', pWin.__crownStatusClickHandler, true);
@@ -2441,23 +2747,23 @@ STATUS_TRANSITION_SCRIPT = r"""
     const modePanel = findInnermostBlock(pDoc, 'span.crown-mode-dropdown-anchor');
     const divider = pDoc.querySelector('.crown-topbar-divider');
 
-    animateOut(sidebar, '-115%', '0', 520, 0);
-    animateOut(header, '0', '-120%', 460, 0);
-    animateOut(topBar, '0', '-140%', 480, 0);
-    animateOut(bottomBar, '0', '150%', 520, 0);
-    animateOut(modePanel, '0', '-100vh', 480, 0);
-    if (divider) animateOut(divider, '0', '-60px', 360, 0);
+    animateOut(sidebar, '-115%', '0', 480, 0);
+    animateOut(header, '0', '-120%', 420, 0);
+    animateOut(topBar, '0', '-140%', 440, 0);
+    animateOut(bottomBar, '0', '150%', 480, 0);
+    animateOut(modePanel, '0', '-100vh', 440, 0);
+    if (divider) animateOut(divider, '0', '-50px', 340, 0);
 
     const chatMsgs = pDoc.querySelectorAll('[data-testid="stChatMessage"]');
     chatMsgs.forEach(function(el, idx) {
       const isUser = !!el.querySelector('[data-testid="stChatMessageAvatarUser"]');
       const dir = isUser ? '115vw' : '-115vw';
-      animateOut(el, dir, '0', 520, Math.min(idx * 38, 180));
+      animateOut(el, dir, '0', 480, Math.min(idx * 35, 160));
     });
 
     const welcomeEl = pDoc.querySelector('.crown-welcome');
     if (welcomeEl) {
-      animateOut(welcomeEl, '0', '-120px', 480, 0);
+      animateOut(welcomeEl, '0', '-110px', 440, 0);
     }
 
     const btnNodes = pDoc.querySelectorAll('.stMainBlockContainer div.stButton, .stMainBlockContainer [data-testid="stButton"]');
@@ -2470,7 +2776,7 @@ STATUS_TRANSITION_SCRIPT = r"""
       if (bottomBar && bottomBar.contains(wrap)) return;
       if (modePanel && modePanel.contains(wrap)) return;
       const dir = (sugIdx % 2 === 0) ? '-115vw' : '115vw';
-      animateOut(wrap, dir, '0', 500, Math.min(sugIdx * 45, 180));
+      animateOut(wrap, dir, '0', 460, Math.min(sugIdx * 40, 160));
       sugIdx++;
     });
 
@@ -2481,7 +2787,7 @@ STATUS_TRANSITION_SCRIPT = r"""
       pDoc.body.appendChild(curtain);
     }
 
-    setTimeout(function() { curtain.classList.add('dark-on'); }, 220);
+    setTimeout(function() { curtain.classList.add('dark-on'); }, 200);
 
     setTimeout(function() {
       pWin.__crownStatusBypass = true;
@@ -2496,7 +2802,7 @@ STATUS_TRANSITION_SCRIPT = r"""
         }
       }
       if (targetBtn) targetBtn.click();
-    }, 820);
+    }, 760);
 
     setTimeout(function() {
       pWin.__crownTransitionRunning = false;
@@ -2504,9 +2810,9 @@ STATUS_TRANSITION_SCRIPT = r"""
       const c = pDoc.getElementById('crown-holo-transition-curtain');
       if (c) {
         c.classList.add('fade-out');
-        setTimeout(function() { if (c.parentNode) c.parentNode.removeChild(c); }, 700);
+        setTimeout(function() { if (c.parentNode) c.parentNode.removeChild(c); }, 650);
       }
-    }, 4500);
+    }, 4200);
   };
 
   pDoc.addEventListener('click', pWin.__crownStatusClickHandler, true);
@@ -2746,12 +3052,13 @@ def generate_chat_title(token: str, account_id: str, messages: list, ui_lang: st
 def render_subscription_panel():
     with safe_container(key="crown_mode_panel_wrap"):
         render_html('<span class="crown-mode-dropdown-anchor"></span>')
-        h1, h2 = safe_columns([8.5, 1.5], vertical_alignment="center")
-        h1.markdown(f"**{T['mode_panel_title']}**")
-        if h2.button(f"{T['close_panel']} ✕", key="close_mode_panel_btn", use_container_width=True):
-            st.session_state.show_mode_panel = False
-            st.session_state.selected_checkout_plan = None
-            st.rerun()
+        with safe_container(key="crown_panel_header_row"):
+            h1, h2 = safe_columns([8.5, 1.5], vertical_alignment="center")
+            h1.markdown(f"**{T['mode_panel_title']}**")
+            if h2.button(f"{T['close_panel']} ✕", key="close_mode_panel_btn", use_container_width=True):
+                st.session_state.show_mode_panel = False
+                st.session_state.selected_checkout_plan = None
+                st.rerun()
 
         cur_limits = PLAN_LIMITS[st.session_state.active_plan]
         msg_cap_txt = "∞" if st.session_state.active_plan == "Imperial" else str(cur_limits["msg"])
@@ -2847,10 +3154,10 @@ if is_hologram_view:
     if view_plan not in PLAN_LIMITS:
         view_plan = real_plan
 
-    # Floating Glass Top HUD Bar (No Tools button — Features live on 3D orbit)
+    # Compact Single-Row Floating Tier Bar
     with safe_container(key="crown_holo_hud_wrap"):
         render_html('<span class="crown-holo-hud-bar"></span>')
-        hb_back, hb_s, hb_r, hb_i = safe_columns([2.2, 2.5, 2.5, 2.8], vertical_alignment="center")
+        hb_back, hb_s, hb_r, hb_i = safe_columns([1.05, 1.05, 0.95, 1.05], vertical_alignment="center")
         if hb_back.button(T["back_chat_top"], key="holo_exit_chat_btn", use_container_width=True, type="primary"):
             st.session_state.active_view = "chat"
             st.session_state.holo_preview_tier = None
@@ -2864,7 +3171,14 @@ if is_hologram_view:
                 st.session_state.holo_preview_tier = tier_name
                 st.rerun()
 
-    # Surgical Hidden Action Bridge Buttons (Individually hidden by .st-key-* — never hides parent)
+    if st.session_state.show_mode_panel:
+        render_subscription_panel()
+
+    # Centered Full-Viewport 3D Atomic Hologram Stage
+    holo_html = build_hologram_3d_html(view_plan, real_plan, T, bool(cf_token and cf_account_id))
+    components.html(holo_html, height=800, scrolling=False)
+
+    # Hidden Action Bridge Buttons (Placed after Hologram & individually hidden)
     if st.button("__HOLO_ACT_IMG__", key="holo_act_img_btn"):
         st.session_state.create_image_mode = not st.session_state.create_image_mode
         st.rerun()
@@ -2892,16 +3206,9 @@ if is_hologram_view:
         st.session_state.holo_preview_tier = None
         st.session_state.show_mode_panel = False
         st.rerun()
-
-    if st.session_state.show_mode_panel:
-        render_subscription_panel()
-
-    # Centered Full-Viewport 3D Atomic Hologram Stage
-    holo_html = build_hologram_3d_html(view_plan, real_plan, T, bool(cf_token and cf_account_id))
-    components.html(holo_html, height=800, scrolling=False)
 else:
     # ==========================================
-    # 10. NORMAL CHAT MODE (UNCHANGED)
+    # 10. CHAT MODE (MOBILE-OPTIMIZED)
     # ==========================================
     with st.sidebar:
         render_html(f'<div class="sidebar-brand">{crown_img_tag(30)}<span class="sidebar-brand-name">Crown</span></div>')
@@ -2935,17 +3242,17 @@ else:
                         st.session_state.chats[cid] = {"title": "New Chat", "messages": []}
                     st.rerun()
 
-    with st.container():
+    with safe_container(key="crown_chat_topbar"):
         render_html('<span class="crown-topbar-anchor"></span>')
         c1, c2, c_spacer, c4 = safe_columns([1.6, 2.7, 3.8, 1.9], vertical_alignment="center")
         with c1:
             render_html(
-                f'<div style="display:flex;align-items:center;gap:9px;">{crown_img_tag(24)}'
-                f'<span style="font-weight:700;font-size:1.08rem;color:#111;">Crown</span></div>'
+                f'<div style="display:flex;align-items:center;gap:7px;white-space:nowrap;">{crown_img_tag(22)}'
+                f'<span style="font-weight:700;font-size:1.02rem;color:#111;">Crown</span></div>'
             )
         with c2:
             arrow = "▴" if st.session_state.show_mode_panel else "▾"
-            if st.button(f"Mode: {st.session_state.active_plan} {arrow}", key="toggle_mode_panel_btn"):
+            if st.button(f"Mode: {st.session_state.active_plan} {arrow}", key="toggle_mode_panel_btn", use_container_width=True):
                 st.session_state.show_mode_panel = not st.session_state.show_mode_panel
                 if not st.session_state.show_mode_panel:
                     st.session_state.selected_checkout_plan = None
@@ -2985,11 +3292,11 @@ else:
                     if msg.get("image_bytes"):
                         safe_st_image(msg["image_bytes"])
 
-    with st.container():
+    with safe_container(key="crown_chat_bottom"):
         render_html('<span class="crown-bottom-anchor"></span>')
         qf = st.session_state.get(f"uploader_{st.session_state.uploader_key}")
         if qf is not None:
-            cf1, cf2 = safe_columns([6, 1], vertical_alignment="center")
+            cf1, cf2 = safe_columns([6, 1.5], vertical_alignment="center")
             cf1.markdown(
                 f'<div class="attach-badge">{T["attach_badge"]} <strong>{qf.name}</strong></div>',
                 unsafe_allow_html=True,
@@ -2998,28 +3305,29 @@ else:
                 st.session_state.uploader_key += 1
                 st.rerun()
 
-        cd, cc, cl = safe_columns([0.85, 9.45, 1.7], vertical_alignment="center")
-        with cd:
-            tools_ctx = st.popover("...", help=T["tools_help"]) if hasattr(st, "popover") else st.expander("...")
-            with tools_ctx:
-                st.markdown("**Upload Files**")
-                uf = st.file_uploader(
-                    "Upload",
-                    type=["png", "jpg", "jpeg", "webp", "txt", "py", "csv", "md", "json"],
-                    key=f"uploader_{st.session_state.uploader_key}",
-                    label_visibility="collapsed",
-                )
-                if uf is not None and uf.type and uf.type.startswith("image/"):
-                    safe_st_image(uf)
-                st.divider()
-                st.toggle("Create Image", key="create_image_mode")
-                dr_label = "Deep Research (Royal+)" if st.session_state.active_plan == "Standard" else "Deep Research"
-                st.toggle(dr_label, key="deep_research")
-                st.toggle("Google Search", key="use_search")
-        typed_prompt = cc.chat_input(T["chat_placeholder"])
-        cl.selectbox("Language", options=["English", "Việt"], key="ui_language", label_visibility="collapsed")
+        with safe_container(key="crown_composer_row"):
+            render_html('<span class="crown-composer-row-anchor"></span>')
+            cd, cc, cl = safe_columns([0.85, 9.45, 1.7], vertical_alignment="center")
+            with cd:
+                tools_ctx = st.popover("...", help=T["tools_help"]) if hasattr(st, "popover") else st.expander("...")
+                with tools_ctx:
+                    st.markdown("**Upload Files**")
+                    uf = st.file_uploader(
+                        "Upload",
+                        type=["png", "jpg", "jpeg", "webp", "txt", "py", "csv", "md", "json"],
+                        key=f"uploader_{st.session_state.uploader_key}",
+                        label_visibility="collapsed",
+                    )
+                    if uf is not None and uf.type and uf.type.startswith("image/"):
+                        safe_st_image(uf)
+                    st.divider()
+                    st.toggle("Create Image", key="create_image_mode")
+                    dr_label = "Deep Research (Royal+)" if st.session_state.active_plan == "Standard" else "Deep Research"
+                    st.toggle(dr_label, key="deep_research")
+                    st.toggle("Google Search", key="use_search")
+            typed_prompt = cc.chat_input(T["chat_placeholder"])
+            cl.selectbox("Language", options=["English", "Việt"], key="ui_language", label_visibility="collapsed")
 
-    # Mount Enter & Exit Transition Controller in Chat view
     components.html(STATUS_TRANSITION_SCRIPT, height=0)
 
     # ==========================================
@@ -3130,7 +3438,7 @@ if just_played_splash and not is_hologram_view:
         try { doc = window.parent.document; } catch (e) { return; }
         const slot = doc.getElementById('crown-welcome-slot');
         if (!doc.body || !slot) {
-          if (attempts < 60) { attempts++; requestAnimationFrame(runSplash); }
+          if (attempts < 50) { attempts++; requestAnimationFrame(runSplash); }
           return;
         }
         if (doc.getElementById('crown-splash-anchor')) return;
@@ -3158,12 +3466,12 @@ if just_played_splash and not is_hologram_view:
         const star = doc.getElementById('crown-splash-star');
         const word = doc.getElementById('crown-splash-word');
 
-        setTimeout(() => finishCleanup(doc, anchor, bg, slot), 3700);
+        setTimeout(() => finishCleanup(doc, anchor, bg, slot), 3600);
 
         try {
           iconWrap.animate(
             [{ opacity: 0, transform: 'scale(0.76)' }, { opacity: 1, transform: 'scale(1)' }],
-            { duration: 360, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+            { duration: 340, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
           );
           if (glint) {
             glint.animate(
@@ -3173,7 +3481,7 @@ if just_played_splash and not is_hologram_view:
                 { opacity: 1, offset: 0.84 },
                 { transform: 'translate3d(210px, 0, 0) skewX(-24deg)', opacity: 0, offset: 1 }
               ],
-              { delay: 500, duration: 580, easing: 'cubic-bezier(0.25, 0.9, 0.3, 1)', fill: 'forwards' }
+              { delay: 480, duration: 560, easing: 'cubic-bezier(0.25, 0.9, 0.3, 1)', fill: 'forwards' }
             );
           }
           if (star) {
@@ -3184,7 +3492,7 @@ if just_played_splash and not is_hologram_view:
                 { transform: 'scale(0.96) rotate(22deg)', opacity: 1, offset: 0.68 },
                 { transform: 'scale(0) rotate(42deg)', opacity: 0, offset: 1 }
               ],
-              { delay: 980, duration: 760, fill: 'forwards' }
+              { delay: 940, duration: 720, fill: 'forwards' }
             );
           }
           const wordAnim = word.animate(
@@ -3194,7 +3502,7 @@ if just_played_splash and not is_hologram_view:
               { transform: 'translate3d(0, 0%, 0)', opacity: 1, offset: 0.76 },
               { transform: 'translate3d(0, -115%, 0)', opacity: 0, offset: 1 }
             ],
-            { delay: 280, duration: 1850, fill: 'forwards' }
+            { delay: 260, duration: 1800, fill: 'forwards' }
           );
           wordAnim.onfinish = () => {
             iconWrap.style.background = 'transparent';
@@ -3203,10 +3511,10 @@ if just_played_splash and not is_hologram_view:
             const dx = (sRect.left + sRect.width / 2) - (aRect.left + aRect.width / 2);
             const dy = (sRect.top + sRect.height / 2) - (aRect.top + aRect.height / 2);
 
-            bg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 520, fill: 'forwards' });
+            bg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 480, fill: 'forwards' });
             const flyAnim = anchor.animate(
               [{ transform: 'translate3d(0px, 0px, 0px)' }, { transform: 'translate3d(' + dx + 'px, ' + dy + 'px, 0px)' }],
-              { duration: 680, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+              { duration: 640, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
             );
             flyAnim.onfinish = () => window.parent.requestAnimationFrame(() => finishCleanup(doc, anchor, bg, slot));
           };
